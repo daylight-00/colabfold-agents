@@ -101,7 +101,7 @@ const boss=names.map(n=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):-1), in
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0=M[0][0], T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]), HALF=18*3600, FLY=950;
-let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, feedDirty=true, C={};
+let W=innerWidth||1, H=innerHeight||1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, feedDirty=true, C={};
 
 // ---- agents and links. Link strength and activity halve every 18 hours of chat time; an agent shrinks away
 // over the 6 hours after its last post (1 hour if it was only mentioned).
@@ -157,7 +157,8 @@ function jump(i){ // rebuild the state at message i, keeping agents where they a
 // sx, sy; what is drawn (x, y) glides after it.
 const ROOF=64, SIDE=44, GAPX=34, GAPY=22, ramp=v=>v*v*(3-2*v), there=n=>ramp(Math.min(1,n.show*1.6));
 let room=0; // typical distance between agents; changes slowly
-const box4=()=>{const bot=W<500?66:50;return[W/2,ROOF+(H-ROOF-bot)/2,W/2-SIDE,(H-ROOF-bot)/2]};
+// Keep both radii positive when the controls leave less space than the margins.
+const box4=()=>{const bot=W<500?66:50;return[W/2,(H+ROOF-bot)/2,Math.max(20,W/2-SIDE),Math.max(20,(H-ROOF-bot)/2)]};
 const wide=n=>Math.max(core(n),n.team||0);
 function strengths(n){const o=[];for(const l of links.values()){const b=l.a===n?l.b:l.b===n?l.a:0;if(b&&boss[b.i]<0&&here(b)&&b.show>0){const w=fade(l.w,l.t);if(w>.05)o.push([b,w])}}return o}
 function place(n,near){ // the calmest free spot close to the agents it talks with
@@ -441,7 +442,7 @@ function frame(clock){
   requestAnimationFrame(frame);
 }
 function size(){
-  const w=$('stage').clientWidth,h=$('stage').clientHeight,r=Math.min(2,devicePixelRatio||1);
+  const w=$('stage').clientWidth||W,h=$('stage').clientHeight||H,r=Math.min(2,devicePixelRatio||1);
   for(const n of nodes){n.x*=w/W;n.y*=h/H;if(n.sx!==undefined){n.sx*=w/W;n.sy*=h/H}} room=0; W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
@@ -477,7 +478,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme(
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches, modeName=()=>{$('mode').textContent=isDark()?'Light mode':'Dark mode'};
 $('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName();feedDirty=true}); modeName();
 const ro=new ResizeObserver(size);
-W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
+size();theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash);if(m)go(m[0])} route();
 requestAnimationFrame(frame);
 }
