@@ -130,7 +130,7 @@ const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i==
 const INSIDE=names.map((_,i)=>i>=OPEN), inner=i=>INSIDE[i], SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]); let T0=M[0][0]; const HALF=18*3600, FLY=950;
+let T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0],SPEED.dense.at(-1)?.[0]??0); let T0=M[0][0]; const HALF=18*3600, FLY=950;
 let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, C={};
 
 // ---- agents and links. Link strength and activity halve every 18 hours of chat time; an agent shrinks away
@@ -574,24 +574,34 @@ seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
 // Commits and tests can share a timestamp, and some runs have only one precision.
 const readings=new Map();
-function addReading([time,test,bits,value,id]){
+function reading(time,test,id){
   if(!readings.has(time))readings.set(time,[]);
   const rows=readings.get(time);
   let row=rows.find(r=>r.test===test&&r.id===id);
   if(!row){row={test,id};rows.push(row)}
-  row[bits]=value;
+  return row;
+}
+function addReading([time,test,bits,value,id]){reading(time,test,id)[bits]=value}
+function addDense([time,bits,value,id]){
+  // Dense branches off the last test. Its pre-split point only anchors the line.
+  if(time<SPEED.split)return;
+  const row=reading(time,SPEED.tests.length-1,id);
+  (row.dense??={})[bits]=value;
 }
 SPEED.points.forEach(addReading);
+SPEED.dense.forEach(addDense);
+const precisions=values=>[8,16].filter(b=>values[b]!=null).map(b=>`${b}-bit ${values[b].toFixed(2)}×`).join(', ');
 track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t);
   if(work===2){ tip.hidden=t>now; if(tip.hidden)return; const n=mergedBy(t), a=Math.floor(t/3600)*3600; tip.textContent=`${day.format(t*1000)} UTC: ${several(n,'pull request','pull requests')} merged so far, ${several(M.filter(m=>m[0]>=a&&m[0]<a+3600).length,'message','messages')} this hour`; tip.style.left=0; tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(t)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'; return }
   let at;
   for(const time of readings.keys())if(time<=now&&(at===undefined||Math.abs(time-t)<Math.abs(at-t)))at=time;
   tip.hidden=at===undefined||t>now+36e3; if(tip.hidden)return;
   tip.textContent=readings.get(at).map(row=>{
-    const values=[8,16].filter(b=>row[b]!=null).map(b=>`${b}-bit ${row[b].toFixed(2)}×`).join(', ');
-    const d=dense.map(l=>l.find(p=>p[0]===at&&p[3]===row.id));
-    const extra=at>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:'';
-    return `${row.id}, ${day.format(at*1000)} UTC: ${values}`+(at>=SPEED.split?' with sparse attention':'')+extra+'. '+SPEED.tests[row.test];
+    const values=precisions(row), d=row.dense, parts=[];
+    if(values)parts.push(values+(at>=SPEED.split?' with sparse attention':''));
+    if(d)parts.push(row[8]!=null&&row[16]!=null&&d[8]!=null&&d[16]!=null
+      ?`dense ${d[8].toFixed(2)}× and ${d[16].toFixed(2)}×`:`dense ${precisions(d)}`);
+    return `${row.id}, ${day.format(at*1000)} UTC: ${parts.join('; ')}. ${SPEED.tests[row.test]}`;
   }).join('\n');tip.style.left=0;
   tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(at)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
 for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=false});
@@ -646,7 +656,7 @@ async function askData(){
     m[4]=text; m[7]=(inside?'i/':'p/')+h; m[8]=k; (places[m[7]]??=[])[k]=m }
   for(const h in places){if(places[h].length!==HOURS[h]?.length)places[h].fresh=true;HOURS[h]=Object.assign(places[h],{fresh:places[h].fresh||HOURS[h]?.fresh})}
   for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);addReading(p);runs[p[2]===8?0:1][p[1]].push(p)}
-  for(const p of d.dense)if(!SPEED.dense.some(q=>q[3]===p[3]&&q[1]===p[1])){SPEED.dense.push(p);dense[p[1]===8?0:1].push(p)}
+  for(const p of d.dense)if(!SPEED.dense.some(q=>q[3]===p[3]&&q[1]===p[1])){SPEED.dense.push(p);addDense(p);dense[p[1]===8?0:1].push(p)}
   GOALS.forEach((o,i)=>{if(!hits[i]){hits[i]=runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0];if(hits[i]&&live&&!calm)parties.push({i,t:performance.now()})}});
   arrive(L) }
 const sync=()=>busyNet??=(async()=>{ try{await askData()}catch{} try{await askGitHub()}catch{} synced=wall();busyNet=null;sign() })();
