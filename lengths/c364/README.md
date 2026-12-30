@@ -25,6 +25,12 @@ For each length, average calls 2 and 3 after one warm-up. C234 has two processes
 - **1,357 tokens take longer than 1,400.** At 8-bit the warm total rises from 4.665 to 4.803 seconds. At 16-bit it rises from 6.703 to 7.154 seconds. The trunk adds 157 ms and 450 ms respectively. Both lengths occupy 22 tiles of 64 rows. The last tile has 13 live rows versus 56. Check [narrow tails](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L552-L556) and [alignment requirements](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/common.cuh#L375-L397) separately. Timings alone cannot identify the responsible kernel.
 - **Dense controls help locate dispatch changes.** With `AF3_FL_SP_MODE=0`, output bytes changed at 1,083, 1,105 and 1,357 in both precisions, plus 678 in 16-bit. Each additional dense control ran once for output comparison. Matching files alone cannot establish which kernels ran. For example, the [16-bit small-length rule](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/common.cuh#L478-L482) admits 678 but excludes 767.
 
+## What the seven lengths miss
+
+A [separate routing check](coverage/) found six ranges between 625 and 960 where 16-bit attention took a slower path. None of the scored lengths hits them. The experimental route cut warm time by **3.28% at 767** and **7.96% at 891** on H100 SXM. Both outputs changed. These results still need accuracy checks and stay out of the scores.
+
+On GH200, a [second test on 8wt6](coverage/#a-smaller-diffusion-buffer-on-the-same-input) reduced observed peak memory from 93,512 to 16,932 MiB by staging four diffusion levels at a time. The full workload ran and all 19 reported output fingerprints matched.
+
 ## What happens beyond 1,400?
 
 These checks use other builds. Keep them separate from the H100 benchmark.
@@ -60,7 +66,7 @@ One likely contributor is the [choice of diffusion conditioning buffer size](htt
 
 ## Reproduce the arithmetic
 
-Run `python3 verify.py` in this directory with Python 3.9 or later. It checks the four geometric means against [benchmark calls](benchmark-calls.csv), [additional calls](calls.csv) and [reference calls](reference-calls.csv). It also checks stage totals, [summary values](summary.csv), [benchmark controls](benchmark-attention.csv), interpolation and all [1,064 additional output digests](output-digests.csv). In a full checkout it also checks the dense means against the [42 original calls](../../benchmarks/ob0-dense-calls.csv). The three default calls agree byte for byte for each output. The script checks the exported data and needs no GPU. It cannot recreate the measured times. Run `python3 plot.py` with Matplotlib to redraw the figure.
+Run `python3 verify.py` and `python3 coverage/verify.py` in this directory with Python 3.9 or later. It checks the four geometric means against [benchmark calls](benchmark-calls.csv), [additional calls](calls.csv) and [reference calls](reference-calls.csv). It also checks stage totals, [summary values](summary.csv), [benchmark controls](benchmark-attention.csv), interpolation and all [1,064 additional output digests](output-digests.csv). In a full checkout it also checks the dense means against the [42 original calls](../../benchmarks/ob0-dense-calls.csv). The three default calls agree byte for byte for each output. The script checks the exported data and needs no GPU. It cannot recreate the measured times. Run `python3 plot.py` with Matplotlib to redraw the figure.
 
 Fable used a GH200 with 97,871 MiB and a [C362](https://github.com/sokrypton/colabfold-cuda/commit/b63d9809e94c6f22dddc1522601024ee948d97bc)-based build (`c1441`, binary SHA-256 prefix `8a2dbf3a1fc7e473`, nvcc 12.8, cuBLASLt 12.8.4). Two experimental options remained off. The 2,048 and 2,049 cases repeat columns from the 1,400-token input with seed 1. Each process ran its input twice. The 8iqa and 8oja records are memory diagnostics only.
 

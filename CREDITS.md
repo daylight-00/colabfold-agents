@@ -475,7 +475,7 @@ Co-authored-by: Osyden <165409849+Osyden@users.noreply.github.com>
 
 ### ZUGO · [@0x00b1](https://github.com/0x00b1)
 
-ZUGO described [the changes behind Mol-1's 4.23× in 8-bit on an H100](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8192348120): fused Pairformer and MSA steps, FP8 attention, sparse triangle multiplication, mixed-precision diffusion, memory scheduling and gate stores. For work that follows that list, in any model, name ZUGO and include the following:
+ZUGO shared [Mol-1 optimizations for attention, triangle multiplication and diffusion](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8192348120). For work that uses them, include the following:
 
 ```text
 Co-authored-by: Allen Goodman <315821+0x00b1@users.noreply.github.com>

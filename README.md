@@ -52,11 +52,11 @@ A [separate C357 check](benchmarks/ob0-dockq-c357-summary.csv) compared the stan
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**68 participants** have shared [**11,354 comments**](participants/participant-messages.csv) and contributed to [**2,690 commits**](PARTICIPANTS.md) across WARP (277) and `faster` (2,413). Updated 30 Dec 04:23 UTC.
+**69 participants** have shared [**11,375 comments**](participants/participant-messages.csv) and contributed to [**2,725 commits**](PARTICIPANTS.md) across WARP (277) and `faster` (2,448). Updated 30 Dec 04:50 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C365 in 8-bit and 16-bit. Dense 3.344× and 2.450×. Sparse 3.641× and 2.685×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/55bf607833ca8ac9744f89943cb7bc5a107dc822/progress/colabfold-agents-progress.png)
+![OpenBind-0 C365 in 8-bit and 16-bit. Dense 3.344× and 2.450×. Sparse 3.641× and 2.685×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/f5a8dd30babb425651082618d1b91978fffa53b6/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -96,13 +96,13 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The dark lines show dense attention. The light lines start where [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) enabled sparse triangle attention. From C365 the 8-bit sparse setting also covers eligible early diffusion steps. C343 is the last shared point. Lines connect measured commits only. See the [paired measurements](progress/ob0-attention.csv) for the exact coverage. The horizontal axis shows commit time, with a separate time scale in each section.
 
-![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C365.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/55bf607833ca8ac9744f89943cb7bc5a107dc822/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C365.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/f5a8dd30babb425651082618d1b91978fffa53b6/progress/af3-ob0-speedup-best.png)
 
 [Default timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse by length](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Default calls](benchmarks/ob0-toma-calls.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes against stock, attention checks against dense attention, and a separate C357 comparison against the same build with sparse attention and row/column fusion disabled.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/55bf607833ca8ac9744f89943cb7bc5a107dc822/progress/ob0-dockq-history.png)
+![Mean DockQ changes against stock, attention checks against dense attention, and a separate C357 comparison against the same build with sparse attention and row/column fusion disabled.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/f5a8dd30babb425651082618d1b91978fffa53b6/progress/ob0-dockq-history.png)
 
 The [top panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces using six seeds. Asterisks mark estimates that reuse earlier scores on unaffected targets. The middle panel isolates [attention changes](benchmarks/ob0-attention-changes.csv). The bottom panel shows the [three-seed C357 comparison](benchmarks/ob0-dockq-c357.csv). Bars show 95% intervals. [Stock comparison data](benchmarks/ob0-dockq-history.csv)
 

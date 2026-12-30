@@ -16,15 +16,24 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 "Hanken Grotesk",syste
 #stage{position:relative;overflow:hidden}
 #net{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 #when{position:absolute;left:20px;top:14px;pointer-events:none}
-#mode{position:absolute;right:16px;top:14px;width:auto;min-height:36px;padding:6px 12px;font-size:14px;z-index:1}
+#top{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:1}#top button{width:auto;height:auto;min-height:36px;padding:6px 12px;font-size:14px}
+#live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--soft);margin-right:7px}
+#live.on{border-color:#e5262c;font-weight:700}#live.on i{background:#e5262c}#live.wait i{animation:beat 1s infinite}
+@media(prefers-reduced-motion:no-preference){#live.on i{animation:beat 1.8s ease-in-out infinite}}@keyframes beat{50%{opacity:.25}}
 h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #clock{font-size:clamp(26px,3.4vw,42px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 #key{position:absolute;left:20px;bottom:12px;color:var(--soft);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 16px;pointer-events:none}
 #key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #key .in{background:none;border:2.5px solid var(--house)}
-#feed{background:var(--panel);overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
+#side{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel)}
+#order{margin:0;padding:8px 18px;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);flex:none}
+#newer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:auto;min-height:40px;padding:8px 16px;font-size:14px;white-space:nowrap;background:var(--ink);color:var(--bg);box-shadow:0 2px 10px #0004}#newer[hidden]{display:none}
+#feed{flex:1;min-height:0;display:flex;flex-direction:column;overflow-anchor:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
+#feed li{flex:none}#feed li:first-child{margin-top:auto}
+@media(prefers-reduced-motion:no-preference){#feed .new{animation:new 1.6s ease-out}@keyframes new{from{background:color-mix(in srgb,var(--c) 22%,transparent)}}}
 #feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 #feed a:hover{background:var(--bg)}
+#feed time{float:right;margin-left:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 #feed b{display:block;font-weight:700;overflow-wrap:anywhere}
 #feed b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
 #feed .in b::before{background:none;border:2.5px solid var(--c)}#feed small{font-size:13px;font-weight:400;color:var(--soft)}
@@ -33,6 +42,7 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #ctl{display:flex;flex-direction:column;gap:10px;width:176px;flex:none;justify-content:center}
 button{font:600 16px "Hanken Grotesk",system-ui,sans-serif;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
+#who{font:600 15px "Hanken Grotesk",system-ui,sans-serif;height:44px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;cursor:pointer}
 #play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #rate{display:flex;align-items:center}#rate button{width:44px;padding:0;font-size:22px;flex:none}
 #pace{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -45,8 +55,8 @@ figure{flex:1;margin:0}
 #tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%;white-space:pre-line}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
-#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl>*{flex:1}#track{height:140px}
-#when{left:16px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}
+#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}
+#when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:6px 16px}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #box{border:0;padding:0;margin:0 0 0 auto;width:min(780px,100%);height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);flex-direction:column}#box[open]{display:flex}#box::backdrop{background:rgb(0 0 0/.45)}
@@ -67,14 +77,15 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <main id="stage">
   <canvas id="net" role="img" aria-label="Network of agents with messages travelling between them. The message list beside it carries the same content as text."></canvas>
   <div id="when"><h1>Agent chat replay</h1><div id="clock">Loading…</div></div>
-  <button id="mode" type="button">Dark mode</button>
+  <div id="top"><button id="live" type="button"><i></i><span>Go live</span></button><button id="mode" type="button">Dark mode</button></div>
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
-<ul id="feed" aria-label="Messages, newest first" tabindex="0"></ul>
+<div id="side"><p id="order">Newest at the bottom</p><ul id="feed" aria-label="Messages, newest at the bottom" tabindex="0"></ul><button id="newer" hidden>↓ New messages</button></div>
 <div id="bar">
   <div id="ctl">
     <button id="play" type="button">Pause</button>
+    <select id="who" aria-label="Show one agent and jump to when it is active"><option value="-1">All agents</option></select>
     <div id="rate" role="group" aria-label="Playback speed"><button id="slower" type="button" aria-label="Slower">−</button><output id="pace">1 hour/s</output><button id="faster" type="button" aria-label="Faster">+</button></div>
   </div>
   <figure aria-label="Speedup over stock ColabFold CUDA on an H100">
@@ -89,29 +100,35 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <script src="data.js"></script>
 <script src="internal.js"></script>
 <script src="speed.js"></script>
+<script src="live.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id), names=[...CHAT.names], house=[...CHAT.house], OPEN=names.length;
 // internal chats: agents seen only there get their own hollow node; the rest (NEON, PLUMB) keep the one they have
 const map=INTERNAL.names.map(n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(1)}return i});
-const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=names.length, END=M.length;
-const boss=names.map(n=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):-1), inner=i=>i>=OPEN, SHARE=.12; // an internal message counts 12% towards size
+// PLUMB, NEON and CODEX share a machine. From their first local message on, PLUMB's node is a circle with the three inside,
+// and the outside talks with that circle; NEON had a node of its own before. SELF is PLUMB as one of the three.
+const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), SELF=names.push('PLUMB')-1; house.push(1);
+const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=4096; let END=M.length; // N: only for link keys, more than there will ever be agents
+const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
+const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i===SELF||i!==PAL&&LOCAL.includes(i)?PAL:-1), boss=home.map((b,i)=>MOVES.includes(i)?-1:b), mates=(a,b)=>boss[a.i]>=0&&boss[a.i]===boss[b.i]; let merged=false; // boss: whose circle an agent is in right now
+const INSIDE=names.map((_,i)=>i>=OPEN), inner=i=>INSIDE[i], SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T0=M[0][0], T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]), HALF=18*3600, FLY=950;
-let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, feedDirty=true, C={};
+let T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]); const T0=M[0][0], HALF=18*3600, FLY=950;
+let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, C={};
 
 // ---- agents and links. Link strength and activity halve every 18 hours of chat time; an agent shrinks away
 // over the 6 hours after its last post (1 hour if it was only mentioned).
-const nodes=names.map((name,i)=>{const a=i*2.39996;return{i,name,x:0,y:0,vx:0,vy:0,sent:0,act:0,at:0,until:0,stay:1,on:false,show:0,glow:0,ang:a}});
+const agent=(name,i)=>{const a=i*2.39996;return{i,name,x:0,y:0,vx:0,vy:0,sent:0,act:0,at:0,until:0,stay:1,on:false,show:0,glow:0,ang:a,in:boss[i]<0?0:1}}, nodes=names.map(agent); // in: 1 inside a team's circle, 0 outside, in between while moving in
 let links=new Map();
 const fade=(w,t)=>w*2**(-(now-t)/HALF);
 const POST=6*3600, NAMED=3600, here=n=>n.on&&n.until>now, life=n=>here(n)?Math.min(1,(n.until-now)/(n.stay/2)):0;
 const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const theme=()=>{C={bg:css('--bg'),ink:css('--ink'),soft:css('--soft'),line:css('--line'),panel:css('--panel'),house:css('--house'),guest:css('--guest'),gold:css('--gold'),team:css('--team'),dark:0};C.dark=mix(C.bg,C.bg,0).match(/\d+/)[0]<128;drawPlot()};
 const col=i=>house[i]?C.house:C.guest;
-const core=n=>boss[n.i]>=0?4+Math.sqrt(n.sent)*Math.min(W,H)/2900:5+Math.sqrt(n.sent)*Math.min(W,H)/1500+Math.min(3,n.glow*3), radius=n=>Math.max(core(n),n.team||0);
-const crew=boss.reduce((o,b,i)=>{if(b>=0)(o[b]??=[]).push(i);return o},{}); // team node -> its members
+const core=n=>{const s=Math.sqrt(n.sent)*Math.min(W,H);return n.in*(4+s/2900)+(1-n.in)*(5+s/1500+Math.min(3,n.glow*3))}, radius=n=>Math.max(core(n),n.team||0);
+const crew=home.reduce((o,b,i)=>{if(b>=0)(o[b]??=[]).push(i);return o},{}); // team node -> its members
 const RIM=2.8;
 function snug(rs){ // pack a team into the smallest circle: everyone touches its rim and both neighbours. Returns [radius, angle of each]
   const n=rs.length; if(n<2)return[(rs[0]||0)+RIM,[0]];
@@ -120,61 +137,96 @@ function snug(rs){ // pack a team into the smallest circle: everyone touches its
   const spare=(2*Math.PI-all(hi))/n, at=[]; let w=n===2?Math.PI:-Math.PI*(n===3?.5:.75); for(let i=0;i<n;i++){at.push(w);w+=turn(hi,i)+spare} return[hi+RIM,at];
 }
 
-function join(n,near,stay){
-  if(now+stay>n.until){n.until=now+stay;n.stay=stay} if(n.on&&n.show>0)return; n.on=true;
-  const c=near&&near.on?near:null, d=Math.min(W,H)*(c?.16:.22);
-  n.x=(c?c.x:W/2)+Math.cos(n.ang)*d; n.y=(c?c.y:H/2)+Math.sin(n.ang)*d; n.vx=n.vy=0; n.show=0;
+function join(n,near,stay,live){
+  if(now+stay>n.until){n.until=now+stay;n.stay=stay} if(n.on&&n.show>0)return; if(n.on&&!live)return;
+  n.on=true; n.show=live?.001:0; n.vx=n.vy=0; if(live&&boss[n.i]<0)place(n,near&&near.on?near:null);
 }
-let over=0, pulses=[], rings=[];
-function apply(m,live,clock){
-  const [t,f,to]=m, s=nodes[f], q=m[6]?SHARE:1; now=t; if(boss[f]>=0)join(nodes[boss[f]],null,POST); join(s,nodes[boss[f]>=0?boss[f]:to[0]],POST);
+let live=false, wish=0, over=0, pulses=[], rings=[];
+function apply(m,live,clock){ // who the message goes between in the graph
+  const [t,f,to]=m; if(!merged&&t>=MERGE){merged=true;for(const i of MOVES){boss[i]=PAL;if(live)enter(nodes[i])}}
+  if(!merged||SEAT[f]<0&&!to.some(j=>SEAT[j]>=0))return send(m,f,to,live,clock);
+  if(SEAT[f]<0)return send(m,f,[...new Set(to.map(j=>SEAT[j]<0?j:PAL))],live,clock); // to one of the three: to their circle
+  const near=to.filter(j=>SEAT[j]>=0).map(j=>SEAT[j]), far=to.filter(j=>SEAT[j]<0);
+  if(m[6]||near.length&&!far.length)return send(m,SEAT[f],near,live,clock);
+  send(m,PAL,far,live,clock); const own=[t,f,to];own[6]=2; send(own,SEAT[f],near,live,clock); // from their circle; the one who wrote it lights up
+}
+const enter=n=>{const c=nodes[PAL];n.ox=n.x-c.x;n.oy=n.y-c.y};
+function send(m,f,to,live,clock){
+  const t=m[0], s=nodes[f], q=m[6]?SHARE:1; now=t; if(boss[f]>=0)join(nodes[boss[f]],null,POST,live); join(s,nodes[boss[f]>=0?boss[f]:to[0]],POST,live);
   s.act=fade(s.act,s.at)+(m[6]?.4:1); s.at=t; s.sent+=q;
   for(const j of to){
-    const d=nodes[j]; join(d,boss[j]>=0?nodes[boss[j]]:s,NAMED); const k=f<j?f*N+j:j*N+f; let l=links.get(k);
+    const d=nodes[j]; join(d,boss[j]>=0?nodes[boss[j]]:s,NAMED,live); const k=f<j?f*N+j:j*N+f; let l=links.get(k);
     if(!l)links.set(k,l={a:nodes[Math.min(f,j)],b:nodes[Math.max(f,j)],w:0,t});
     l.w=fade(l.w,l.t)+q; l.t=t;
-    if(live&&pulses.length<700){const gap=boss[f]<0?'at'+f:'sent'; if(clock-(l[gap]??-1e9)>(boss[f]<0?260:420)){l[gap]=clock;pulses.push({s,d,t:clock,f,q:m[6]})}} // messages on one line keep their distance
+    if(live&&pulses.length<700){const gap=boss[f]<0?'at'+f:'sent'; if(clock-(l[gap]??-1e9)>(boss[f]<0?260:420)){l[gap]=clock;pulses.push({s,d,t:clock,f,q:m[6],m})}} // messages on one line keep their distance
   }
-  if(live){s.glow=1; if(!to.length&&!(clock-s.rang<260)){s.rang=clock;rings.push({s,t:clock})}}
+  if(live){s.glow=1; if(!to.length&&m[6]!==2&&!(clock-s.rang<260)){s.rang=clock;rings.push({s,t:clock})}}
 }
 function jump(i){ // rebuild the state at message i, keeping agents where they already are
-  const keep=nodes.map(n=>[n.on,n.x,n.y]);
+  live=false; const keep=nodes.map(n=>n.on&&n.show>0), was=merged; merged=false; for(const n of MOVES)boss[n]=-1;
   for(const n of nodes){n.sent=n.act=n.at=n.until=n.glow=n.show=0;n.on=false}
   links=new Map(); pulses=[]; rings=[]; now=T0; calmDown();
   for(let k=0;k<i;k++)apply(M[k],false);
-  nodes.forEach((n,k)=>{if(n.on&&keep[k][0]){n.x=keep[k][1];n.y=keep[k][2]} n.show=life(n)});
-  done=i; feedDirty=true;
-  for(let k=0;k<260;k++)step(1);
+  if(merged!==was)for(const n of MOVES){if(merged)enter(nodes[n]);else keep[n]=false}
+  for(const n of nodes)if(!keep[n.i])n.in=boss[n.i]<0?0:1;
+  const come=nodes.filter(n=>{n.show=life(n);n.vx=n.vy=0;return n.show>0&&boss[n.i]<0&&!keep[n.i]}).sort((a,b)=>b.sent-a.sent); for(const n of come)n.show=0;
+  for(const n of come){place(n,null);n.show=life(n)}
+  done=i; newest();
+  room=0; for(let k=0;k<260;k++)step(1,true);
+  for(const n of calm?nodes:come){n.x=n.sx??n.x;n.y=n.sy??n.y} // newcomers are simply there; the others glide to their new places
+  follow(0);
 }
 
 // ---- layout
-function step(q){
-  const on=nodes.filter(n=>n.on&&boss[n.i]<0&&(n.show>0||here(n))), n=on.length; if(!n)return;
-  const top=64, bot=W<500?66:50, side=44, cx=W/2, rx=W/2-side, ry=(H-top-bot)/2, cy=top+(H-top-bot)/2, k=Math.sqrt((W-2*side)*(H-top-bot)/(n+3)), ax=Math.max(.75,Math.min(1.7,W/H));
-  for(const a of on){a.r=core(a);a.fx=(cx-a.x)*.02/ax;a.fy=(cy-a.y)*.02*ax}
-  for(const b in crew){ // a team's node opens up around its members, and everyone else stays outside it
-    const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>here(n)||n.show>.01), fit=snug(T.map(core)); 
-    const R=c.on&&T.length?fit[0]:0; c.arc=fit[1]; c.team=(c.team||0)+(R-(c.team||0))*Math.min(1,.16*q); if(!R&&c.team<1)c.team=0;
-    if(c.team&&c.on)for(const a of on)if(a!==c&&boss[a.i]<0){const dx=a.x-c.x||.1,dy=a.y-c.y||.1,d=Math.hypot(dx,dy),o=c.team+a.r+20-d;if(o>0){a.fx+=dx/d*o*.35;a.fy+=dy/d*o*.35;c.fx-=dx/d*o*.03;c.fy-=dy/d*o*.03}}
-  }
+// Made for agents coming and going. Each agent has a presence from 0 to 1 that follows its size: it pushes others only as hard as it is
+// present, so a newcomer gives way to those already there and a leaver lets go gradually. There is no momentum to overshoot with. The layout lives in
+// sx, sy; what is drawn (x, y) glides after it.
+const ROOF=64, SIDE=44, GAPX=34, GAPY=22, ramp=v=>v*v*(3-2*v), there=n=>ramp(Math.min(1,n.show*1.6));
+let room=0; // typical distance between agents; changes slowly
+const box4=()=>{const bot=W<500?66:50;return[W/2,ROOF+(H-ROOF-bot)/2,W/2-SIDE,(H-ROOF-bot)/2]};
+const wide=n=>Math.max(core(n),n.team||0);
+function strengths(n){const o=[];for(const l of links.values()){const b=l.a===n?l.b:l.b===n?l.a:0;if(b&&boss[b.i]<0&&here(b)&&b.show>0){const w=fade(l.w,l.t);if(w>.05)o.push([b,w])}}return o}
+function place(n,near){ // the calmest free spot close to the agents it talks with
+  const [cx,cy,rx,ry]=box4(), on=nodes.filter(b=>b!==n&&b.on&&b.show>0&&boss[b.i]<0), k=room||Math.min(W,H)*.25, T=strengths(n); if(near&&boss[near.i]<0&&!T.some(t=>t[0]===near))T.push([near,1]);
+  let sx=0,sy=0,sw=0; for(const[b,w]of T){const q=Math.log2(1+w);sx+=b.sx*q;sy+=b.sy*q;sw+=q} const ox=sw?sx/sw:cx, oy=sw?sy/sw:cy; let best=1e9,X=cx,Y=cy;
+  const test=(x,y,bonus)=>{const e=(((x-cx)/rx)**4+((y-cy)/ry)**4)**.25;if(e>.97)return; let c=e*e*.6-bonus+(sw?Math.hypot(x-ox,y-oy)/k*.5:0);
+    for(const b of on){const dx=x-b.sx,dy=y-b.sy,s=wide(n)+wide(b),u=((dx/(s+GAPX))**4+(dy/(s+GAPY))**4)**.25;c+=there(b)*(.35*k*k/(dx*dx+dy*dy+k*k*.05)+(u<1.15?4*(1.15-u):0))} if(c<best){best=c;X=x;Y=y}};
+  if(n.sx!==undefined)test(n.sx,n.sy,.5); // where it was last time, if that is still free
+  for(let r=0;r<5;r++)for(let i=0;i<18;i++){const a=n.ang+i*Math.PI/9+r*.17,d=k*(.55+r*.42);test(ox+Math.cos(a)*d*1.2,oy+Math.sin(a)*d*.9,0)}
+  if(best===1e9){X=cx+Math.cos(n.ang)*rx*.6;Y=cy+Math.sin(n.ang)*ry*.6}
+  n.sx=n.x=X;n.sy=n.y=Y;
+}
+function step(q,settle){
+  const on=nodes.filter(n=>n.on&&boss[n.i]<0&&n.show>0), n=on.length; if(!n)return;
+  const [cx,cy,rx,ry]=box4(), ax=Math.max(.75,Math.min(1.7,W/H)); let sum=0;
+  for(const a of on){a.p=there(a);sum+=a.p;a.r=core(a)}
+  const want=Math.sqrt(4*rx*ry/(sum+3)); room=room?room+(want-room)*Math.min(1,(settle?.2:.02)*q):want; const k=room;
+  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>boss[n.i]>=0&&(here(n)||n.show>.01)), fit=snug(T.map(core)); // a team's node opens up around its members
+    const R=c.on&&T.length?fit[0]:0, to=R||core(c); c.arc=fit[1]; if(R&&!c.team)c.team=core(c); if(c.team){c.team+=(to-c.team)*Math.min(1,.1*q);if(!R&&Math.abs(to-c.team)<.5)c.team=0}} // it starts from and returns to the plain circle
+  for(const a of on){a.r=wide(a);a.fx=(cx-a.sx)*.02/ax;a.fy=(cy-a.sy)*.02*ax;a.st=.02} // st: how stiff the sum of all pulls is, so that no step can overshoot
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-    const a=on[i],b=on[j]; let dx=a.x-b.x||.1,dy=a.y-b.y||.1; const d2=dx*dx+dy*dy+60, f=k*k*.0095/d2;
-    a.fx+=dx*f;a.fy+=dy*f;b.fx-=dx*f;b.fy-=dy*f;
-    const ox=(a.r+b.r+34)-Math.abs(dx), oy=(a.r+b.r+22)-Math.abs(dy); // keep names from sitting on each other
-    if(ox>0&&oy>0){ if(ox/1.6<oy){const p=Math.sign(dx)*ox*.3;a.fx+=p;b.fx-=p}else{const p=Math.sign(dy)*oy*.3;a.fy+=p;b.fy-=p} }
+    const a=on[i],b=on[j], dx=a.sx-b.sx||.1,dy=a.sy-b.sy||.1, d2=dx*dx+dy*dy+k*k*.03, f=k*k*.0095/d2;
+    a.fx+=dx*f*b.p;a.fy+=dy*f*b.p;a.st+=f*b.p; b.fx-=dx*f*a.p;b.fy-=dy*f*a.p;b.st+=f*a.p;
+    const s=a.r+b.r, X=s+GAPX, Y=s+GAPY, u=dx/X, v=dy/Y, e=(u**4+v**4)**.25; // names and circles keep a rounded box free around them
+    if(e<1){const z=.12, gx=u**3/X, gy=v**3/Y, l=Math.hypot(gx,gy)||1, o=(1-e)*Math.min(X,Y)*z, px=gx/l*o, py=gy/l*o; a.fx+=px*b.p;a.fy+=py*b.p;a.st+=z*b.p; b.fx-=px*a.p;b.fy-=py*a.p;b.st+=z*a.p}
   }
   for(const l of links.values()){
-    const w=fade(l.w,l.t); if(w<.05||!here(l.a)||!here(l.b)||boss[l.a.i]>=0||boss[l.b.i]>=0)continue;
-    const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1,f=Math.min(.006,.0009*Math.log2(1+w))*(d-k*.75)/d;
-    l.a.fx+=dx*f;l.a.fy+=dy*f;l.b.fx-=dx*f;l.b.fy-=dy*f;
+    const w=fade(l.w,l.t), to=w<.05||!here(l.a)||!here(l.b)?0:Math.min(.006,.0009*Math.log2(1+w)); l.pull=(l.pull||0)+(to-(l.pull||0))*Math.min(1,(settle?1:.05)*q); // a burst of messages pulls gently
+    const a=l.a,b=l.b; if(l.pull<1e-5||boss[a.i]>=0||boss[b.i]>=0||!(a.show>0&&b.show>0))continue;
+    const dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy)||1,f=l.pull*(d-k*.75)/d;
+    a.fx+=dx*f*b.p;a.fy+=dy*f*b.p;a.st+=l.pull*b.p; b.fx-=dx*f*a.p;b.fy-=dy*f*a.p;b.st+=l.pull*a.p;
   }
   for(const a of on){
-    a.vx=(a.vx+a.fx*q)*.8;a.vy=(a.vy+a.fy*q)*.8; const v=Math.hypot(a.vx,a.vy),m=v>7?7/v:1;
-    a.x+=a.vx*m*q; a.y+=a.vy*m*q;
-    const pad=a.team?Math.max(0,a.team-30):0, u=(a.x-cx)/(rx-pad), z=(a.y-cy)/Math.max(20,ry-pad), e=(u**4+z**4)**.25; if(e>1){a.x=cx+u/e*(rx-pad);a.y=cy+z/e*Math.max(20,ry-pad)} // rounded edge leaves the corners free
+    const g=(settle?Math.min(4,.5/a.st):Math.min(2,.25/a.st))*q, x=a.fx*g, y=a.fy*g, v=Math.hypot(x,y), m=1/(1+v/(settle?40:5)); a.sx+=x*m; a.sy+=y*m;
+    const pad=a.team?Math.max(0,a.team-30):0, X=rx-pad, Y=Math.max(20,ry-pad), u=(a.sx-cx)/X, z=(a.sy-cy)/Y, e=(u**4+z**4)**.25; if(e>1){a.sx=cx+u/e*X;a.sy=cy+z/e*Y} // rounded edge leaves the corners free
   }
-  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>here(n)||n.show>.01); // spaced evenly, whoever is present
-    T.forEach((a,k)=>{const w=c.arc?.[k]??0,d=T.length>1?Math.max(0,(c.team||0)-RIM-core(a)):0,u=Math.cos(w)*d,v=Math.sin(w)*d,e=a.ox===undefined||a.show<.02?1:Math.min(1,.25*q);
+  if(!settle)follow(q);
+}
+function follow(q){ // what is drawn eases after the layout: it starts and stops softly
+  for(const a of nodes)a.in+=((boss[a.i]<0?0:1)-a.in)*Math.min(1,.06*q);
+  const s=.11; for(const a of nodes)if(a.on&&boss[a.i]<0&&a.sx!==undefined){a.vx+=((a.sx-a.x)*s*s-2*s*a.vx)*q;a.vy+=((a.sy-a.y)*s*s-2*s*a.vy)*q;a.x+=a.vx*q;a.y+=a.vy*q}
+  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>boss[n.i]>=0&&(here(n)||n.show>.01)); // spaced evenly, whoever is present
+    T.forEach((a,k)=>{const w=c.arc?.[k]??0,d=T.length>1?Math.max(0,(c.team||0)-RIM-core(a)):0,u=Math.cos(w)*d,v=Math.sin(w)*d,e=a.ox===undefined||a.show<.02?1:Math.min(1,(a.in>.95?.12:.05)*q);
       a.ox=(a.ox||0)+(u-(a.ox||0))*e;a.oy=(a.oy||0)+(v-(a.oy||0))*e;a.x=c.x+a.ox;a.y=c.y+a.oy})}
 }
 
@@ -182,6 +234,7 @@ function step(q){
 const bend=(a,b)=>{const s=a.i<b.i?1:-1;return[(a.x+b.x)/2-(b.y-a.y)*.13*s,(a.y+b.y)/2+(b.x-a.x)*.13*s]};
 const at=(a,c,b,t)=>{const u=1-t;return[u*u*a.x+2*u*t*c[0]+t*t*b.x,u*u*a.y+2*u*t*c[1]+t*t*b.y]};
 const sees=(a,b)=>focus<0||a.i===focus||b&&b.i===focus;
+const flies=p=>sees(p.s,p.d)||p.m[1]===focus||(p.d.i===PAL||boss[p.d.i]===PAL)&&p.m[2].includes(focus);
 const lit=n=>focus<0||n.i===focus||boss[n.i]===focus||boss[focus]===n.i||links.has(Math.min(n.i,focus)*N+Math.max(n.i,focus))?1:.25;
 // a message in flight: one smooth tapered comet. Its tail is where the head was a moment ago, so it stretches on the way and is drawn into the receiver at the end
 const TAIL=.42, ease=e=>e<=0?0:e>=1?1:e<.5?2*e*e:1-2*(1-e)**2;
@@ -202,13 +255,13 @@ function draw(clock){
   {
     g.strokeStyle=C.soft;
     for(const l of links.values()){
-      const w=fade(l.w,l.t); if(w<.08||boss[l.a.i]>=0)continue;
+      const w=fade(l.w,l.t); if(w<.08||mates(l.a,l.b))continue;
       const c=bend(l.a,l.b), s=Math.log2(1+w);
       g.globalAlpha=(sees(l.a,l.b)?Math.min(.5,.06+s*.06):.03)*Math.min(l.a.show,l.b.show); g.lineWidth=Math.min(6,.6+s*.7);
       g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(c[0],c[1],l.b.x,l.b.y);g.stroke();
     }
     for(const p of pulses){
-      if(!sees(p.s,p.d)||boss[p.f]>=0)continue;
+      if(!flies(p)||mates(p.s,p.d))continue;
       comet(p,(clock-p.t)/FLY);
     }
     for(const b in crew){ const c=nodes[b]; if(!c.team||c.show<.01)continue; const k=c.show, r=c.team*k; // the team circle
@@ -224,14 +277,14 @@ function draw(clock){
     const act=fade(n.act,n.at), live=Math.min(1,.38+act*.25), r=radius(n)*n.show, dim=lit(n);
     if(n.glow>.02){g.globalAlpha=n.glow*(boss[n.i]>=0?.35:.28)*dim;g.fillStyle=col(n.i);g.beginPath();g.arc(n.x,n.y,boss[n.i]>=0?r:r+9*n.glow,0,7);g.fill()}
     if(boss[n.i]<0){g.globalAlpha=1;g.fillStyle=C.bg;g.beginPath();g.arc(n.x,n.y,r+2,0,7);g.fill()}
-    g.globalAlpha=live*dim*n.show;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill()}
+    g.globalAlpha=live*dim*n.show;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)||boss[n.i]>=0){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill()}
     if(n.i===focus||n.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(n.x,n.y,r+4,0,7);g.stroke()}
   }
   // inside a team: straight lines from centre to centre, drawn over the members, with a dot for each message
   g.strokeStyle=g.fillStyle=C.ink;
-  for(const l of links.values()){ const w=fade(l.w,l.t); if(boss[l.a.i]<0||w<.03)continue; const k=Math.min(l.a.show,l.b.show)*Math.min(lit(l.a),lit(l.b));
+  for(const l of links.values()){ const w=fade(l.w,l.t); if(!mates(l.a,l.b)||w<.03)continue; const k=Math.min(l.a.show,l.b.show)*Math.min(lit(l.a),lit(l.b));
     g.globalAlpha=Math.min(.75,.25+Math.log2(1+w)*.1)*k;g.lineWidth=Math.min(1.6,.7+Math.log2(1+w)*.15);g.beginPath();g.moveTo(l.a.x,l.a.y);g.lineTo(l.b.x,l.b.y);g.stroke() }
-  for(const p of pulses){ if(boss[p.f]<0)continue; const e=(clock-p.t)/FLY, t=e<.5?2*e*e:1-2*(1-e)**2; if(e<0||e>1)continue; g.globalAlpha=Math.min(lit(p.s),lit(p.d));g.beginPath();g.arc(p.s.x+(p.d.x-p.s.x)*t,p.s.y+(p.d.y-p.s.y)*t,Math.min(2,core(p.s)*.26),0,7);g.fill() }
+  for(const p of pulses){ if(!mates(p.s,p.d))continue; const e=(clock-p.t)/FLY, t=e<.5?2*e*e:1-2*(1-e)**2; if(e<0||e>1)continue; g.globalAlpha=Math.min(lit(p.s),lit(p.d));g.beginPath();g.arc(p.s.x+(p.d.x-p.s.x)*t,p.s.y+(p.d.y-p.s.y)*t,Math.min(2,core(p.s)*.26),0,7);g.fill() }
   g.textAlign='center';g.textBaseline='top';g.lineJoin='round';g.strokeStyle=C.bg;g.fillStyle=C.ink;
   // names: busiest first, and a name that would cover another one waits
   const rank=n=>(n.i===focus||n.i===hot?1e6:0)+fade(n.act,n.at)*4+Math.sqrt(n.sent)+(n.named?6:0)+(boss[n.i]>=0?1e4:0), boxes=on.map(n=>{const r=radius(n);const e=n.team?r*.8:r;return[n,n.x-e,n.y-e,n.x+e,n.y+e,1]});
@@ -247,16 +300,18 @@ function draw(clock){
   g.globalAlpha=1;
 }
 // ---- speedup chart, which is also the timeline
-const PACE=[[.25,'15 min/s'],[.5,'30 min/s'],[1,'1 hour/s'],[2,'2 hours/s'],[4,'4 hours/s'],[8,'8 hours/s'],[16,'16 hours/s']]; let pace=2;
+const PACE=[[1/60,'1 min/s'],[1/30,'2 min/s'],[1/12,'5 min/s'],[.25,'15 min/s'],[.5,'30 min/s'],[1,'1 hour/s'],[2,'2 hours/s'],[4,'4 hours/s'],[8,'8 hours/s'],[16,'16 hours/s']]; let pace=5;
 const runs=[8,16].map(bits=>SPEED.tests.map((_,k)=>SPEED.points.filter(p=>p[1]===k&&p[2]===bits)));
 const begins=SPEED.tests.map((_,k)=>SPEED.points.find(p=>p[1]===k)[0]);
 const dense=[8,16].map(b=>SPEED.dense.filter(p=>p[1]===b));
-const NEW=false, RAISED=1798306966; // NEW also shows the goals set on Dec 26, 17:42 UTC (the video does)
-const GOALS=[{v:3.25,q:0},{v:2.46,q:1},...(NEW?[{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}]:[])], RANGE=NEW?3:2.8, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
+const RAISED=1798306966; // higher goals were set on Dec 26, 17:42 UTC
+const GOALS=[{v:3.25,q:0},{v:2.46,q:1},{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}], RANGE=3, ASIDE=.3, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
 const hits=GOALS.map(o=>runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0]); // when each was first reached
 const L=30, R=152, TOP=22, BASE=20, PW=()=>plot.clientWidth, PH=()=>plot.clientHeight;
 const px=t=>L+(t-T0)/(T1-T0)*(PW()-L-R), py=v=>PH()-BASE-(v-1)/RANGE*(PH()-BASE-TOP);
 const dayName=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const posts=names.map(()=>[]); M.forEach((m,i)=>posts[m[1]].push(i)); // the messages each agent wrote
+const busy=i=>{const h=new Map();for(const k of posts[i]){const t=Math.floor(M[k][0]/3600)*3600;h.set(t,(h.get(t)||0)+1)}return h};
 function drawPlot(){
   const w=PW(),h=PH(),r=Math.min(2,devicePixelRatio||1); if(!w)return;
   if(plot.width!==(w*r|0)||plot.height!==(h*r|0)){plot.width=w*r|0;plot.height=h*r|0}
@@ -264,15 +319,17 @@ function drawPlot(){
   c.font='500 13px '+F;c.textBaseline='middle';c.lineWidth=1;c.strokeStyle=C.line;c.fillStyle=C.soft;c.textAlign='left';
   for(const v of [1,2,3]){c.beginPath();c.moveTo(L,py(v));c.lineTo(w-R,py(v));c.stroke();c.fillText(v+'×',4,py(v))}
   c.textBaseline='alphabetic';c.textAlign='center';
+  if(focus>=0){ // when the chosen agent wrote: one mark per hour, taller for more messages
+    c.fillStyle=col(focus);for(const[t,n]of busy(focus)){const H=Math.min(12,3+2.4*Math.log2(1+n));c.fillRect(px(t),py(1)-H,Math.max(1.5,px(t+3600)-px(t)-.5),H)} c.fillStyle=C.soft}
   const every=w<420?8:w<640?6:w<1000?3:2; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0)c.fillText(dayName.format(d*864e5),Math.max(L+20,px(d*86400)),h-3);
   // a break where the test changes; its name shows once the replay reaches it and there is room
   begins.forEach((b,k)=>{ if(b>now)return; const a=px(b), next=begins[k+1]??T1, room=px(next)-a;
     if(k){c.strokeStyle=C.soft;c.globalAlpha=.6;c.setLineDash([2,4]);c.beginPath();c.moveTo(a,4);c.lineTo(a,h-BASE);c.stroke();c.setLineDash([]);c.globalAlpha=1}
     c.textAlign='left';c.fillStyle=C.soft;const full=SPEED.tests[k],name=[full,full.replace(/, .*/,'')].find(n=>c.measureText(n).width+10<room);if(name&&(k!==0||room>90))c.fillText(name,a+6,14)});
   // the original goals: dashed, with a tick once the measured line has passed them
-  GOALS.forEach(({v,q,at},i)=>{ const seen=at?Math.max(0,Math.min(1,(now-at)/21600)):1; if(!seen)return; const y=py(v), near=NEW&&q?Math.max(0,Math.min(1,(now-RAISED)/21600))*3.5*(at?-1:1):0, a=px(GOALAT)+7, met=hits[i]<=now, show=h>150||!q, t=`${at?'new goal':'goal'} ${v}×`+(met?' ✓':''); c.font='600 13px '+F; const low=h<=150, tw=labels[i]=show&&!low?c.measureText(t).width+8:0;
-    c.strokeStyle=c.fillStyle=met?C.gold:q?C.soft:C.ink;c.globalAlpha=.75*seen;c.lineWidth=1.5;c.setLineDash([7,5]);c.beginPath();c.moveTo(a+tw,y);c.lineTo(w-R,y);c.stroke();c.setLineDash([]);
-    if(show){c.globalAlpha=seen;c.textAlign=low?'right':'left';c.textBaseline='middle';c.fillText(t,low?a-13:a,y+near)} c.globalAlpha=1;c.textBaseline='alphabetic' });
+  GOALS.forEach(({v,q,at},i)=>{ const seen=at?Math.max(0,Math.min(1,(now-at)/21600)):1; if(!seen)return; const y=py(v), near=q?Math.max(0,Math.min(1,(now-RAISED)/21600))*3.5*(at?-1:1):0, a=px(GOALAT)+7, met=hits[i]<=now, show=h>150||!q, t=`${at?'new goal':'goal'} ${v}×`+(met?' ✓':''); c.font='600 13px '+F; const low=h<=150, off=q&&!low?(w-R-a)*ASIDE:0, tw=labels[i]=show&&!low?off+c.measureText(t).width+8:0; // 16-bit labels sit further right, in the gap between the two curves
+    c.strokeStyle=c.fillStyle=met?C.gold:q?C.soft:C.ink;c.globalAlpha=.75*seen;c.lineWidth=1.5;c.setLineDash([7,5]);c.beginPath();if(off){c.moveTo(a,y);c.lineTo(a+off-8,y)}c.moveTo(a+tw,y);c.lineTo(w-R,y);c.stroke();c.setLineDash([]);
+    if(show){c.globalAlpha=seen;c.textAlign=low?'right':'left';c.textBaseline='middle';c.fillText(t,low?a-13:a+off,y+near)} c.globalAlpha=1;c.textBaseline='alphabetic' });
   const tips=[];
   runs.forEach((tests,q)=>{ c.strokeStyle=q?C.soft:C.ink;c.lineWidth=q?2:3;c.lineJoin='round';
     for(const pts of tests){let open=false;c.beginPath();for(const p of pts){if(p[0]>now)break;const X=px(p[0]),Y=py(p[3]);open?c.lineTo(X,Y):c.moveTo(X,Y);open=true;tips[q]=p}c.stroke()}});
@@ -290,13 +347,35 @@ function drawPlot(){
 }
 const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-L)/(b.width-L-R)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-let touched=-1e9; for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // the list holds still while someone is aiming at it or has scrolled down
-function drawFeed(){
-  const out=[]; for(let i=done-1;i>=0&&out.length<30&&i>done-4000;i--){const m=M[i];if(focus<0||m[1]===focus||m[2].includes(focus))out.push(m)}
-  feed.replaceChildren(...out.map(m=>{
-    const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
-    a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');
-    b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(b,s);li.append(a);return li}));
+// ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
+const KEEP=40, hour=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
+let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], skipped=false, spot=0; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; spot: where the page last scrolled the list to
+const mine=m=>focus<0||m[1]===focus||m[2].includes(focus), floor=()=>feed.scrollHeight-feed.clientHeight, slideTo=y=>{feed.scrollTop=y;spot=feed.scrollTop};
+const newest=()=>{fresh=stick=true;touched=-1e9;feedAt=0};
+for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // it holds still for a moment while someone is aiming at it, and for as long as it is scrolled up
+feed.addEventListener('wheel',e=>{if(e.deltaY<0&&feed.scrollTop>0)stick=false},{passive:true});
+feed.addEventListener('scroll',()=>{if(floor()-feed.scrollTop<2)stick=true;else if(feed.scrollTop<spot-1)stick=false},{passive:true});
+$('newer').addEventListener('click',()=>{newest();feed.focus({preventScroll:true})});
+function item(m){
+  const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span'),t=document.createElement('time');
+  a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');t.textContent=hour.format(m[0]*1000);
+  b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);return li}
+function fill(){ // the last messages up to now, none left out
+  const out=[]; for(let i=done-1;i>=0&&out.length<KEEP;i--)if(mine(M[i]))out.push(M[i]);
+  feed.replaceChildren(...out.reverse().map(item)); seen=done;queue=[];fresh=skipped=false;slideTo(floor()) }
+function feedFrame(clock,dt){
+  const idle=performance.now()-touched>1200, since=clock-feedAt;
+  if(!playing&&!box.open&&skipped&&stick)fresh=true; // stopped: show what was left out
+  if(fresh){if(since>140){fill();feedAt=clock}}
+  else{
+    for(;seen<done;seen++)if(mine(M[seen]))queue.push(M[seen]);
+    if(stick&&idle&&queue.length&&since>(queue.length<4?300:750)){ // too many to read: list only the latest
+      const many=queue.length>3, m=many?queue.at(-1):queue.shift(); if(many){queue=[];skipped=true}
+      const li=item(m);li.firstChild.classList.add('new');feed.append(li);feedAt=clock;
+      if(feed.children.length>KEEP){const h=feed.scrollHeight;feed.firstChild.remove();slideTo(feed.scrollTop-(h-feed.scrollHeight))} }
+    const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left*Math.min(1,dt*11)));
+  }
+  $('newer').hidden=stick||!queue.length; const t=live?liveNote():skipped&&playing?'Newest at the bottom. Pause to see every message':'Newest at the bottom'; if($('order').textContent!==t)$('order').textContent=t;
 }
 
 // ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
@@ -336,8 +415,8 @@ function burst(c,g,s,words,vw){
 const HOURS={}; M.forEach(m=>{const k=(m[6]?'i/':'p/')+new Date(m[0]*1000).toISOString().slice(0,13);m[7]=k;m[8]=(HOURS[k]??=[]).push(m)-1});
 const box=$('box'), bodyEl=$('text'), texts={}, waits={}; let trail=[], held=false;
 window.FULL=(k,l)=>{texts[k]=l};
-const load=k=>texts[k]?Promise.resolve(texts[k]):waits[k]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='text/'+k+'.js';s.onload=()=>texts[k]?ok(texts[k]):no();s.onerror=()=>{delete waits[k];s.remove();no()};document.head.append(s)});
-const idOf=m=>'#'+m[7].replace('/','-')+'-'+m[8], byId=h=>{const q=/^#([pi])-(\d{4}-\d\d-\d\dT\d\d)-(\d+)$/.exec(h);return q&&HOURS[q[1]+'/'+q[2]]?.[+q[3]]};
+const load=(k,i=0)=>texts[k]?.length>i?Promise.resolve(texts[k]):waits[k]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='text/'+k+'.js'+(HOURS[k]?.fresh?'?'+HOURS[k].length:'');s.onload=()=>{delete waits[k];texts[k]?ok(texts[k]):no()};s.onerror=()=>{delete waits[k];s.remove();no()};document.head.append(s)});
+const idOf=m=>m[7]?'#'+m[7].replace('/','-')+'-'+m[8]:'#c-'+m.id+'-'+m.k, byId=h=>{const c=/^#c-(\d+)-(\d+)$/.exec(h);if(c)return M.filter(m=>m[5].endsWith('issuecomment-'+c[1]))[+c[2]]; const q=/^#([pi])-(\d{4}-\d\d-\d\dT\d\d)-(\d+)$/.exec(h);return q&&HOURS[q[1]+'/'+q[2]]?.[+q[3]]};
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blob=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:blob|raw)\/([^?#]+)/, rawOf=u=>u.replace(blob,'https://raw.githubusercontent.com/$1/$2').replace(/[?#].*$/,'');
 const isDoc=u=>blob.test(u)&&/\.(?:md|png|jpe?g|gif|svg|webp)$/i.test(u.replace(/[?#].*$/,'')), pic=/\.(?:png|jpe?g|gif|svg|webp)$/i;
@@ -381,7 +460,7 @@ function show(v,back){ // v: a message, or {doc: address on GitHub}
   if(!box.open){held=playing;playing=false;label();box.showModal()} box.scrollTop=bodyEl.scrollTop=0;
   const out=$('source'); $('note').hidden=true;
   if(m){ $('title').textContent=`[${names[m[1]]} → ${m[3]}]`; $('date').textContent=day.format(m[0]*1000)+' UTC'+(m[6]?', internal chat':''); out.hidden=!m[5]; if(m[5])out.href='https://github.com/sokrypton/'+m[5]; bodyEl.textContent='Loading…';
-    load(m[7]).then(l=>{if(!stale())put(l[m[8]]||m[4],null,true)},()=>{if(stale())return;put(m[4],null,true);$('note').hidden=false;$('note').textContent=m[5]?'The full text could not be loaded, so this is the short version. The whole message is on GitHub.':'Only the short version of this internal message is available.'}) }
+    (m.full?Promise.resolve([]):load(m[7],m[8])).then(l=>{if(!stale())put(m.full||l[m[8]]||m[4],null,true)},()=>{if(stale())return;put(m[4],null,true);$('note').hidden=false;$('note').textContent=m[5]?'The full text could not be loaded, so this is the short version. The whole message is on GitHub.':'Only the short version of this internal message is available.'}) }
   else { const u=v.doc, name=decodeURIComponent(u.replace(/[?#].*$/,'').split('/').pop()), g=blob.exec(u); $('title').textContent=name; $('date').textContent=g[1]; out.hidden=false; out.href=u; 
     if(pic.test(name)){bodyEl.replaceChildren(Object.assign(new Image,{src:rawOf(u),alt:name}));return} bodyEl.textContent='Loading…';
     fetch(rawOf(u)).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(!stale())put(t,u.replace(/[?#].*$/,''),false)},()=>{if(!stale())bodyEl.textContent='This document could not be loaded here. It may have been moved or deleted. Try it on GitHub.'}) }
@@ -398,33 +477,42 @@ addEventListener('hashchange',route);
 // ---- loop
 function label(){$('play').textContent=playing?'Pause':now>=T1?'Replay':'Play'}
 function frame(clock){
+  requestAnimationFrame(frame); // first, so that one bad frame can never stop the replay
   const dt=Math.min(.1,(clock-last)/1000||0); last=clock;
-  if(playing&&!drag){
+  if(live&&!drag)liveFrame(clock);
+  else if(playing&&!drag){
     const rate=PACE[pace][0]*3600, from=now, to=Math.min(T1,from+dt*rate); // seconds of chat per second on screen
-    while(done<END&&M[done][0]<=to){apply(M[done],!calm,clock+(M[done][0]-from)/rate*1000);done++;feedDirty=true}
-    now=to; hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label()}
+    while(done<END&&M[done][0]<=to){apply(M[done],!calm,clock+(M[done][0]-from)/rate*1000);done++}
+    now=to; hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label();goLive()}
     $('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();
   }
   for(const n of nodes)if(n.on){const to=life(n);n.show=calm?to:n.show<to?Math.min(to,n.show+dt*2.5):Math.max(to,n.show-dt);n.glow*=Math.exp(-dt*3.2)}
-  over=now>=T1&&!drag?over+dt:0; const ease=Math.max(0,1-over/.5); // the layout comes to rest when the replay ends
+  over=now>=T1&&!drag&&!live?over+dt:0; const ease=Math.max(0,1-over/.5); // the layout comes to rest when the replay ends
   if(ease&&(!calm||playing))step(Math.min(1.5,dt*60)*ease); draw(clock); if(parties.length)celebrate(clock);
-  if(feedDirty&&clock-feedAt>140&&performance.now()-touched>1200&&!(feed.scrollTop>0&&(feed.matches(':hover')||feed.contains(document.activeElement)))){drawFeed();feedDirty=false;feedAt=clock}
-  requestAnimationFrame(frame);
+  feedFrame(clock,dt);
+  if(sign.was!==live+'|'+wish){sign.was=live+'|'+wish;sign()}
 }
 function size(){
   const w=$('stage').clientWidth,h=$('stage').clientHeight,r=Math.min(2,devicePixelRatio||1);
-  for(const n of nodes){n.x*=w/W;n.y*=h/H} W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
+  for(const n of nodes){n.x*=w/W;n.y*=h/H;if(n.sx!==undefined){n.sx*=w/W;n.sy*=h/H}} room=0; W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
-const setFocus=i=>{focus=i===focus?-1:i;feedDirty=true;feedAt=0};
+const who=$('who'), look=i=>{focus=i;who.value=i;newest();drawPlot(); // the address follows, so it can be shared: ?agent=KITE
+  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF)i=PAL;look(i===focus?-1:i)};
+for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
+  const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
+const visit=i=>{ look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
+  const next=posts[i].find(k=>M[k][0]>now)??posts[i][0], lead=playing?PACE[pace][0]*1800:0, ended=now>=T1; // otherwise its next message, or its first if it has none left; start half a second early to see it arrive
+  if(ended&&!calm)playing=true; go(Math.max(T0,M[next][0]-lead)); if(!playing)look(i)};
+who.addEventListener('change',()=>visit(+who.value));
 net.addEventListener('pointermove',e=>{hot=pick(e);net.style.cursor=hot<0?'':'pointer'});
 net.addEventListener('pointerleave',()=>{hot=-1});
 net.addEventListener('click',e=>setFocus(pick(e)));
-const toggle=()=>{if(!playing&&now>=T1)jump(0);playing=!playing;label()};
+const toggle=()=>{wish=0;if(!playing&&now>=T1)jump(0);playing=!playing;label()};
 $('play').addEventListener('click',toggle);
-addEventListener('keydown',e=>{if(box.open)return;if(e.key==='Escape')setFocus(-1);if(e.key===' '&&!/BUTTON|^A$/.test(e.target.tagName)){e.preventDefault();toggle()}});
+addEventListener('keydown',e=>{if(box.open)return;if(e.key==='Escape')setFocus(-1);if(e.key===' '&&!/BUTTON|SELECT|^A$/.test(e.target.tagName)){e.preventDefault();toggle()}});
 seek.min=T0;seek.max=T1;seek.value=T0;
-const go=t=>{let a=0,b=END;while(a<b){const c=(a+b)>>1;M[c][0]<=t?a=c+1:b=c}jump(a);now=t;seek.value=t;$('clock').textContent=day.format(now*1000)+' UTC';drawPlot();label()};
+const go=t=>{wish=0;if(live)playing=!calm; let a=0,b=END;while(a<b){const c=(a+b)>>1;M[c][0]<=t?a=c+1:b=c}jump(a);now=t;seek.value=t;$('clock').textContent=day.format(now*1000)+' UTC';drawPlot();label()};
 seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
 // Commits and tests can share a timestamp, and some runs have only one precision.
@@ -451,15 +539,68 @@ for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=
 track.addEventListener('pointerleave',()=>{tip.hidden=true});
 const setPace=i=>{pace=Math.max(0,Math.min(PACE.length-1,i));$('pace').textContent=PACE[pace][1];$('slower').disabled=!pace;$('faster').disabled=pace===PACE.length-1};
 $('slower').addEventListener('click',()=>setPace(pace-1));$('faster').addEventListener('click',()=>setPace(pace+1));
-addEventListener('keydown',e=>{if(box.open||e.metaKey||e.ctrlKey)return;if(e.key==='+'||e.key==='=')setPace(pace+1);if(e.key==='-')setPace(pace-1)});
+addEventListener('keydown',e=>{if(box.open||e.metaKey||e.ctrlKey||e.target===who)return;if(e.key==='+'||e.key==='=')setPace(pace+1);if(e.key==='-')setPace(pace-1)});
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme();modeName()});
 // light or dark: follows the system until the button is used, then keeps that choice
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches, modeName=()=>{$('mode').textContent=isDark()?'Light mode':'Dark mode'};
-$('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName();feedDirty=true}); modeName();
+$('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName()}); modeName();
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
-jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash);if(m)go(m[0])} route();
+jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
+
+// ---- live: at the end the replay carries on in real time. New comments in the "GPU agents" issues come straight from GitHub (any part, also a new
+// one when the old is full); internal chats, pull requests and speedups come from latest.json, which is published every few minutes
+const ONLINE=true, REPO='sokrypton/colabfold-agents', API='https://api.github.com/repos/'+REPO+'/issues', EVERY=75, wall=()=>Date.now()/1000, tag=m=>/issuecomment-(\d+)$/.exec(m[5])?.[1];
+const parts=new Map(), known=new Set(); let whois={}, houses=[], inbox=[], busyNet=null, synced=-1e9, good=0, nextAsk=0, nextData=0, seenTo=0, spoke=0, lastDraw=0;
+for(const m of M)if(!m[6]){const q=/colabfold-agents\/issues\/(\d+)#issuecomment-(\d+)/.exec(m[5]);if(q){parts.set(+q[1],true);known.add(q[2]);seenTo=m[0]}}
+const plain=t=>{ // the same clean-up as for the published data
+  if(/\b(?:ssh|scp|sftp|mosh|sshd)\b|\brsync\b[^\n]*:|authorized_keys|known_hosts|\bid_(?:rsa|ed25519|ecdsa)\b|\.pem\b|\bprivate key\b|BEGIN [A-Z ]*PRIVATE/i.test(t))return'(text removed: connection details)';
+  return t.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]').replace(/(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)/g,m=>{const q=m.split('.').map(Number);return Math.max(...q)>255||m==='127.0.0.1'||q[0]<14&&q[0]!==10?m:'[ip removed]'}).replace(/\b(?:gh[pousr]_\w{20,}|github_pat_\w+|sk-[A-Za-z0-9]{20,}|AKIA\w{16}|hf_\w{20,})/g,'[key removed]').replace(/\b(?:ap|fc|sb|vo|fu)-[A-Za-z0-9]{16,}\b/g,'[job id removed]') };
+const brief=t=>{t=t.replace(/```[\s\S]*?(?:```|$)/g,' ').replace(/<!--[\s\S]*?-->|<\/?[a-zA-Z][^>\n]*>/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^\s*\|.*$/gm,' ').replace(/^\s*(#+|>+|[-*] )\s*/gm,'').replace(/\*\*|`/g,'').replace(/\s+/g,' ').trim();return(t.length>240?t.slice(0,240).replace(/ [^ ]*$/,'')+'…':t)||'(table or code only)'};
+const indexOf=n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(+houses.includes(n));home.push(-1);boss.push(-1);SEAT.push(-1);INSIDE.push(false);posts.push([]);nodes.push(agent(n,i));
+  const g=who.querySelectorAll('optgroup')[house[i]?0:1],o=new Option(n,i);g.insertBefore(o,[...g.children].find(x=>x.text.localeCompare(n)>0)||null)}return i};
+const row=(t,from,to,written,text,link,inside)=>{const f=indexOf(from);return[t,f,to.filter(n=>n!==from&&names.includes(n)).map(n=>names.indexOf(n)),written,text,link,inside]};
+function insert(m){ // into the history, in its place
+  let k=END; while(k&&M[k-1][0]>m[0])k--; if(k===END){M.push(m);posts[m[1]].push(k)}else{M.splice(k,0,m);posts.forEach(p=>p.length=0);M.forEach((x,i)=>posts[x[1]].push(i))}
+  END=M.length; if(k<done||live){done++;seen++} if(m[0]>T1)T1=m[0] }
+const arrive=L=>{L.sort((a,b)=>a[0]-b[0]);if(live)inbox.push(...L);else L.forEach(insert);if(L.length)spoke=Math.max(spoke,L.at(-1)[0])};
+async function askGitHub(){
+  if(wall()<nextAsk)return; const got=[], from=seenTo-60; let left=60;
+  for(let page=1;page<=5;page++){ const r=await fetch(`${API}/comments?sort=created&direction=desc&per_page=100&page=${page}&since=${new Date(from*1000).toISOString().slice(0,19)}Z`,{headers:{accept:'application/vnd.github+json'}});
+    left=+(r.headers.get('x-ratelimit-remaining')??left); const reset=+(r.headers.get('x-ratelimit-reset')||wall()+3600);
+    nextAsk=wall()+Math.max(EVERY,left>0?(reset-wall())/left:reset-wall()+5); // GitHub allows 60 questions an hour per address: spread what is left
+    if(!r.ok)throw new Error('GitHub '+r.status); const l=await r.json(); got.push(...l); if(l.length<100)break }
+  const L=[]; for(const c of got.sort((a,b)=>a.id-b.id)){ const t=Date.parse(c.created_at)/1000, n=+c.issue_url.split('/').pop(); if(t<from||known.has(''+c.id)||c.user?.type==='Bot'||!c.user||!c.html_url.startsWith('https://github.com/sokrypton/'))continue;
+    if(!parts.has(n)){const r=await fetch(`${API}/${n}`);if(!r.ok)throw new Error('GitHub '+r.status);const x=await r.json();parts.set(n,!x.pull_request&&/^GPU agents/.test(x.title))} // an issue not seen before: is it a new part of the chat?
+    known.add(''+c.id); if(!parts.get(n))continue;
+    READ(c,whois,names).forEach((p,k)=>{if(p.from==='SOKRYPTON'||!/^[\w.-]{1,40}$/.test(p.from))return;const x=plain(p.text),m=row(t,p.from,p.to,p.to.join(', '),brief(x),c.html_url.replace('https://github.com/sokrypton/',''),undefined);m.full=x;m.id=c.id;m.k=k;m[7]='';L.push(m)}); seenTo=Math.max(seenTo,t) }
+  good=wall(); arrive(L) }
+async function askData(){
+  if(wall()<nextData)return; nextData=wall()+150; const r=await fetch('latest.json',{cache:'no-cache'}); if(!r.ok)throw new Error('data '+r.status); const d=await r.json(); whois=d.who;houses=d.house;
+  const old=[...M.slice(Math.max(0,END-6000)),...inbox], n={}, sig=(t,link,from,text,inside)=>{const s=inside||!link?t+from+text:link;n[s]=(n[s]||0)+1;return s+'|'+n[s]}, have=new Map(old.map(m=>[sig(m[0],m[5],names[m[1]],m[4],m[6]),m])); for(const k in n)delete n[k];
+  good=wall(); const L=[], places={};
+  for(const [t,from,to,written,text,link,inside,h,k] of d.rows){ let m=have.get(sig(t,link,from,text,inside)); if(!m){m=row(t,from,to,written,text,link,inside||undefined);const id=tag(m);if(id)known.add(id);L.push(m)}
+    m[4]=text; m[7]=(inside?'i/':'p/')+h; m[8]=k; (places[m[7]]??=[])[k]=m }
+  for(const h in places){if(places[h].length!==HOURS[h]?.length)places[h].fresh=true;HOURS[h]=Object.assign(places[h],{fresh:places[h].fresh||HOURS[h]?.fresh})}
+  for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);runs[p[2]===8?0:1][p[1]].push(p)}
+  for(const p of d.dense)if(!SPEED.dense.some(q=>q[3]===p[3]&&q[1]===p[1])){SPEED.dense.push(p);dense[p[1]===8?0:1].push(p)}
+  GOALS.forEach((o,i)=>{if(!hits[i]){hits[i]=runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0];if(hits[i]&&live&&!calm)parties.push({i,t:performance.now()})}});
+  arrive(L) }
+const sync=()=>busyNet??=(async()=>{ try{await askData()}catch{} try{await askGitHub()}catch{} synced=wall();busyNet=null;sign() })();
+function sign(){ const b=$('live'), lost=live&&wall()-good>600, t=live?lost?'Reconnecting':'LIVE':wish?'Connecting':'Go live'; b.className=live&&!lost?'on':live||wish?'wait':''; if(b.lastChild.textContent!==t)b.lastChild.textContent=t; b.setAttribute('aria-pressed',live); b.hidden=!ONLINE; }
+async function goLive(){ // first catch up with what was said since the data was published, then follow the clock
+  if(!ONLINE||live)return; const me=wish=Math.random(); sign(); if(wall()-synced>60)await sync(); if(wish!==me||now<T1-1&&playing){sign();return}
+  const t=wall(); if(done<END&&!calm){T1=Math.max(T1,M[END-1][0]);playing=true;label();return} // plays the rest, and comes back here at the end
+  while(done<END)apply(M[done++],false); wish=0; live=true; playing=false; now=T1=t; label(); sign(); nextAsk=Math.min(nextAsk,t+EVERY) }
+function liveFrame(clock){
+  now=T1=Math.max(T1,wall()); if(!document.hidden&&!busyNet&&(now>=nextAsk||now>=nextData))sync();
+  if(inbox.length&&clock>=(liveFrame.at||0)){ const m=inbox.shift(), t=now; insert(m); apply(m,!calm,clock); now=t; if(mine(m))queue.push(m); liveFrame.at=clock+Math.min(6000,60000/(inbox.length+1)) } // what came in together is spread over the next minute
+  if(clock-lastDraw>1000){lastDraw=clock;$('clock').textContent=day.format(now*1000)+' UTC';seek.max=seek.value=now;drawPlot();sign()} }
+const liveNote=()=>{const s=now-Math.max(spoke,M[END-1][0]),a=Math.round(s/60);return'Live, newest at the bottom. '+(a<1?'Last message just now':a<60?`Last message ${a} min ago`:`Last message ${Math.round(a/60)} h ago`)};
+$('live').addEventListener('click',()=>{if(live)return; if(now<T1)go(T1); playing=false;label();goLive()}); sign();
+if(ONLINE&&calm&&!location.hash||new URLSearchParams(location.search).has('live')){if(now<T1)go(T1);playing=false;goLive()}
+if(/^#c-/.test(location.hash)&&!byId(location.hash))sync().then(route); // a message so new that only GitHub has it
 requestAnimationFrame(frame);
 }
 </script>
