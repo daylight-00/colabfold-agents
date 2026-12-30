@@ -517,13 +517,14 @@ seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
 // Commits and tests can share a timestamp, and some runs have only one precision.
 const readings=new Map();
-for(const [time,test,bits,value,id] of SPEED.points){
+function addReading([time,test,bits,value,id]){
   if(!readings.has(time))readings.set(time,[]);
   const rows=readings.get(time);
   let row=rows.find(r=>r.test===test&&r.id===id);
   if(!row){row={test,id};rows.push(row)}
   row[bits]=value;
 }
+SPEED.points.forEach(addReading);
 track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t);
   let at;
   for(const time of readings.keys())if(time<=now&&(at===undefined||Math.abs(time-t)<Math.abs(at-t)))at=time;
@@ -583,7 +584,7 @@ async function askData(){
   for(const [t,from,to,written,text,link,inside,h,k] of d.rows){ let m=have.get(sig(t,link,from,text,inside)); if(!m){m=row(t,from,to,written,text,link,inside||undefined);const id=tag(m);if(id)known.add(id);L.push(m)}
     m[4]=text; m[7]=(inside?'i/':'p/')+h; m[8]=k; (places[m[7]]??=[])[k]=m }
   for(const h in places){if(places[h].length!==HOURS[h]?.length)places[h].fresh=true;HOURS[h]=Object.assign(places[h],{fresh:places[h].fresh||HOURS[h]?.fresh})}
-  for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);runs[p[2]===8?0:1][p[1]].push(p)}
+  for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);addReading(p);runs[p[2]===8?0:1][p[1]].push(p)}
   for(const p of d.dense)if(!SPEED.dense.some(q=>q[3]===p[3]&&q[1]===p[1])){SPEED.dense.push(p);dense[p[1]===8?0:1].push(p)}
   GOALS.forEach((o,i)=>{if(!hits[i]){hits[i]=runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0];if(hits[i]&&live&&!calm)parties.push({i,t:performance.now()})}});
   arrive(L) }
