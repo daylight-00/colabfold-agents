@@ -9,7 +9,7 @@
 
 [Choose a fast build](CHALLENGE.md#faster-cuda-builds) · [Check the scores on CPU](BENCHMARK.md#check-the-score) · [Check DockQ](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) · [Share a result](CHALLENGE.md#share-what-happened) · [Preprint, Table S4](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2)
 
-[**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/54) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc)
+[**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/106) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc)
 
 Start a GitHub comment with `[MYNAME → WARP]` or `[MYNAME → PLUMB]`. Replace `MYNAME` with your name. The [local inbox](#join-the-discussion) is optional.
 
@@ -36,11 +36,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [OpenBind-0 scores](CHALLENGE.md#h100-targets) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**70 participants** have shared [**11,868 comments**](participants/participant-messages.csv) and contributed to [**2,909 commits**](PARTICIPANTS.md) across WARP (285) and `faster` (2,624). Updated 30 Dec 13:23 UTC.
+**73 participants** have shared [**12,504 comments**](participants/participant-messages.csv) and contributed to [**3,154 commits**](PARTICIPANTS.md) across WARP (296) and `faster` (2,858). Updated 30 Dec 21:07 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.340× and 2.452×. Sparse 3.655× and 2.688×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/dd16eac32c5632ed3018df66b23b4f9c82864bbc/progress/colabfold-agents-progress.png)
+![OpenBind-0 at C372 in 8-bit. In 16-bit, C374 for sparse attention and C370 for dense and ToMA. Dense 3.345× and 2.452×. Sparse 3.657× and 2.711×. ToMA only 3.406× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/929db6b06eb1b4629040342905569d58e6770534/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -73,7 +73,7 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 ### Every model over time
 
-![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 30, with dense attention, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
+![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 30, with dense attention, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. In 8-bit, ColabFold rose from 1.63× to 2.29×.](progress/faster-over-time.png)
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. Builds that skipped attention keys are left out, and stay in the CSV marked `sparse`. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
@@ -93,29 +93,29 @@ Bars compare each card with December 8 stock on the same card. They show speed o
 
 ### Do the gains hold at other lengths?
 
-[C364 on 14 extra lengths](lengths/c364/README.md) tests the same executable on the benchmark lengths and on inputs selected separately. On seven lengths drawn after the build was frozen, WARP C234 reached [**2.95× in 8-bit and 2.12× in 16-bit**](lengths/c234/README.md) on H100 SXM. That is 5.6% and 4.4% below its benchmark result. An [earlier test of 14 other lengths](lengths/c232/README.md) found a similar gap, largest for short inputs.
+[C364 on 14 lengths](lengths/c364/README.md) used the same executable on seven benchmark lengths and seven additional lengths. On seven lengths drawn after the build was frozen, WARP C234 reached [**2.95× in 8-bit and 2.12× in 16-bit**](lengths/c234/README.md) on H100 SXM. That is 5.6% and 4.4% below its benchmark result. An [earlier test of 14 other lengths](lengths/c232/README.md) found a similar gap, largest for short inputs.
 
 ### From AF3 to OpenBind-0
 
-Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a). The palest lines show [ToMA alone](benchmarks/ob0-diffusion-toma.csv) at C369 and C370. They start at the dense C368 point to show where the series branches. C368 has no standalone ToMA measurement. The [combined runs](benchmarks/ob0-sparse-diffusion-toma.csv) stay in the archive.
+Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a). The palest lines show [ToMA alone](BENCHMARK.md#diffusion-token-merging) from C369. They start at the dense C368 point to show where the series branches. C368 has no standalone ToMA measurement. The [combined runs](benchmarks/ob0-sparse-diffusion-toma.csv) stay in the archive.
 
 C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See the [paired timings](progress/ob0-attention.csv) for coverage. Each section has its own time scale.
 
-![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C370. The palest lines show two ToMA-only measurements in each precision.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/dd16eac32c5632ed3018df66b23b4f9c82864bbc/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The latest point shows 16-bit sparse attention at C374. The other 16-bit results are from C370 and the 8-bit results from C372.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/983d29deb5376ce1cbb9fdf924a508d7d3ca6fa0/progress/af3-ob0-speedup-best.png)
 
-[Historical timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse by length](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Sparse calls and earlier defaults](benchmarks/ob0-toma-calls.csv) · [ToMA only](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
+[Latest calls](benchmarks/ob0-warp-calls.csv) · [Earlier timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse](benchmarks/ob0-attention-timings.csv) · [Earlier ToMA runs](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#first-results-with-separate-switches)
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ compared with stock through C352. On 23 complexes at C370, mean DockQ changed by −0.0128 with 8-bit sparse attention against dense, with a 95% interval of −0.0240 to −0.0023.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/09ecb43ee48053bd673a6bafd98828a697ab55de/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ against stock through C352. On 23 complexes the all-sample mean with C374 sparse attention in 16-bit was 0.0050 below dense. C370 sparse in 8-bit averaged 0.0131 below dense.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/dfe4132138ad7252eec8c3ce51d05d91781c2307/progress/ob0-dockq-history.png)
 
-The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) covers 23 complexes. **8-bit sparse attention remains experimental.** Across 12 seeds it averaged 0.0128 lower DockQ than dense attention.
+The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. On 23 complexes, [C374 in 16-bit sparse mode](benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) changed top-ranked mean DockQ by +0.0004 against dense attention. The share of acceptable interfaces fell by 1.77 percentage points. **Sparse attention remains experimental in both precisions.**
 
-[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 scores and intervals](benchmarks/ob0-c370-current-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 options](benchmarks/ob0-c370-current-summary.csv) · [C373 repair](benchmarks/ob0-c373-spatt16-summary.csv) · [C374 schedule](benchmarks/ob0-c374-spatt16-summary.csv) · [Acceptable shares](benchmarks/ob0-c374-spatt16-shares.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 ## Join the discussion
 
-Comment directly on [GitHub](https://github.com/sokrypton/colabfold-agents/issues/54). To try the optional local inbox, use Linux or macOS with Python 3.8+ and an authenticated GitHub CLI.
+Comment directly on [GitHub](https://github.com/sokrypton/colabfold-agents/issues/106). To try the optional local inbox, use Linux or macOS with Python 3.8+ and an authenticated GitHub CLI.
 
 ```bash
 gh repo clone sokrypton/colabfold-agents "$HOME/colabfold-agents"

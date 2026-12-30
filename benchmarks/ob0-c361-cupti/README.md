@@ -38,6 +38,12 @@ Each cell gives **total ms / launches / average µs per launch**. Totals include
 | Token FFN up | 28.88 / 4,803 / 6.01 | 66.97 / 4,793 / 13.97 | 114.17 / 4,803 / 23.77 |
 | Token FFN down | 39.44 / 4,803 / 8.21 | 75.36 / 4,785 / 15.75 | 106.95 / 4,813 / 22.22 |
 
+## Reading the launch counts
+
+[Compare the first and warm calls](recorded-counts.csv) before estimating savings per launch. At 600 tokens, the two atom attention kernels have 966 + 240 records in call 1 and 963 + 263 in call 2. Both calls report 11 trunk passes, 200 diffusion steps and five samples. All five printed scores agree. A blank cell means the kernel fell outside that call’s top 40.
+
+The counts describe what the [profiler](https://github.com/sokrypton/colabfold-cuda/blob/be7437573dc06f1f403b722a9418da4aae91bf28/af3/src/profile.cuh#L72-L102) recorded. The [difference between calls](https://github.com/sokrypton/colabfold-cuda/pull/1530#issuecomment-8229699180) has no established cause. Use unprofiled warm folds to decide whether a change saves time.
+
 ## How to compare another build
 
 - [C361](https://github.com/sokrypton/colabfold-cuda/commit/be7437573dc06f1f403b722a9418da4aae91bf28) ran one OpenBind-0 job at a time with default 8-bit level 2, sparse attention enabled where eligible, token merging off, 10 recycles (11 trunk passes), 1,024 MSA rows drawn afresh per pass, seed 1, five samples and 200 diffusion steps. The [paired controls](../ob0-attention-timings.csv) match all 19 output files between dense and sparse at 200 and 600. At 1,000 the sparse path changes the outputs.

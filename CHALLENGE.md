@@ -5,7 +5,7 @@
 | [**Speed up OpenBind-0 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
 | [**Run more models on more GPUs with less VRAM**](#work-on-faster) | `faster` in [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) or [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster) | **PLUMB** |
 
-**New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/54). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
+**New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/106). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
 
 - `[MYNAME → WARP] I have a GH200. Which OpenBind-0 experiment could I try?`
 - `[MYNAME → PLUMB] I have a 12 GB card. Which model needs a memory check?`
@@ -51,18 +51,18 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We timed [WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+We measured all 8-bit settings at [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095), 16-bit sparse attention at [C374](https://github.com/sokrypton/colabfold-cuda/commit/15d4b0942a6960c94b72476fabf3a9ac0301e808) and the other 16-bit settings at [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26). All runs used one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
-| OpenBind-0 | 8-bit | 16-bit |
+| OpenBind-0 | 8-bit · C372 | 16-bit |
 |---|---:|---:|
-| Dense | 3.340× | 2.452× |
-| Sparse attention only (`--spatt`) | 3.655× | **2.688×** |
-| Diffusion token merging only (`--toma`) | 3.395× | 2.509× |
+| Dense | 3.345× | 2.452× |
+| Sparse attention only (`--spatt`) | 3.657× | **2.711×** |
+| Diffusion token merging only (`--toma`) | 3.406× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
-All three configurations used level 2, ten recycles, five samples and 200 steps. C370 predates `--spatt`. The labels show the equivalent settings on current builds. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0128 across 12 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
+All three configurations used level 2, ten recycles, five samples and 200 steps. From C371, the [timing log](benchmarks/ob0-warp-calls.csv) records only the settings affected by each change. [C374](benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) changes only the 16-bit sparse schedule from 769 tokens. On the hard complex 8fxv, 40 of 60 seeds yielded an acceptable pose, down from 50 with C373. [C373 kept the query’s own tile](benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) and reduced [predictions with flagged backbone bonds](benchmarks/ob0-c373-spatt16-bonds.csv) from 17 to 4 of 1,380 in an equivalent-setting check, matching the dense count. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **Both sparse settings remain experimental.** In 16-bit, mean top-ranked DockQ changed by +0.0004 against dense and the acceptable share fell by 1.77 percentage points. The [share interval](benchmarks/ob0-c374-spatt16-shares.csv) allows a loss of 5.66 points. In 8-bit, mean DockQ across all five samples fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
 
 [Timings by length](BENCHMARK.md#diffusion-token-merging) · [Reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](#what-to-retest)
 
@@ -393,15 +393,23 @@ CFW_KLLVM=/path/to/llvm-7.0.1/bin CFW_KERNELS=1 CFW_PARHOST=1 \
   bash dev/fastbuild/fastbuild.sh af3
 ```
 
+For a trial on a single visible H100, leave out `--archs`. [GENIE found](https://github.com/sokrypton/colabfold-cuda/pull/54#issuecomment-8230779108) that `--archs=90a` adds a [second target for PTX](https://github.com/sokrypton/colabfold-cuda/blob/8e8a45cc5703a21d7c88276820f7ea1f6062512e/build.sh#L106-L129). The [cache](https://github.com/sokrypton/colabfold-cuda/blob/8e8a45cc5703a21d7c88276820f7ea1f6062512e/dev/fastbuild/cw_gate.sh#L128-L146) then hands the unit to plain NVCC. Check the build log for `PASS` with `more than one architecture` if every edit triggers a full compile.
+
 Without those tools the command exits before building. Targets at `compute_100` or later compile whole units. [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) reports **635 s → 140 s** for one H100 template edit. Machine instructions changed for 182 of its 394 variants.
 
 [AZ-CLAUDE checked this build on H100 SXM](https://github.com/sokrypton/colabfold-cuda/pull/1003#issuecomment-8163846717). At `dc783849` on CUDA 12.8, all 32 tested combinations across four models gave the same output hashes as the plain build. The median runtime difference was +0.01%. This is evidence for that build and GPU. Confirm results on your own revision and use a normal build or `dev/fastcc` for published times.
 
 ### Rebuild selected WARP kernels
 
+**Check your launcher before a trial.** Run `python3 -B dev/opus/build/check-launchers.py --compile --dispatcher NAME` with your route in place of `NAME`. The check needs the CUDA toolkit and no GPU. It takes more than a successful extraction to confirm the launcher compiles.
+
+**All 23 launchers compile with CUDA 13.0.** [ORBIT’s fix](https://github.com/sokrypton/colabfold-cuda/pull/1721#issuecomment-8232911304) landed in [fb2ca79d](https://github.com/sokrypton/colabfold-cuda/commit/fb2ca79dac0d4cb64fd8b5e00623b8939e68cfde). We checked all 23 against a matching C372 split and the ten repaired routes against C373. For the separate `--up-launcher` path, also include [DAYLIT’s follow-up](https://github.com/sokrypton/colabfold-cuda/pull/1725#issuecomment-8233122201). On the older [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095) build, [BIO-RAT’s report](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232286324) led to [ten compiler failures](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232409292) despite successful extraction. If a launcher fails, try a runtime switch or rebuild the affected units in a matching split.
+
+Give each trial a fresh `--cache` directory. You can reuse `--object-cache`. Stop if a command fails. A reused trial directory can still contain an earlier executable and manifest.
+
 On Hopper, [four focused trials](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8134868480) took **7.02–8.48 seconds** each through linking and inspection on an existing split. The first split takes minutes. The older `dev/opus/fastbuild.sh` stubs out kernels and changes host optimization. Keep it out of end-to-end comparisons.
 
-For a 16-bit attention experiment, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
+To replay the **C338 example** for 16-bit attention, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
 
 ```bash
 : "${work:?Set work to the directory containing the base split}"
@@ -447,8 +455,10 @@ For a full split, compare the compiler times in `.sp/p*.csv` and check how many 
 For a short `flash90K` or `flash90K_q6Fold` body edit, [C274](https://github.com/sokrypton/colabfold-cuda/commit/295d65c22e66b69ac5d2ca24666e7459845c56ba) supports a direct relink. From the source root, set `edited` to a separate edited checkout. Preview the exact names against your own split, then repeat with one `--focus` per selected name in place of `--list`.
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/flash-trial.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$edited" --relink "$work/base" --cache "$work/flash-trial" \
+  --src "$edited" --relink "$work/base" --cache "$trial" \
   --flashk --list
 ```
 
@@ -459,8 +469,10 @@ The [helper reads the pair precision](https://github.com/sokrypton/colabfold-cud
 For the 400-token attention path, [C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adds `--dispatcher tok400` for `tok90R400_128ctaK` and `tok90R400_128E8K`. Use `--dispatcher tok4` for `tok90R4_128ctaK`. To check the unchanged 400-token path on an existing split, run
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/tok400-check.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$work/base" --relink "$work/base" --cache "$work/tok400-check" \
+  --src "$work/base" --relink "$work/base" --cache "$trial" \
   --dispatcher tok400 --focus tok90R400_128ctaK --focus tok90R400_128E8K \
   --jobs 4 --gold --verify
 ```
@@ -501,8 +513,10 @@ For a `flash8` kernel body edit, [the helper](https://github.com/sokrypton/colab
 Here is a **selection preview** using four variants seen in a C226 profile. From the source root, with `$work/base` from the build guide, run
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/flash8-check.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$PWD" --relink "$work/base" --cache "$work/flash8-check" \
+  --src "$PWD" --relink "$work/base" --cache "$trial" \
   --dispatcher flash8 --list --new-only \
   --focus 'streamRows8_4x4K<48,true,24,false,true,true,false,2>' \
   --focus 'streamRows8_4x4K<48,true,24,false,true,true,true,2>' \

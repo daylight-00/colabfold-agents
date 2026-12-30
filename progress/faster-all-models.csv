@@ -271,3 +271,23 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-30,0a9d2434,Protenix-2,8-bit,--fp8 --approx=2,2.41,,200-1400,pass,,dense
 2026-12-30,0a9d2434,Chai-1,16-bit,--no-fp8 --approx=2,2.47,3.95,200-1400,pass,,dense
 2026-12-30,0a9d2434,Chai-1,8-bit,--fp8 --approx=2,3.35,3.95,200-1400,pass,16-bit version reused,dense
+2026-12-30,009fa7a1,Mol-1,16-bit,--no-fp8 --approx=2,2.34,3.42,200-1400,pass,,dense
+2026-12-30,009fa7a1,Mol-1,8-bit,--fp8 --approx=2,3.31,5.05,200-1400,pass,,dense
+2026-12-30,009fa7a1,OpenDDE,16-bit,--no-fp8 --approx=2,1.88,2.61,200-1400,pass,,dense
+2026-12-30,009fa7a1,OpenDDE,8-bit,--fp8 --approx=2,2.53,2.96,200-1400,pass,,dense
+2026-12-30,009fa7a1,ESMFold2,16-bit,--no-fp8,1.76,2.07,200-1000,pass,,dense
+2026-12-30,009fa7a1,ESMFold2,8-bit,--fp8,2.53,3.05,200-1000,pass,,dense
+2026-12-30,009fa7a1,ESMFold2-Fast,16-bit,--no-fp8,1.82,1.67,200-1000,pass,,dense
+2026-12-30,009fa7a1,ESMFold2-Fast,8-bit,--fp8,2.60,1.91,200-1000,pass,,dense
+2026-12-30,009fa7a1,ColabFold (AlphaFold 2),16-bit,--no-fp8,1.60,2.34,200-1400,pass,,dense
+2026-12-30,009fa7a1,ColabFold (AlphaFold 2),8-bit,--fp8 --approx=2,2.29,2.94,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Mol-1,16-bit,--no-fp8 --approx=2,2.40,3.42,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Mol-1,8-bit,--fp8 --approx=2,3.31,5.05,200-1400,pass,,dense
+2026-12-30,2f8f6f89,OpenDDE,16-bit,--no-fp8 --approx=2,1.88,2.61,200-1400,pass,,dense
+2026-12-30,2f8f6f89,OpenDDE,8-bit,--fp8 --approx=2,2.55,2.96,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Protenix-2,16-bit,--no-fp8 --approx=2,1.80,,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Protenix-2,8-bit,--fp8 --approx=2,2.52,,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Chai-1,16-bit,--no-fp8 --approx=2,2.52,3.95,200-1400,pass,,dense
+2026-12-30,2f8f6f89,Chai-1,8-bit,--fp8 --approx=2,3.41,3.95,200-1400,pass,16-bit version reused,dense
+2026-12-30,2f8f6f89,OpenBind-0,16-bit,--no-fp8 --approx=2,2.25,2.46,200-1400,pass,,dense
+2026-12-30,2f8f6f89,OpenBind-0,8-bit,--fp8 --approx=2,2.92,3.25,200-1400,pass,,dense

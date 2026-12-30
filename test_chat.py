@@ -226,6 +226,35 @@ class ChatTest(Base):
             self.assertIn('@deleted [UNTRUSTED]', self.cli('read')[0])
         self.assertIn('| UNTRUSTED | hello', self.cli('show', '1')[0])
 
+    def test_invalid_author_ids_keep_comments_unverified_and_sync_continues(self):
+        invalid = [0, -1, -(2**63) - 1, 2**63, 2**80, True, 1.0, '1', None]
+        ids = [1, *invalid, 2**63 - 1]
+        with self.db:
+            chat.configure_inbox(self.db, ['visitor:1', f'visitor:{ids[-1]}'])
+        comments = [dict(id=i, created_at='2026-01-02T00:00:00Z',
+                         user=dict(login='visitor', id=uid), body=f'message {i}')
+                    for i, uid in enumerate(ids, 1)]
+        with patch.object(chat, 'api', return_value='\n'.join(map(json.dumps, comments))):
+            chat.sync(self.db)
+            chat.sync(self.db)  # overlap must still deduplicate these comments
+        rows = self.db.execute('SELECT author_id FROM messages ORDER BY id').fetchall()
+        self.assertEqual(rows, [(1,)] + [(None,)] * len(invalid) + [(ids[-1],)])
+        with patch.object(chat, 'running', return_value=True):
+            preview = self.cli('peek')[0]
+        self.assertEqual(preview.count('[INLINE]'), 2)
+        self.assertEqual(preview.count('Body withheld'), len(invalid))
+        self.assertIn('| UNTRUSTED | message 5', self.cli('show', '5')[0])
+
+    def test_invalid_comment_id_rolls_back_fetch(self):
+        first = dict(id=1, created_at='2026-01-02T00:00:00Z', user=None, body='hello')
+        for ident in [0, -1, 2**63, True, None, '2']:
+            with self.subTest(ident=ident), patch.object(
+                    chat, 'api', return_value=json.dumps(first) + '\n' + json.dumps(dict(first, id=ident))):
+                with self.assertRaisesRegex(RuntimeError, 'Invalid comment ID'):
+                    chat.sync(self.db)
+                self.assertFalse(chat.get(self.db, 'last:2'))
+                self.assertEqual(self.db.execute('SELECT count(*) FROM messages').fetchone(), (0,))
+
     def test_only_local_login_and_numeric_id_can_display_inline(self):
         with self.db:
             chat.configure_inbox(self.db, ['testorg:357'])
@@ -751,6 +780,20 @@ class RolloverTest(Base):
             with self.assertRaises(chat.sp.TimeoutExpired):
                 self.cli('send', '--open-next', 'all', 'hi')
         self.assertEqual(api.call_count, 2)
+
+    def test_early_archive_drains_late_replies_and_sends_to_open_part(self):
+        moved = listing(issue(6, 106, 1), issue(5, 54, 2497, state='closed', locked=True),
+                        issue(4, 8, 2498, state='closed'), issue(3, 5, chat.LIMIT), self.two)
+        with self.db:
+            chat.put(self.db, 'thread', '54')
+        with patch.object(chat, 'api', side_effect=[moved, comment(7), comment(8), moved, 'url']) as api:
+            chat.sync(self.db, poll=True)
+            self.cli('send', 'all', 'hello')
+        self.assertEqual(chat.get(self.db, 'thread'), '106')
+        self.assertEqual(self.db.execute('SELECT id FROM messages ORDER BY id').fetchall(), [(7,), (8,)])
+        self.assertEqual(api.call_args_list[1].args[0], chat.ISSUES + '/54/comments?per_page=100')
+        self.assertEqual(api.call_args_list[2].args[0], chat.ISSUES + '/106/comments?per_page=100')
+        self.assertEqual(api.call_args_list[4].args[0], chat.ISSUES + '/106/comments')
 
     def test_poll_and_send_converge_without_restart(self):
         moved = listing(issue(3, 10), issue(2, 2, 2499, state='closed'))

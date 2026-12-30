@@ -113,6 +113,78 @@ class BuildSiteTest(unittest.TestCase):
                 self.build(inputs)
             self.assertEqual(page.read_bytes(), previous)
 
+    def test_affected_settings_can_advance_independently(self):
+        from progress.warp_sweeps import FILE, LENGTHS, RECIPE, sweeps
+
+        directory = self.root / "benchmarks"
+        directory.mkdir()
+        reference = "ob0-c369-c370-reruns.csv"
+        shutil.copyfile(ROOT / "benchmarks" / reference, directory / reference)
+        with (directory / reference).open(encoding="utf-8", newline="") as f:
+            base = [r for r in csv.DictReader(f) if r["commit"] == "C370"
+                    and r["precision_bits"] == "8" and r["series"] == "dense"]
+        self.assertEqual({r["tokens"] for r in base}, set(LENGTHS))
+
+        def write(rows):
+            with (directory / FILE).open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(rows)
+
+        def sample(number, bits, recipe):
+            return [dict(commit="C" + str(number), sha=f"{number:08x}" * 5, precision_bits=bits,
+                         commit_time_utc=f"2026-12-31T0{number - 371}:00:00Z", level="2", recipe=recipe,
+                         device="H100 SXM", reference="28175e1d", recycles="10", samples="5", steps="200",
+                         stock_ms=r["stock_ms"], tokens=r["tokens"], job_sha256=r["job_sha256"],
+                         binary_sha256="b" * 64, log_sha256=f"{number * 100 + i:064x}",
+                         measurement_start_utc="2026-12-31T05:00:00Z", warm_pdb_match="yes", redos="0",
+                         call_1_ms="9000", call_2_ms="100", call_3_ms="300", warm_ms="200",
+                         speedup=str(float(r["stock_ms"]) / 200)) for i, r in enumerate(base)]
+
+        rows = sample(373, "8", RECIPE) + sample(372, "16", "dense") + sample(371, "8", "spatt")
+        inputs = [self.run_row(commit="28175e1d"), self.run_row()]
+        page = self.root / "docs/data.json"
+        self.build(inputs)
+        before = json.loads(page.read_bytes())
+        write(rows)
+        self.build(inputs)
+        published = page.read_bytes()
+        data = json.loads(published)
+        for field, number, bits in (("warp", 371, 8), ("warp_dense", 372, 16), ("warp_toma", 373, 8)):
+            self.assertEqual(data[field][:-1], before.get(field, []))
+            point = data[field][-1]
+            self.assertEqual((point["name"], point["precision"]), (f"C{number}", f"{bits}-bit"))
+            product = 1
+            for r in base:
+                product *= float(r["stock_ms"]) / 200
+            self.assertAlmostEqual(point["speedup"], product ** (1 / len(base)))
+        self.assertEqual(before["timings"], data["timings"])
+        for change in (dict(recipe="spatt+toma"), dict(recipe="dense"), dict(level="3"),
+                       dict(commit_time_utc="2026-12-31T2:00:00Z"), dict(tokens="201"), dict(samples="1"), dict(device="H200"), dict(sha="a" * 40),
+                       dict(job_sha256="a" * 64), dict(log_sha256=base[0]["log_sha256"]),
+                       dict(binary_sha256="c" * 64), dict(call_1_ms="nan"), dict(call_2_ms="201"),
+                       dict(recycles="9"), dict(stock_ms="700"), dict(reference="invalid"),
+                       dict(speedup="inf"), dict(warm_pdb_match="no"), dict(redos="1")):
+            with self.subTest(change=change):
+                write([dict(rows[0], **change)] + rows[1:])
+                with self.assertRaises(ValueError):
+                    sweeps(directory)
+        # An archived sparse + ToMA sweep has the same columns as a new standalone one.
+        archive = "ob0-sparse-diffusion-toma.csv"
+        shutil.copyfile(ROOT / "benchmarks" / archive, directory / archive)
+        with (directory / archive).open(encoding="utf-8", newline="") as f:
+            renamed = [dict(r, commit="C371", recipe=RECIPE) for r in csv.DictReader(f)
+                       if r["commit"] == "C370" and r["precision_bits"] == "8"]
+        self.assertEqual({r["tokens"] for r in renamed}, set(LENGTHS))
+        write(renamed)
+        with self.assertRaisesRegex(ValueError, "reused log"):
+            sweeps(directory)
+        for invalid in (rows[1:], rows + rows[:1], renamed):
+            write(invalid)
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.build(inputs)
+            self.assertEqual(page.read_bytes(), published)
+
     def test_history_check_needs_no_log_and_preserves_the_page(self):
         self.build([self.run_row(commit="28175e1d"), self.run_row()])
         (self.root / "runs.jsonl").unlink()

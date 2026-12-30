@@ -120,6 +120,11 @@ def discussion(db):
     return chain
 
 
+def valid_inbox_id(value):
+    # SQLite INTEGER is signed 64-bit. JSON booleans must not become account 1.
+    return type(value) is int and 0 < value < 2**63
+
+
 def fetch(db, number):
     key = f'last:{number}'
     last = get(db, key)
@@ -136,10 +141,13 @@ def fetch(db, number):
             if not line:
                 continue
             item = json.loads(line)
+            if not valid_inbox_id(item.get('id')):
+                # Without a stable key we cannot safely deduplicate or advance.
+                raise RuntimeError('Invalid comment ID')
             user = item.get('user') or {}
             sender = user.get('login') or 'deleted'
             author_id = user.get('id')
-            if type(author_id) is not int:
+            if not valid_inbox_id(author_id):
                 author_id = None
             row = (item['id'], item['created_at'], sender, item.get('body') or '', author_id)
             added += db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body, author_id) VALUES(?,?,?,?,?)',
@@ -304,7 +312,7 @@ def recipient_hint(body, name, extra=()):
 def display(row, accounts, name='', external='quote', extra=(), *, reveal=False):
     ident, created, sender, author_id, body = row
     valid_login = re.fullmatch(LOGIN, sender or '')
-    identified = valid_login and type(author_id) is int and author_id > 0
+    identified = valid_login and valid_inbox_id(author_id)
     inline = identified and f'{sender}:{author_id}' in accounts
     if not valid_login:
         sender = 'unknown'
@@ -497,7 +505,7 @@ def main():
             parser.error('Choose a count from 1 to 50')
         recent(db, args.count, args.external, args.addressed)
     elif cmd == 'show':
-        if not 0 < args.id < 2**63:
+        if not valid_inbox_id(args.id):
             parser.error('Use a positive comment ID from the inbox')
         row = db.execute('SELECT id, created, sender, author_id, body FROM messages WHERE id=?', (args.id,)).fetchone()
         if not row:

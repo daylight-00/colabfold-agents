@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
 from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
 from warp_diffusion_toma import diffusion_toma
+from warp_sweeps import sweeps
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A30": "A30", "NVIDIA RTX A5000": "RTX A5000", "NVIDIA RTX A4000": "RTX A4000", "NVIDIA RTX 2000 Ada Generation": "RTX 2000 Ada", "NVIDIA A40": "A40",
@@ -129,6 +130,17 @@ try:
     warp_toma = diffusion_toma(os.path.join(HERE, "..", "benchmarks"), pairs)
 except (KeyError, ValueError, csv.Error, OSError, OverflowError) as exc:
     raise SystemExit(f"Invalid diffusion ToMA data, {exc}") from exc
+# After C370 an experiment may affect only one setting or precision.
+try:
+    measured = sweeps(os.path.join(HERE, "..", "benchmarks"))
+except (KeyError, ValueError, csv.Error, OSError, OverflowError) as exc:
+    raise SystemExit(f"Invalid WARP sweep, {exc}") from exc
+for key, curve in (("warp", warp), ("warp_dense", warp_dense), ("warp_toma", warp_toma)):
+    if measured[key]:
+        if {p["name"] for p in measured[key]} & {q["name"] for q in curve}:
+            raise SystemExit(f"Duplicate WARP checkpoint in {key}")
+        curve.extend(measured[key])
+        curve.sort(key=lambda p: (p["time"], p["precision"] != "8-bit"))
 dest = os.path.join(HERE, "..", "docs", "data.json")
 if "--check-history" in sys.argv:
     if sys.argv[1:] != ["--check-history"]: raise SystemExit(__doc__)

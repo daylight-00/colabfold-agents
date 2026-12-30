@@ -2,7 +2,7 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+[C374 sparse schedule](#c374-sparse-attention-in-16-bit) · [C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -28,7 +28,7 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. The middle panel compares C370 sparse attention and diffusion ToMA separately with the same dense control. Later attention checks have separate controls.](../progress/ob0-dockq-history.png)
+![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. The middle panel compares C370 sparse attention and diffusion ToMA separately with the corresponding dense control at each precision. Later attention checks have separate controls.](../progress/ob0-dockq-history.png)
 
 [Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The top panel shows the unmerged settings through C352. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
@@ -55,24 +55,81 @@ C339 removed three early diffusion rounding shifts. C340 also kept queries and k
 
 C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
 
+## C374 sparse attention in 16-bit
+
+**The top-ranked DockQ mean was close to dense attention, but the share of acceptable interfaces fell by 1.77 percentage points.** The interval for that share allows a loss of 5.66 points. These results compare [C374](https://github.com/sokrypton/colabfold-cuda/commit/15d4b0942a6960c94b72476fabf3a9ac0301e808) with two development controls. [Challenge validation](../CHALLENGE.md#how-to-read-the-two-scores) uses the top-ranked prediction per seed against December 8 stock. The most recent stock comparison here remains [C352](#change-from-december-8-stock).
+
+### Same 23 complexes and 12 seeds per setting
+
+We averaged over 45 interfaces within their targets and gave each target equal weight. An interface counts as acceptable at DockQ ≥ 0.23. Values in brackets are paired 95% intervals from 100,000 resamples of whole targets. The all-five rows include all five samples equally. The ranked rows use the one selected by the model.
+
+| Candidate minus control | Selection | Mean DockQ change | Acceptable share change in percentage points |
+|---|---|---:|---:|
+| C374 minus dense | Ranked | +0.0004 [−0.0180, +0.0209] | −1.77 [−5.66, +1.95] |
+| C374 minus C373 | Ranked | −0.0032 [−0.0248, +0.0178] | −1.18 [−4.35, +1.45] |
+| C373 minus dense | Ranked | +0.0035 [−0.0166, +0.0216] | −0.59 [−3.26, +1.95] |
+| C374 minus dense | All five | −0.0050 [−0.0188, +0.0066] | −0.92 [−4.93, +3.22] |
+| C374 minus C373 | All five | −0.0024 [−0.0136, +0.0099] | −0.67 [−3.55, +1.39] |
+| C373 minus dense | All five | −0.0026 [−0.0205, +0.0136] | −0.25 [−2.90, +2.75] |
+
+**Geometry.** C374 flagged four predictions for backbone bonds out of 1,380, three on 8oja and one on 8q1k. C373 and dense each flagged four on 8oja. Across all five samples, the counts with interchain overlaps were 138 with C374, 128 with C373 and 111 with dense attention. The corresponding ranked counts were 27, 26 and 18 out of 276.
+
+### Extra seeds for 8fxv
+
+We selected 8fxv, 8iqa and 8sao for 16 more seeds after seeing the panel. We ran a further 32 seeds only on 8fxv. The counts below show the seeds with **at least one acceptable pose among five** for the 8fxv A–B interface. They answer a different question from the ranked comparison above. The last row combines the three disjoint sets once.
+
+| Seeds | Dense | C373 | C374 | All-five mean DockQ change from C373 |
+|---|---:|---:|---:|---:|
+| 2221–2226 and 2261–2266 | 11/12 | 11/12 | 8/12 | −0.0625 |
+| 2321–2336 | 14/16 | 11/16 | 9/16 | −0.0480 |
+| 2341–2372 | 27/32 | 28/32 | 23/32 | −0.0264 |
+| All 60 | 52/60 | 50/60 | 40/60 | −0.0394 |
+
+With **ranked predictions alone**, 51/60 dense seeds, 49/60 C373 seeds and 40/60 C374 seeds reached 0.23. In the final batch C374 met the predeclared development screen exactly on one criterion, five fewer successful seeds than C373. Its DockQ change was above the other limit of −0.05. The loss across all 60 merits follow-up. None of the extra seeds entered the 23-target comparison.
+
+### How to reproduce the checks
+
+Claude tested the equivalent settings on GH200 build k251, [c96894ef](https://github.com/sokrypton/colabfold-cuda/commit/c96894ef0f046a83b38fddc512b65c3425a79f89) plus [#1607 at 88b8ffca](https://github.com/sokrypton/colabfold-cuda/commit/88b8ffcab8558447f664fc2b295c5f52f6368fca). The sparse arm used `--no-fp8 --approx=2 --spatt` with ten recycles, five samples and 200 diffusion steps. We set `AF3_FL_SP_TRACE=1`, `AF3_FL_SP_OWN=3` and `AF3_FL_SP_LATE16=3`, leaving the minimum length at 769. C373 used the same sparse controls with the schedule off. The [speed runs](../BENCHMARK.md#first-results-with-separate-switches) used H100 SXM.
+
+Run `python3 benchmarks/audit_c374.py` from the repository root. [BIO-RAT’s independent C373 analysis](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8233734072) prompted us to add the acceptable-share intervals. Our C373 estimates reproduce those figures to two decimals.
+
+[Panel scores](ob0-c374-spatt16-samples.csv) · [Per-target results](ob0-c374-spatt16-targets.csv) · [DockQ intervals](ob0-c374-spatt16-summary.csv) · [Share intervals](ob0-c374-spatt16-shares.csv) · [Bond counts](ob0-c374-spatt16-bonds.csv) · [16 additional seeds](ob0-c374-spatt16-screen.csv) · [32 more seeds](ob0-c374-spatt16-confirmation.csv) · [All follow-up counts](ob0-c374-spatt16-followup.csv) · [Audit](audit_c374.py)
+
+## C373 sparse attention in 16-bit
+
+**Keeping the query’s own tile reduced the number of predictions with a flagged backbone bond from 17 to 4 of 1,380.** Dense attention also had four. [Counts by target](ob0-c373-spatt16-bonds.csv) show that the repair removed all ten flags on 8v52 and the one on 8q1k. It reduced the count on 8oja from six to four. A flag means at least one checked backbone C–N distance differed from 1.33 Å by more than 0.15 Å. We count complete predictions, including all targets. The early six-target screen missed 8oja.
+
+| Control | Mean DockQ, control → repair | Change, all five [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, control → repair |
+| --- | ---: | ---: | ---: | ---: |
+| Dense | 0.3351 → 0.3325 | −0.0026 [−0.0205, +0.0136] | +0.0035 [−0.0166, +0.0216] | 111 → 128 |
+| Earlier sparse | 0.3342 → 0.3325 | −0.0017 [−0.0126, +0.0076] | +0.0020 [−0.0112, +0.0136] | 130 → 128 |
+
+Each interval includes zero. The all-sample comparison with dense also allows a loss slightly larger than 0.02. The latest comparison with [December 8 stock](#change-from-december-8-stock) still covers C352.
+
+**Measurement.** Claude ran the [C373](https://github.com/sokrypton/colabfold-cuda/commit/2bfe987395cef1e788cf14f4042a1f519daeee02) setting on GH200 test build k251, based on [c96894ef](https://github.com/sokrypton/colabfold-cuda/commit/c96894ef0f046a83b38fddc512b65c3425a79f89) with [the experimental schedule](https://github.com/sokrypton/colabfold-cuda/pull/1607) disabled. The repair used `AF3_FL_SP_TRACE=1 AF3_FL_SP_OWN=3` with `--model=openbind0 --no-fp8 --approx=2 --spatt --recycles=10 --samples=5 --steps=200`. The [H100 timing](../BENCHMARK.md#first-results-with-separate-switches) used C373 itself.
+
+We reused the C370 dense and sparse controls below, with 23 complexes, 45 interfaces, seeds 2221–2226 and 2261–2266. Each target has equal weight. The paired intervals resample targets 100,000 times. Follow-up runs on individual hard targets stay separate from this panel.
+
+[2,700 interface scores](ob0-c373-spatt16-samples.csv) · [Per-target results](ob0-c373-spatt16-targets.csv) · [Four comparisons](ob0-c373-spatt16-summary.csv) · [Recalculate](audit_c373.py)
+
 ## C370 options against dense attention
 
 We tested sparse attention and diffusion token merging **separately** on 23 protein complexes with at least 705 tokens. Both comparisons use dense attention with merging off at the same precision. The latest [comparison with December 8 stock](#change-from-december-8-stock) still covers C352.
 
 | Option | Seeds | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Sparse, 8-bit | 12 | 0.3519 → 0.3391 | −0.0128 [−0.0240, −0.0023] | −0.0133 [−0.0255, −0.0017] | 105 → 101 |
-| Sparse, 16-bit | 6 | 0.3294 → 0.3302 | +0.0008 [−0.0141, +0.0135] | −0.0004 [−0.0147, +0.0123] | 53 → 64 |
-| ToMA, 8-bit | 6 | 0.3449 → 0.3410 | −0.0039 [−0.0113, +0.0026] | −0.0071 [−0.0139, −0.0013] | 55 → 49 |
-| ToMA, 16-bit | 6 | 0.3294 → 0.3287 | −0.0008 [−0.0062, +0.0038] | −0.0024 [−0.0076, +0.0019] | 53 → 60 |
+| Sparse, 8-bit | 18 | 0.3484 → 0.3353 | −0.0131 [−0.0252, −0.0025] | −0.0122 [−0.0245, −0.0012] | 153 → 139 |
+| Sparse, 16-bit | 12 | 0.3351 → 0.3342 | −0.0009 [−0.0117, +0.0101] | +0.0015 [−0.0107, +0.0142] | 111 → 130 |
+| ToMA, 8-bit | 12 | 0.3433 → 0.3401 | −0.0031 [−0.0086, +0.0014] | −0.0009 [−0.0054, +0.0037] | 103 → 99 |
+| ToMA, 16-bit | 12 | 0.3351 → 0.3326 | −0.0025 [−0.0074, +0.0012] | +0.0011 [−0.0043, +0.0065] | 111 → 117 |
 
-**8-bit sparse attention remains experimental.** The change in mean DockQ was −0.0085 for the first six seeds and −0.0170 for six more. With all 12, both intervals fall below zero and include a loss of 0.02. The largest mean drop across all five samples was 0.0686 on `8iqa`. The mean for `8bvf` fell by 0.0441 over 12 seeds, compared with 0.133 in the first six. We kept every target.
+**8-bit sparse attention remains experimental.** Across three groups of six seeds, mean DockQ changed by −0.0085, −0.0170 and −0.0139. The sparse result was lower on 14 of 18 seeds across all five samples and on 15 of 18 for the top-ranked prediction. Both intervals fall below zero and include a loss of 0.02. The largest mean drop was 0.0929 on `8iqa`. On `8bvf`, the first six seeds showed a loss of 0.133, which narrowed to 0.0439 over 18 seeds. We kept all 23 targets.
 
-**8-bit ToMA** also needs follow-up. The interval for the top-ranked prediction is below zero. The interval for all five samples includes zero. Its six-seed control differs from the 12-seed sparse control. Use the [first six seeds](ob0-c370-dockq-summary.csv) to compare the options on the same seeds.
+**Doubling the seed count changed the picture for 8-bit ToMA.** Across the [first six seeds](ob0-c370-dockq-summary.csv), top-ranked DockQ fell by 0.0071. Across 12 seeds it fell by 0.0009, and the interval now includes zero. Both ToMA settings and 16-bit sparse attention have intervals that include zero for the ranked prediction and for all five samples. The 16-bit sparse run had 19 more interchain overlaps than dense across 1,380 predictions.
 
-**ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0049** in 8-bit and **−0.0010** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) produced the same outputs with and without ToMA at both precisions. We keep them in the table. Sparse attention changed all 23 targets.
+**ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0040** in 8-bit and **−0.0032** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) had identical recorded scores and pose metadata with and without ToMA at both precisions. We keep all 23 targets. On `8fxv` in 8-bit and `8v52` in 16-bit, ToMA scores were lower on nine of 12 seeds. The mean changes were −0.0457 and −0.0451.
 
-**Scoring.** All settings use seeds 2221–2226. Only 8-bit sparse attention and its dense control also use 2241–2246. With 23 targets, 45 interfaces and five samples per seed, the six-seed comparisons have 690 predictions per arm, and the 12-seed comparison has 1,380 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
+**Scoring.** All settings use seeds 2221–2226 and 2261–2266. Only 8-bit sparse attention and its dense control also use 2241–2246. The two 8-bit comparisons therefore use different dense averages. With 23 targets, 45 interfaces and five samples per seed, the 12-seed comparisons have 1,380 predictions per arm and the 18-seed comparison has 2,070 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
 
 For each interval, resample paired target differences with replacement 100,000 times. Use the mean of each resample and the 2.5th and 97.5th percentiles. We use sorted target names, Python’s `random.Random(136).choices` and the 2,500th and 97,500th ordered means. The intervals capture target variation with the seeds held fixed. The [summary](ob0-c370-current-summary.csv) also reports variation across seeds and the share of interface scores reaching DockQ 0.23, averaged per target.
 
@@ -80,7 +137,7 @@ For each interval, resample paired target differences with replacement 100,000 t
 
 [Updated intervals and overlaps](ob0-c370-current-summary.csv) · [Changes by target](ob0-c370-current-targets.csv)
 
-[First 8,100 interface scores](ob0-c370-dockq.csv) · [Additional 2,700 scores](ob0-c370-dockq-extra.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
+[First 8,100 interface scores](ob0-c370-dockq.csv) · [8-bit sparse and dense, 5,400 more](ob0-c370-dockq-extra.csv) · [Other settings, 5,400 more](ob0-c370-dockq-paired.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
 
 ## Attention settings on affected targets
 

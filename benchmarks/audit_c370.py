@@ -13,7 +13,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 BITS = ("8", "16")
-SEEDS = range(2221, 2227)
+SEEDS = tuple(range(2221, 2227))
+SHARED = tuple(range(2261, 2267))
+EXTRA = tuple(range(2241, 2247)) + SHARED
 SAMPLES = range(5)
 MODES = ("dense", "spatt", "toma")
 SELECTIONS = ("all_five", "rank_selected")
@@ -26,9 +28,9 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def read(root, suffix, fields):
+def read(root, suffix, fields, *, prefix="ob0-c370"):
     rows = {}
-    with (root / f"ob0-c370-dockq{suffix}.csv").open(newline="") as f:
+    with (root / f"{prefix}-{suffix}.csv").open(newline="") as f:
         for row in csv.DictReader(f):
             key = tuple(row[field] for field in fields)
             require(key not in rows, f"duplicate {key}")
@@ -44,8 +46,8 @@ def check(row, key, **values):
         require(abs(got - value) <= tolerance, f"{key} {field}: got {got}, expected {value}")
 
 
-def samples(root):
-    rows = read(root, "", ("series", "target", "seed", "sample", "interface"))
+def samples(root, name, expected, seeds, *, prefix="ob0-c370", subset=None):
+    rows = read(root, name, ("series", "target", "seed", "sample", "interface"), prefix=prefix)
     poses = defaultdict(dict)
     interfaces = defaultdict(set)
     for (series, target, seed, sample, interface), row in rows.items():
@@ -58,18 +60,20 @@ def samples(root):
         poses[key][interface] = (Pose(rank, *map(int, flags)), score)
         interfaces[target].add(interface)
 
-    require(len(interfaces) == 23 and sum(map(len, interfaces.values())) == 45, "wrong panel")
-    series = [f"{bits}bit_{mode}" for bits, mode in product(BITS, MODES)]
-    require(poses.keys() == set(product(series, interfaces, SEEDS, SAMPLES)), "wrong sample grid")
+    if subset is None:
+        require(len(interfaces) == 23 and sum(map(len, interfaces.values())) == 45, "wrong panel")
+    else:
+        require(interfaces == subset, "incorrect follow-up target or interface")
+    require(poses.keys() == set(product(expected, interfaces, seeds, SAMPLES)), f"wrong sample grid in {name}")
     for key, scores in poses.items():
         require(scores.keys() == interfaces[key[1]], f"missing interface at {key}")
         require(len({pose for pose, _ in scores.values()}) == 1, f"inconsistent pose metadata at {key}")
     return poses, interfaces
 
 
-def summarize(poses, series, target, selection):
+def summarize(poses, series, target, selection, seeds):
     means, shares, inter, intra = [], [], 0, 0
-    for seed in SEEDS:
+    for seed in seeds:
         group = [poses[series, target, seed, i] for i in SAMPLES]
         # Ranking and overlap flags are repeated for each interface. Count each pose once.
         metadata = [next(iter(p.values()))[0] for p in group]
@@ -108,27 +112,48 @@ def check_panel(row, label, data, names, changes):
     deltas = list(map(fmean, paired))
     low, high = interval(deltas)
     n = len(SAMPLES) if selection == "all_five" else 1
-    check(row, label, targets=len(names), seeds=len(SEEDS), poses_per_arm=len(names) * len(SEEDS) * n,
+    count = len(paired[0])
+    check(row, label, targets=len(names), seeds=count, poses_per_arm=len(names) * count * n,
           change=fmean(deltas), lower_95=low, upper_95=high,
-          se_across_seeds=stdev(map(fmean, zip(*paired))) / math.sqrt(len(SEEDS)))
+          se_across_seeds=stdev(map(fmean, zip(*paired))) / math.sqrt(count))
 
 
 def audit(root=ROOT):
-    poses, interfaces = samples(root)
+    series = [f"{bits}bit_{mode}" for bits, mode in product(BITS, MODES)]
+    poses, interfaces = samples(root, "dockq", series, SEEDS)
+    extra, panel = samples(root, "dockq-extra", ("8bit_dense", "8bit_spatt"), EXTRA)
+    require(panel == interfaces, "extra seeds have different targets or interfaces")
+    poses.update(extra)
+    remaining = ("8bit_toma", "16bit_dense", "16bit_spatt", "16bit_toma")
+    paired, panel = samples(root, "dockq-paired", remaining, SHARED)
+    require(panel == interfaces, "paired seeds have different targets or interfaces")
+    poses.update(paired)
+    for table in ("dockq", "current"):
+        check_tables(root, table, poses, interfaces)
+
+
+def check_tables(root, table, poses, interfaces):
     targets = sorted(interfaces)
     fields = ("precision_bits", "selection", "control", "candidate")
-    by_target = read(root, "-targets", (*fields, "target"))
-    summary = read(root, "-summary", (*fields, "panel"))
+    by_target = read(root, table + "-targets", (*fields, "target"))
+    summary = read(root, table + "-summary", (*fields, "panel"))
     for bits, selection in product(BITS, SELECTIONS):
-        data = {mode: {t: summarize(poses, f"{bits}bit_{mode}", t, selection) for t in targets}
-                for mode in MODES}
         for mode in ("spatt", "toma"):
+            seeds = SEEDS
+            if table == "current":
+                # The two 8-bit comparisons share the 2261–2266 dense control.
+                seeds += EXTRA if (bits, mode) == ("8", "spatt") else SHARED
+            data = {arm: {t: summarize(poses, f"{bits}bit_{arm}", t, selection, seeds) for t in targets}
+                    for arm in ("dense", mode)}
             key = (bits, selection, "dense", mode)
             changes = {}
             for t in targets:
                 a, b = data["dense"][t].means, data[mode][t].means
                 changes[t] = [float(y - x) for x, y in zip(a, b)]
-                check(by_target.pop((*key, t)), (*key, t), interfaces=len(interfaces[t]),
+                row = by_target.pop((*key, t))
+                if table == "current":
+                    check(row, (*key, t), seeds=len(seeds))
+                check(row, (*key, t), interfaces=len(interfaces[t]),
                       dense_mean=fmean(a), candidate_mean=fmean(b), change=fmean(changes[t]),
                       seeds_lower=sum(x < 0 for x in changes[t]), seeds_higher=sum(x > 0 for x in changes[t]))
 
@@ -137,7 +162,7 @@ def audit(root=ROOT):
             if mode == "toma":
                 panels["changed"] = [t for t in targets if any(
                     poses[f"{bits}bit_dense", t, z, i] != poses[f"{bits}bit_toma", t, z, i]
-                    for z, i in product(SEEDS, SAMPLES))]
+                    for z, i in product(seeds, SAMPLES))]
                 require(len(panels["changed"]) == 18, f"{bits}-bit: expected 18 changed targets")
             for panel, names in panels.items():
                 label = (*key, panel)
@@ -152,4 +177,4 @@ if __name__ == "__main__":
         audit()
     except (OSError, ValueError, KeyError, TypeError, csv.Error, InvalidOperation) as exc:
         sys.exit(f"audit failed: {exc}")
-    print("C370: 184 target comparisons and 12 paired intervals agree with the sample scores")
+    print("C370: original and current tables agree with the sample scores (184 target rows and 12 intervals each)")
