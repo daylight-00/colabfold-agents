@@ -236,9 +236,15 @@ function matrix() {
   const body = D.models.map(m => h("tr", {}, h("th", {scope: "row", class: m === S.m ? "on" : null}, h("button", {"data-k": m, "aria-pressed": m === S.m, onclick: () => set({m})}, m)), ...D.cards.map(c => {
     const b = best(c, m, S.p, [400, 1000]); if (!b) return h("td", {class: "none"}, "–");
     const mix = Math.round(Math.max(0, Math.min(1, (b.v - 1) / 2.3)) * 52 + 5);
-    const detail = `${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}, ${settings(b.rows[0])}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`;
+    const first = b.rows[0], source = r => `${day(r.time)}, ${r.commit}, by ${r.by}`;
+    const timing = r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`;
+    // Each length can have a different latest run, even with the same workload.
+    const shared = b.rows.every(r => r.flags === first.flags && source(r) === source(first));
+    const detail = shared
+      ? `${b.rows.map(timing).join("\n")}\nSetting: ${first.flags}, ${settings(first)}\n${source(first)}`
+      : `${b.rows.map(r => `${timing(r)}\n${source(r)} · ${r.flags}`).join("\n")}\n${settings(first)}`;
     const single = b.rows.length === 1;
-    const label = `${x2(b.v)}, ${m}, ${c}, ${S.p}` + (single ? `, ${num(b.rows[0].tokens)} tokens only` : "");
+    const label = `${x2(b.v)}, ${m}, ${c}, ${S.p}` + (single ? `, ${num(first.tokens)} tokens only` : "");
     const button = h("button", {"data-k": m + "|" + c, "aria-pressed": m === S.m && c === S.c,
       "aria-label": label, "aria-description": detail, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`,
       onclick: () => set({m, c})}, b.v.toFixed(2) + (single ? "*" : ""));
