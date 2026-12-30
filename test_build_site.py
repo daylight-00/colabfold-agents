@@ -167,12 +167,14 @@ class BuildSiteTest(unittest.TestCase):
         for order in (runs, runs[::-1]):
             self.assertEqual({r["flags"]: r["mode"] for r in self.build([stock, *order])}, expected)
 
-    def test_toma_does_not_replace_a_regular_timing(self):
+    def test_opt_ins_do_not_replace_a_regular_timing(self):
         stock = self.run_row(commit="28175e1d", total_ms=2000)
         regular = self.run_row(flags="--fp8 --approx=2")
-        merged = self.run_row(flags="--fp8 --approx=2 --toma", total_ms=250, ts="2026-12-28T10:01:00Z")
-        rows = self.build([stock, regular, merged])
-        self.assertEqual([(r["flags"], r["speedup"]) for r in rows], [(regular["flags"], 2)])
+        for flag in ("--toma", "--spatt"):
+            with self.subTest(flag=flag):
+                later = self.run_row(flags=f"--fp8 --approx=2 {flag}", total_ms=250, ts="2026-12-28T10:01:00Z")
+                rows = self.build([stock, regular, later])
+                self.assertEqual([(r["flags"], r["speedup"]) for r in rows], [(regular["flags"], 2)])
 
     def test_latest_row_within_a_display_minute(self):
         stock = [self.run_row(commit="28175e1d", samples=s) for s in (1, 5)]

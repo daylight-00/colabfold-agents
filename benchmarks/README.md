@@ -33,6 +33,10 @@ The report covers that AF3 revision with unpaired MSAs. Its proposed trim settin
 
 ## OpenBind-0 accuracy
 
+[C370 compared with dense attention](openbind0-dockq.md#c370-options-against-dense-attention) · [First six seeds](ob0-c370-dockq.csv) · [Six more seeds for 8-bit sparse and dense](ob0-c370-dockq-extra.csv) · [Changes by target](ob0-c370-current-targets.csv) · [Paired intervals](ob0-c370-current-summary.csv)
+
+Run `python3 benchmarks/audit_c370.py` from the repository root to reproduce the [original six-seed intervals](ob0-c370-dockq-summary.csv) and [target rows](ob0-c370-dockq-targets.csv) from the first sample CSV. It checks the highest-ranked sample per seed, counts overlaps once per prediction and repeats the paired bootstrap over equally weighted targets. The 18-target ToMA subset uses differences in the recorded scores or pose metadata. The audit does not rescore coordinates.
+
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
 
 [Reproduce the corrected C338–C352 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv), [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv), [six C345 seeds](ob0-dockq-c345.csv) and [C349](ob0-dockq-c349.csv). [C349 sources](ob0-dockq-c349-sources.csv) identify the new and reused runs. [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each run, where available. [C352 scores](ob0-dockq-c352.csv) include a [source map by input and precision](ob0-dockq-c352-sources.csv).
@@ -85,3 +89,14 @@ divided by candidate warm mean. At each length, **matched** allows only 2/2 or
 of each length's minimum and maximum separately gives the exact endpoints.
 Matching can hide shared drift when both processes slow down on call 3.
 These descriptive ranges cannot estimate run-order bias or between-run uncertainty.
+
+## Reconcile the OpenBind-0 attention sweeps
+
+From the repository root, run the audit against all published paired checkpoints or stop at a specific checkpoint.
+
+```sh
+python3 benchmarks/audit_ob0_attention.py
+python3 benchmarks/audit_ob0_attention.py --through C360
+```
+
+The audit checks the two warm calls in the dense and default sweeps against the per-length means. For each checkpoint and precision it verifies both geometric mean speedups, their ratio, the percentage of time saved and the faster-length count. It reports the sweep-start gaps and groups comparisons by whether output files changed. A sign flip means that comparing the arms by call ordinal gives opposite winners on calls 2 and 3. A strict win means both default warm calls are faster than both dense warm calls. These summaries describe timing and file identity for the published runs.

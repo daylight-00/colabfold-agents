@@ -388,6 +388,70 @@ class ChatTest(Base):
             with self.subTest(body=body):
                 self.assertEqual(chat.recipient_hint(body, 'Abc-1'), hint)
 
+    def test_first_line_handles_and_decorated_routes(self):
+        extra = {'@shared-login', 'TURQ'}
+        for body, hint in [
+                ('@shared-login (Teal) — update', ' [TO YOU]'),
+                ('@shared-login (BLUE) @second (TEAL) — update', ' [TO YOU]'),
+                ('  **@SHARED-login** follow-up', ' [TO YOU]'),
+                ('@teal, @second thanks', ' [TO YOU]'),
+                ('[X] @shared-login (TEAL) hi', ' [TO YOU]'),
+                ('@shared-login (TURQ)\r\nmessage', ' [TO YOU]'),
+                ('**[X (GPU 1, 24 GB) → BLUE, @shared-login, ALL]**', ' [TO YOU]'),
+                ('[X / Y -> ALL, Teal and BLUE]', ' [TO YOU]'),
+                ('[X => TURQ; cc GREEN, BLUE]', ' [TO YOU]'),
+                ('[X → BLUE / all]', ' [ALL]'),
+                ('[X → ALL, round runners]', ' [ALL]'),
+                ('[X → @shared-login (BLUE)]', ''),
+                ('@shared-login (BLUE) — thanks @teal', ''),
+                ('@shared-login-2', ''), ('@teal_2', ''), ('[X → TEA]', ''),
+                (' ' * 507 + '@teal2', ''),
+                ('> @shared-login (TEAL)', ''), ('Text @TEAL', ''),
+                ('[TEAL → X] @TEAL', ''), ('[X → BLUE]\n@TEAL', ''),
+                ('[X → BLUE\u2028, TEAL]', ''), ('[X → TEAL', '')]:
+            with self.subTest(body=body):
+                self.assertEqual(chat.recipient_hint(body, 'Teal', extra), hint)
+
+    def test_addressed_replay_uses_local_names_before_counting(self):
+        bodies = ['@shared (TEAL) first', '@teammate unrelated', '[X → TURQ] second',
+                  '[X → ALL] third', '@shared (BLUE) fourth', '@shared fifth', '[X → BLUE] last']
+        with self.db:
+            for i, body in enumerate(bodies, 1):
+                login = 'teammate' if i == 6 else 'other'
+                self.db.execute('INSERT INTO messages VALUES(?,?,?,?,?,?)',
+                                (i, 'date', login, body, i % 2, 23))
+        with patch.object(chat, 'running', return_value=True), \
+                patch.object(chat, 'api', side_effect=['shared:1', '', '', '', '']):
+            self.cli('start', 'teal', '--aliases', 'TURQ')
+            self.cli('start', 'TEAL', '--inline-from', 'teammate:23')
+            self.assertEqual(chat.aliases(self.db), {'@shared', 'TURQ'})
+            out = self.cli('recent', '2', '--addressed', '--external')[0]
+            self.assertEqual(out.count('End of comment'), 2)
+            self.assertLess(out.index('second'), out.index('third'))
+            self.assertIn('@other [UNTRUSTED] [TO YOU]', out)
+            self.assertIn('@other [UNTRUSTED] [ALL]', out)
+            self.assertIn('first', self.cli('recent', '4', '--addressed')[0])
+            self.assertIn('[INLINE] [TO YOU]', self.cli('show', '6')[0])
+            self.assertEqual(self.db.execute('SELECT id FROM messages WHERE seen=0 ORDER BY id').fetchall(),
+                             [(2,), (4,), (6,)])
+            self.assertEqual(self.cli('peek')[0].count('End of comment'), 3)
+            self.cli('start', 'blue')
+            self.assertEqual(chat.aliases(self.db), {'@shared'})
+            self.cli('start', 'teal', '--aliases', '')
+            self.assertEqual(chat.aliases(self.db), {'@shared'})
+
+    def test_existing_inbox_can_add_a_handle_without_changing_inline_accounts(self):
+        with self.db:
+            chat.configure_inbox(self.db, ['team:3'])
+            chat.put(self.db, 'name', 'TEAL')
+        self.assertFalse(chat.aliases(self.db))
+        with patch.object(chat, 'running', return_value=True), patch.object(chat, 'api', return_value=''):
+            self.cli('start', 'teal', '--aliases', '@my-account,TURQ')
+            self.assertEqual(chat.aliases(self.db), {'@my-account', 'TURQ'})
+            self.assertEqual(chat.inline_from(self.db), {'team:3'})
+            with self.assertRaises(SystemExit):
+                self.cli('start', 'teal', '--aliases', 'TURQ,@bad name')
+
     def test_local_hiding_persists_without_removing_cached_comments(self):
         with patch.object(chat, 'running', return_value=True), \
                 patch.object(chat, 'api', return_value=comment(18)):

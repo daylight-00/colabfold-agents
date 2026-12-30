@@ -8,7 +8,8 @@ recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample
 import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
-from timing_flags import precision_flag, scored_level
+from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
+from warp_diffusion_toma import diffusion_toma
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A30": "A30", "NVIDIA RTX A5000": "RTX A5000", "NVIDIA RTX A4000": "RTX A4000", "NVIDIA RTX 2000 Ada Generation": "RTX 2000 Ada", "NVIDIA A40": "A40",
@@ -30,7 +31,7 @@ stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 
 def timings(path):
     with open(path, encoding="utf-8") as log:
-        runs = [r for r in map(json.loads, log) if r["warm"] and not r.get("defines")]
+        runs = [r for r in map(json.loads, log) if r["warm"] and set((r.get("defines") or "").split()) <= DENSE_BUILD]
     for g in sorted({r["gpu"] for r in runs} - set(CARDS)): print("no name for card", g, file=sys.stderr)
     runs = [r for r in runs if r["gpu"] in CARDS and r["model"] in MODELS]
     base, new = {}, {}
@@ -41,7 +42,7 @@ def timings(path):
     for r in runs:
         if r["commit"].startswith(STOCK): continue
         m = mode(r)
-        if m is None: continue
+        if m is None or attention(r["gpu"], r["model"], r["tokens"], m.split()[0], r["flags"], r["commit"], r["ts"], r.get("defines")) == "sparse": continue
         s = r["samples"]; b = base.get(key(r, s)); more = 0
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
         if not b: continue
@@ -82,7 +83,7 @@ BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP
 def table(f):
     with open(os.path.join(HERE, f), encoding="utf-8", newline="") as src:
         for r in csv.DictReader(src):
-            if f == "faster-all-models.csv" and scored_level(r["setting"]) is None: continue
+            if f == "faster-all-models.csv" and (scored_level(r["setting"]) is None or r["attention"] == "sparse"): continue
             if f in (BEST, TOMA) and r["level"] not in ("0", "1", "2"): continue
             yield r
 
@@ -121,6 +122,13 @@ def dense_reruns():
     return sorted(points, key=lambda p: (p["time"], p["precision"] != "8-bit"))
 
 warp_dense = dense_reruns()
+# This recipe uses dense attention and only merges in diffusion.
+# The archived series used other settings and remains separate.
+pairs = {(r["commit"], r["precision_bits"]): r for r in table("ob0-attention.csv")} if warp_dense else {}
+try:
+    warp_toma = diffusion_toma(os.path.join(HERE, "..", "benchmarks"), pairs)
+except (KeyError, ValueError, csv.Error, OSError, OverflowError) as exc:
+    raise SystemExit(f"Invalid diffusion ToMA data, {exc}") from exc
 dest = os.path.join(HERE, "..", "docs", "data.json")
 if "--check-history" in sys.argv:
     if sys.argv[1:] != ["--check-history"]: raise SystemExit(__doc__)
@@ -129,8 +137,8 @@ if "--check-history" in sys.argv:
     # Compare values in order, ignoring object key order and distinguishing true from 1.
     def record(row): return json.dumps(row, sort_keys=True, allow_nan=False)
     errors = []
-    for key, expected in (("history", history), ("warp", warp), ("warp_merged", warp_merged), ("warp_dense", warp_dense)):
-        actual = published.get(key, [] if key in ("warp_merged", "warp_dense") and not expected else None)
+    for key, expected in (("history", history), ("warp", warp), ("warp_merged", warp_merged), ("warp_dense", warp_dense), ("warp_toma", warp_toma)):
+        actual = published.get(key, [] if key in ("warp_merged", "warp_dense", "warp_toma") and not expected else None)
         if not isinstance(actual, list):
             errors.append(f"{key} missing or invalid in docs/data.json")
         elif len(actual) != len(expected):
@@ -148,7 +156,7 @@ rows = timings(sys.argv[sys.argv.index("--from") + 1])
 if not rows: raise SystemExit("No paired timings to publish")
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
             cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}),
-            **(dict(warp_dense=warp_dense) if warp_dense else {}))
+            **(dict(warp_dense=warp_dense) if warp_dense else {}), **(dict(warp_toma=warp_toma) if warp_toma else {}))
 payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 if os.path.exists(dest):
     with open(dest, encoding="utf-8") as f: old = json.load(f)

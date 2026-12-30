@@ -6,9 +6,13 @@
 
 [Check C364 across 14 lengths](lengths/c364/README.md) with the same H100 executable, including per-stage times, comparisons with C234, and a separate GH200 check on both sides of 2,048 tokens.
 
+## Current WARP flags
+
+**Any one of the three series can meet the speed goal for its precision.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
+
 ## Measured example
 
-On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](README.md#team-progress) for current results.
+On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](CHALLENGE.md#h100-targets) for current results.
 
 WARP timed the candidate on a different H100 SXM from the one used for [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We kept the same stock measurements as [C219](#c219-repeat-sweeps) for continuity. Hardware and host differences can affect these ratios. For a direct comparison, rerun stock and the candidate on your GPU.
 
@@ -173,6 +177,8 @@ On [the other two models](https://github.com/sokrypton/colabfold-cuda/commit/073
 
 **Check which precision ran.** This example sets no precision or approximation flags. On this revision of `cf-af3`, [Hopper’s 8-bit path requires `--fp8`](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L2072-L2075). [Eligible Ada and Blackwell paths can use FP8 by default](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L1970-L1986). `--no-fp8` disables it. [Plain `--approx` selects level 1](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L186-L199). The WARP level-2 recipe below applies only to its own two benchmark modes.
 
+**Using current `faster`?** [From batch 49](https://github.com/sokrypton/colabfold-cuda/blob/009fa7a17c4c4fdf83158a8b0e6d4d7b9d3df829/README.md#L170-L180), `cf-af3 --approx=2` runs dense attention. Add `--spatt` to let eligible jobs use sparse attention. For the older example above, keep the original command.
+
 **Already running another model?** Use [the current `faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) and its pinned `cpp` submodule. Run `bash build.sh af2`, `bash build.sh af3` or `bash build.sh ef2` from the repository root on the target machine. Keep that model’s normal settings and compare the same job on two revisions. Share the observed output changes, peak memory and times using [the report template](CHALLENGE.md#share-what-happened).
 
 ### Check memory and run order
@@ -197,6 +203,8 @@ The raw peak rose, yet the peak after subtracting the reservation fell by 8,352 
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).
 
 ### Get the two source revisions
+
+This walkthrough pins older builds for reproducibility. For the current WARP comparison, select `warp` and set `candidate=2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343` or a newer `warp-hopper` SHA before checking out the candidate. The example’s 8-bit and 16-bit flags then measure dense attention. Use the [current flags](#current-warp-flags) for the other series.
 
 ```bash
 track=warp  # Change to faster for the 200-token comparison on your GPU.
@@ -369,9 +377,9 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-**Time the unmerged path for the WARP challenge.** Use `--approx=2` and add `--no-fp8` for 16-bit. Leave `--toma` off. Run 10 recycles, 5 samples and 200 steps. Report each precision when ready.
+**[Time only the settings your change affects](CHALLENGE.md#what-to-retest).** Follow the [current WARP flags](#current-warp-flags). All three series use 10 recycles, 5 samples and 200 steps. Report each precision when ready.
 
-The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The curves show only unmerged runs. Routine comparisons with merging ended after C351. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
+The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The [separate diffusion ToMA series](#diffusion-token-merging) begins at C368 and uses different settings. The charts leave the intervening gap empty. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
 
 | Version | Main series | Experimental ToMA series |
 | --- | --- | --- |
@@ -682,26 +690,210 @@ Scoring the second and third calls separately gives 3.65134× and 3.64430× in 8
 
 Scoring the second and third calls separately gives 3.64097× and 3.64065× in 8-bit and 2.68251× and 2.68697× in 16-bit.
 
+**Follow-up.** See the [8-bit interchain overlap check](#interchain-overlaps-in-8-bit-diffusion) for the sparse diffusion selector introduced here.
+
 #### C365 accuracy checks
 
 - **Repeatability.** All 19 files per prediction matched across three calls at each of the 28 settings. Versus C364, outputs changed only at 600 through 1,400 tokens with 8-bit sparse attention and 800 through 1,400 with 8-bit dense attention. There were no overflows or retries.
 - **Rollback.** Setting `AF3_TOK_SP=0 AF3_I8_TRIM=2 AF3_TRUNK_COARSE_I8=2` reproduced C364 outputs at all five affected lengths on the sparse path. In both precisions a 1,000-token job between two copies of 8wt6 matched the isolated result, and both copies agreed.
 - **Scope.** In a [targeted 8v52 comparison](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8208719581), disabling both trims improved mean DockQ from 0.6004 to 0.6820 across 16 seeds. The separate [early token attention test](https://github.com/sokrypton/colabfold-cuda/pull/1351#issuecomment-8206263028) averaged −0.0052 [−0.0132, +0.0033] across 32 targets and six seeds. These tests isolate individual changes. The larger [comparison against stock](benchmarks/openbind0-dockq.md) still covers C352.
 - **Antibody–antigen panel.** Across [14 targets](benchmarks/openbind0-dockq.md#c365-antibody-panel) the 8-bit sparse setting lost 0.0083 mean DockQ against dense. Sparse minus dense was −0.0234 [−0.0360, −0.0137] on the six longer inputs. This check includes all samples and both trunk and diffusion attention.
+- **Larger panel.** The [combined 8-bit comparison](benchmarks/openbind0-dockq.md#c365-follow-up-on-28-targets) covers 28 distinct targets, including the 14 above. Sparse minus dense was −0.0080 [−0.0276, +0.0050]. The alternative sparse threshold and floor changed the mean by +0.0007 [−0.0056, +0.0057]. Only one target exceeded 1,400 tokens.
+
+[C366](https://github.com/sokrypton/colabfold-cuda/commit/27130d30d6f1d2bb79884d37edb1c93c8b703904) reached **3.633440× in 8-bit and 2.687501× in 16-bit** with sparse attention. In two diffusion blocks, the [higher-precision query and key calculation](https://github.com/sokrypton/colabfold-cuda/blob/27130d30d6f1d2bb79884d37edb1c93c8b703904/af3/src/sampler.cuh#L1191-L1206) now covers steps 2 through 160. The schedule for sparse token attention stays independent, with a new minimum of 705 tokens. The seven-length speedups changed by -0.20% and +0.10% from C365.
+
+| Tokens | C366 8-bit, ms | Saved vs C365, ms | C366 16-bit, ms | Saved vs C365, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 271.65 | +0.45 | 327.30 | +2.65 |
+| 400 | 604.00 | -2.85 | 795.80 | +2.75 |
+| 600 | 1,112.70 | +1.65 | 1,489.40 | -2.40 |
+| 800 | 1,725.05 | -8.45 | 2,390.40 | -3.50 |
+| 1,000 | 2,506.15 | -1.75 | 3,501.20 | +5.60 |
+| 1,200 | 3,566.50 | -11.80 | 4,994.45 | -9.10 |
+| 1,400 | 4,675.50 | -16.70 | 6,701.20 | -6.60 |
+
+#### C366 length and accuracy checks
+
+These 16-bit comparisons switch one feature off at a time in the same C366 binary. They use warm calls 2 and 3. The inputs sit between the seven scored lengths and do not enter the geometric mean.
+
+| Tokens | Sparse attention change | Off, ms | On, ms | Time saved |
+|---:|---|---:|---:|---:|
+| 891 | [Use the 4 × 4 kernel for a final tile with 49–64 keys](https://github.com/sokrypton/colabfold-cuda/blob/27130d30d6f1d2bb79884d37edb1c93c8b703904/af3/src/flash90.cuh#L13889-L13901) | 3,272.20 | 3,018.60 | 7.75% |
+| 1,369 | [Pad groups of four rows in the key and value buffers](https://github.com/sokrypton/colabfold-cuda/blob/27130d30d6f1d2bb79884d37edb1c93c8b703904/af3/src/common.cuh#L368-L378) | 7,142.55 | 6,787.80 | 4.97% |
+
+- **Scope.** The controls set `AF3_FL_SP_HOLE16=0` and `AF3_BLK32K_PAD=0`, respectively. Both sparse comparisons changed all 19 output files. All 19 files in the dense padding control at 1,369 matched. The two timings establish speed on those inputs. Accuracy and performance at other lengths need separate checks.
+- **Repeatability.** All 19 output files matched across the three calls at every scored length, precision and attention setting. All 14 sets of 16-bit files matched C365. With `AF3_QKVG8_WIN=93:161 AF3_TOK_SP_MINN=577`, the 8-bit sparse outputs matched C365 at 600, 1,000 and 1,400 tokens.
+- **Memory.** Eligible jobs now [compute conditioning in windows](https://github.com/sokrypton/colabfold-cuda/blob/27130d30d6f1d2bb79884d37edb1c93c8b703904/af3/src/diffusion.cuh#L7674-L7692) when the full table alone would exceed 75% of the card’s memory. A 1,000-token job run between two 1,838-token jobs matched its isolated result in both precisions. The two long jobs also agreed.
+- **Accuracy.** A [24-seed check on 8v52](https://github.com/sokrypton/colabfold-cuda/commit/27130d30d6f1d2bb79884d37edb1c93c8b703904) during development measured mean DockQ of 0.721 in 8-bit sparse mode with the wider precision window. This was a single-target check. The latest [multi-target comparison against stock](benchmarks/openbind0-dockq.md) covers C352.
+
+[C367](https://github.com/sokrypton/colabfold-cuda/commit/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902) reached **3.659237× in 8-bit and 2.688683× in 16-bit** with sparse attention. Most of the 8-bit gain came at 600 tokens. At 577–768 tokens, [the selector](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/common.cuh#L501-L510) now admits sparse 8-bit triangle attention. When the first selection retains at least 75% of the tiles, [passes from index 2 onward use dense attention](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/af3.cu#L1324-L1342). The code also [changes the early 8-bit diffusion window](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/diffusion.cuh#L4707-L4716).
+
+| Tokens | C367 8-bit, ms | Saved vs C366, ms | C367 16-bit, ms | Saved vs C366, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 272.75 | -1.10 | 328.00 | -0.70 |
+| 400 | 599.30 | +4.70 | 796.75 | -0.95 |
+| 600 | 1,068.55 | +44.15 | 1,487.00 | +2.40 |
+| 800 | 1,715.95 | +9.10 | 2,386.20 | +4.20 |
+| 1,000 | 2,506.85 | -0.70 | 3,495.70 | +5.50 |
+| 1,200 | 3,570.40 | -3.90 | 4,978.45 | +16.00 |
+| 1,400 | 4,669.20 | +6.30 | 6,712.90 | -11.70 |
+
+The cold and two warm calls agreed on all 19 output files for each precision, length and attention setting. Compared with C366, only the 8-bit outputs at 600, 800 and 1,000 changed in either sweep. On the sparse path, setting `AF3_FL_SP_8_600=0 AF3_Y8_WIN_VETO=1` restored all 19 files at each of those three sizes. A separate 1,838 → 1,000 → 1,838 test reproduced both endpoints and the scored 1,000-token output in each precision. These checks cover reproducibility. C367 has no new stock DockQ result here.
+
+### Diffusion token merging
+
+**Use `--approx=2 --toma` with dense attention. Leave `--spatt` off.** Start a fresh process with tuning overrides cleared for each run. Set the following variables only for ToMA. Leave `AF3_TOMA_WITH_SPARSE`, `AF3_TOK_SP_LATE` and `AF3_TOMA_STATS` unset. The two zeros for attention also disable sparse selection on the C369 and C370 binaries, which predate `--spatt`. Add `--no-fp8` for 16-bit.
+
+```sh
+export AF3_FL_SP_MODE=0 AF3_TOK_SP=0 AF3_ATOM_TOMA=0
+export AF3_TOMA_NA_GUARD=1 AF3_TOMA_STAGGER=1 AF3_TOMA_ANCHOR_PCT=20
+export AF3_TOMA_COCC=1 AF3_TOMA_COCC_KEEP=0.25 AF3_COCC_SPAN=1
+export AF3_TOMA_SHORT_MAX=80 AF3_TOMA_NA_SIGMA=10000
+export AF3_TOMA_SIGMA=128 AF3_TOMA_GROUP=4
+export AF3_TOMA_SIGMA2=32 AF3_TOMA_GROUP2=2
+```
+
+Follow the [warm timing protocol](#dense-and-sparse-attention). Compare the same executable, precision, inputs, workload and ranking against **dense attention without merging**. This measures what merging alone saves. Measure `--spatt` independently with merging off.
+
+[AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1353) added chain and sequence guards. [BIO-RAT](https://github.com/sokrypton/colabfold-cuda/pull/1411) shifted group boundaries between steps and retained individual tokens at selected cross-chain contacts. [AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1443) added the second group size and corrected how the code prepares different attention settings when a server switches jobs. On eligible inputs, the [diffusion schedule](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/sampler.cuh#L1070-L1181) uses groups of up to four at noise levels of at least 128 Å and up to two from 32 Å to below 128 Å. At lower noise it uses individual tokens. [Atom merging](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/diffusion.cuh#L6918-L6925) stays off.
+
+#### Independent measurements at C369 and C370
+
+| Commit | Precision | Dense | Sparse only | ToMA only | Warm time saved by ToMA vs dense |
+|---|---:|---:|---:|---:|---:|
+| C369 | 8-bit | 3.337315× | 3.655417× | 3.403315× | 1.94% |
+| C369 | 16-bit | 2.451699× | 2.689342× | 2.509307× | 2.30% |
+| C370 | 8-bit | 3.339683× | 3.655134× | 3.395025× | 1.63% |
+| C370 | 16-bit | 2.452296× | 2.687822× | 2.508689× | 2.25% |
+
+We reran [all 84 cases](benchmarks/ob0-c369-c370-reruns.csv) on one H100 SXM using each commit’s archived executable. Both controls and the ToMA run use the same seven inputs in each precision. We discard the first call and average calls 2 and 3 before taking the geometric mean of the seven stock-to-warm ratios. The plots use the complete rerun, even where the [first dense and sparse measurements](https://github.com/sokrypton/colabfold-agents/blob/41e5e766d4bafe787db8b6d67c4db301f38de28c/progress/ob0-attention.csv) were faster. The largest change in a control’s geometric mean was 0.13%.
+
+Across 252 predictions we checked 4,788 files. All 19 files per prediction matched across repeats. The dense and sparse controls also matched their original outputs. [ToMA alone](benchmarks/ob0-diffusion-toma.csv) matched across the two commits for all 14 precision and length pairs. Compared with the combined archive, it produced identical files at 200 and 400 tokens and different files at every longer length. These comparisons check reproducibility. For accuracy, see the [separate C370 comparison against dense attention on 23 natural complexes](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention).
+
+![OpenBind-0 speedups at C370. The lightest curves use early diffusion token merging with dense attention.](progress/ob0-diffusion-toma-length.png)
+
+#### Archive of combined sparse attention and ToMA
+
+These older runs used both optimizations. The tables in this archive retain the [original controls](https://github.com/sokrypton/colabfold-agents/blob/41e5e766d4bafe787db8b6d67c4db301f38de28c/benchmarks/ob0-attention-timings.csv). We exclude these runs from all three current curves.
+
+[C368](https://github.com/sokrypton/colabfold-cuda/commit/9d7bc5d56c13e04f4c5bf17ead0ed1901fc435fd) starts the archived **sparse + ToMA** series. For [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26), the same H100 SXM executable ran dense, sparse and sparse + ToMA in that order. All three use OpenBind-0 at level 2 with 10 recycles, 5 samples, 200 diffusion steps, seed 1, the full scheduled alignment, confidence and ranking. Every point is the geometric mean of the seven stock-to-warm time ratios against [`28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We discard the cold call and average calls 2 and 3.
+
+| Precision | Dense | Sparse | Sparse + ToMA | Warm time vs sparse |
+|---|---:|---:|---:|---:|
+| 8-bit | 3.343251× | 3.658668× | 3.728028× | 1.86% less |
+| 16-bit | 2.450884× | 2.691259× | 2.757171× | 2.39% less |
+
+The combined run retains [sparse triangle attention](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/af3.cu#L993-L1009) where eligible. It [turns off sparse token attention](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/tok90.cuh#L12855-L12872) for the whole diffusion run, even after the last merged step. At C368 and C369 the 8-bit comparison also changed this selector. At C370 both runs keep all diffusion keys, so the comparison isolates the effect of the merging settings. Plain `--toma` uses different defaults. We keep [C322–C351](benchmarks/ob0-toma-comparison.csv) separate.
+
+[See the original combined chart for C370.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/ob0-diffusion-toma-length.png)
+
+| Tokens | 8-bit sparse, ms | 8-bit + ToMA, ms | 16-bit sparse, ms | 16-bit + ToMA, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 271.60 | 271.40 | 327.85 | 324.10 |
+| 400 | 600.20 | 583.30 | 797.25 | 769.10 |
+| 600 | 1,063.90 | 1,045.70 | 1,483.65 | 1,437.10 |
+| 800 | 1,727.85 | 1,686.20 | 2,383.05 | 2,319.30 |
+| 1,000 | 2,506.55 | 2,458.30 | 3,498.60 | 3,419.40 |
+| 1,200 | 3,567.70 | 3,491.10 | 4,980.70 | 4,872.95 |
+| 1,400 | 4,679.20 | 4,589.45 | 6,682.25 | 6,562.00 |
+
+**Reproduce the combined archive only.** On C368–C370 use `--approx=2 --toma` and the variables below, with `AF3_TOK_SP` and `AF3_TOK_SP_LATE` unset. Add `--no-fp8` for 16-bit. The legacy environment variable cannot grant permission to use sparse attention on builds starting at `2ba5e5f4`.
+
+```sh
+export AF3_FL_SP_MODE=2 AF3_ATOM_TOMA=0 AF3_TOMA_WITH_SPARSE=1
+export AF3_TOMA_NA_GUARD=1 AF3_TOMA_STAGGER=1 AF3_TOMA_ANCHOR_PCT=20
+export AF3_TOMA_COCC=1 AF3_TOMA_COCC_KEEP=0.25 AF3_COCC_SPAN=1
+export AF3_TOMA_SHORT_MAX=80 AF3_TOMA_NA_SIGMA=10000
+export AF3_TOMA_SIGMA=128 AF3_TOMA_GROUP=4
+export AF3_TOMA_SIGMA2=32 AF3_TOMA_GROUP2=2
+```
+
+[Archived combined results](benchmarks/ob0-sparse-diffusion-toma.csv) include all three calls and hashes for the input, executable and log. At C370 the 19 files per fold matched across all three calls in each of 42 cases. We checked 2,394 files in total. Compared with C369, outputs changed in four cases, all unmerged 8-bit sparse runs from 800 through 1,400 tokens.
+
+C370 disables [sparse diffusion token attention](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/tok90.cuh#L12855-L12872) by default after the [overlap check](#interchain-overlaps-in-8-bit-diffusion). [DUKECHRIS’s row and column changes](https://github.com/sokrypton/colabfold-cuda/pull/1556) remain active where eligible. The [faster mask calculation](https://github.com/sokrypton/colabfold-cuda/pull/1548) runs only when sparse diffusion is explicitly enabled. At 600 and 1,000 tokens in 8-bit, Gemini’s check found that C370 with `AF3_TOK_SP=1` reproduced all six PDBs from C369 at each length. With the new default, all six matched C369 with `AF3_TOK_SP=0` at each length. Fable’s [bias buffer stride change](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/pairtrack.cuh#L2301-L2316) affects longer inputs beyond this timing range.
+
+The [timed C369 source](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0) uses a fused 8-bit trunk operation through 1,920 tokens. A [temporary limit](https://github.com/sokrypton/colabfold-cuda/commit/3d105f6a843267cc01b6ac1252e3c3a6d07a019c) at 1,408 tokens was [lifted](https://github.com/sokrypton/colabfold-cuda/commit/7dc1f58869e296a010433bd5bb3c367329593cce) after a [16-seed check](https://github.com/sokrypton/colabfold-cuda/commit/5f1082872529da3661479146d34fff7ab80a8fa5) on one longer input. Neither change affects these seven measurements. The chart covers 200–1,400 tokens.
+
+At C368 we also alternated ordinary and merged jobs on a resident server at 1,000 and 1,400 tokens, in both precisions and both orders. The resulting files matched fresh runs.
+
+#### Eight-target accuracy check
+
+**Merging lowered mean DockQ by 0.0067 on this panel.** Claude tested the [308bb35d revision](https://github.com/sokrypton/colabfold-cuda/commit/308bb35d2c5a4bfadd143f6abaf5e614b377e933) on a GH200 in 8-bit. All three settings used the same sparse trunk and `AF3_FL_SP_8_600=0`. The difference below concerns diffusion token attention only.
+
+| Diffusion token attention | CSV label | Mean DockQ | Change from full attention |
+|---|---|---:|---:|
+| All keys, no merging (`AF3_TOK_SP=0`) | `full` | 0.3682 | — |
+| All keys, diffusion ToMA (`--toma`) | `toma` | 0.3615 | −0.0067 |
+| Sparse by attention mass, no merging | `mass` | 0.3530 | −0.0152 |
+
+The first comparison used the third row as its control. Its **+0.0085** included the effect of switching off sparse diffusion attention. Comparing the first two rows isolates merging. Changes ranged from −0.0368 on 8fxv to +0.0126 on 8phb. The 95% interval from resampling the eight targets was **−0.0178 to +0.0032**. We enumerated all draws of eight targets with replacement, keeping each target’s seeds together.
+
+The [1,800 OpenStructure DockQ scores](benchmarks/ob0-diffusion-toma-dockq-8x8.csv) cover 15 interfaces in eight complexes of 812–1,384 tokens. We averaged over interfaces, five samples and seeds 2031–2038 within a target, then gave [each target](benchmarks/ob0-diffusion-toma-dockq-8x8-targets.csv) equal weight. The CSV uses `mass` for the row formerly called `control`. This small experiment leaves accuracy against stock and 16-bit accuracy open.
+
+#### Keeping nearby tiles in sparse diffusion attention
+
+In a separate 8-bit GH200 test without merging, Claude kept the query tile’s own key tile and its two neighbours in addition to the keys selected by attention mass. Mean DockQ was **0.3311** with neighbours, **0.3277** with mass alone and **0.3310** with full diffusion token attention. All three settings used sparse trunk attention. The change with neighbours versus full was **+0.0001**, with a 95% target bootstrap interval of **−0.0035 to +0.0045**.
+
+[All 4,050 scores](benchmarks/ob0-diffusion-neighbours-dockq-23x6.csv) cover 45 interfaces in [23 targets](benchmarks/ob0-diffusion-neighbours-dockq-23x6-targets.csv) of at least 705 tokens. We averaged all five samples and seeds 2071–2076 as above. We resampled 23 targets with replacement 100,000 times using Python’s `random.Random(136).choices` on sorted target IDs. In both tables, `seed_se` measures variation across seeds of the paired differences. These panels use different targets and seeds, so compare settings within each panel.
+
+#### Interchain overlaps in 8-bit diffusion
+
+**The C369 sparse setting increased overlaps on 16 of 23 complexes.** Seven tied and none improved relative to keeping all diffusion keys. The average DockQ difference above was only +0.0001. Even after ranking, 26 of 138 first choices had an overlap, up from 9.
+
+Claude checked the same GH200 predictions as in the 23-target test above. We count a sample once if any pair of Cα or P atoms in different chains is strictly less than 3 Å apart. The check uses `ATOM` records in the written CIF, `label_atom_id` equal to `CA` or `P`, and different `label_asym_id` values. It excludes ligands. The [ranking flag](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/scoresfast.cuh#L41-L101) uses a different atom set and threshold.
+
+| Diffusion attention with sparse trunk | Samples with overlap | Top picks with overlap | Samples with `has_clash` |
+|---|---:|---:|---:|
+| All keys (`AF3_TOK_SP=0`) | 52/690 (7.5%) | 9/138 | 1/690 |
+| Sparse by mass | 102/690 (14.8%) | 16/138 | 1/690 |
+| Sparse by mass with neighbours (C369) | 139/690 (20.1%) | 26/138 | 3/690 |
+
+The [counts by target](benchmarks/ob0-diffusion-overlap.csv) give each complex equal weight. PLUMB’s [CPU check](https://github.com/sokrypton/colabfold-agents-foldbench/blob/4825e8c24fdc09fd2850b2eda44d26b405679302/README.md#interchain-overlaps) applies this definition to saved predictions and reports the top choices separately. For C369 versus all keys, the increase was **12.61 percentage points** across samples (95% interval +6.23 to +20.00) and **12.32 points** among first choices (+5.07 to +20.29). Each first choice is the highest ranked of five samples for one target and seed. We resampled whole targets 100,000 times as above and used sorted draws 2,500 and 97,500, counting from one.
+
+The [C365 default](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12668-L12680) enabled sparse diffusion token attention on eligible 8-bit inputs. The C365–C369 timings remain in the history. This test compares three settings on one panel. It does not quantify each historical build. The selector stays off for [dense attention and the entire `--toma` run](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/tok90.cuh#L12671-L12685) and does not run in 16-bit.
+
+On the separate [eight-target panel](#eight-target-accuracy-check), 13/320 samples had an overlap with all keys and 17/320 with diffusion ToMA. That difference of +1.25 points had a 95% interval of −1.25 to +4.06. Sparse attention by mass gave 36/320. Compare settings within each panel because targets and seeds differ. Blank ranking columns in the CSV mean those counts were unavailable.
+
+#### Ranking penalties on the repeated input
+
+A repeated single chain can overlap itself. The [ranking rule](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/af3/src/scores.cuh#L288-L293) subtracts 100 points when it flags a clash. The interchain screen above does not apply to a single chain.
+
+We checked [266 H100 SXM cases](benchmarks/ob0-bench7-ranking.csv) across C364–C370. Each had five samples at seed 1. We counted each sample once after confirming that its ranking repeated across all three calls. Dense, 16-bit and diffusion ToMA runs had no penalties. The table distinguishes standalone merging (`toma`) from the combined archive (`sparse+toma`). Among 8-bit unmerged sparse runs, C364 and C369 each had one penalized sample at 1,400. C365–C368 had one each at 800 and 1,400. **C370 had no penalties.** No penalized sample ranked first. The C364 result predates sparse diffusion attention, so that selector alone cannot explain every penalty.
+
+Separately, Fable tested the [1,400-token input on a GH200](benchmarks/ob0-1400-geometry.csv) with the C369 settings at seeds 1–6, five samples per seed, ten recycles and 200 steps. The ranking rule flagged 17 of 30 samples with sparse diffusion enabled and zero of 30 with `AF3_TOK_SP=0`. Mean pLDDT rose from 83.99 to 85.46. This was a different build and device from the H100 timing runs.
+
+### How inputs affect sparse attention
+
+All seven timing inputs use a prefix of the same repeated 261-residue protein. WARP checked the query and all 1,024 alignment rows in [each input](benchmarks/ob0-tiled-inputs.csv). That makes commit comparisons consistent, but the amount of work saved by sparse attention can differ on natural complexes.
+
+In a separate one-seed check, Claude measured [how many key tiles the first selection retained](benchmarks/ob0-sparse-density.csv) on an 8-bit level 2 test build, k241. The [counter](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/flash90.cuh#L180-L210) samples eight slots on pass 0 across blocks 5 to 43, alternating between starting-node and ending-node attention. It counts retained 64-key tiles over all query groups, heads and query tiles in those slots. The table groups jobs by [selector settings](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/flash90.cuh#L93-L100).
+
+| Selector range | Timing inputs, tokens | Tiles retained | Natural complexes | Median retained | Range |
+|---|---|---|---:|---:|---:|
+| 577–768 | 600 | 54.7% | 8 | 90.7% | 46.5–100% |
+| Above 768 | 800, 1,000, 1,200, 1,400 | 42.8%, 39.4%, 36.2%, 31.0% | 20 | 72.1% | 37.3–100% |
+
+[Thirteen natural inputs](benchmarks/ob0-sparse-matched.csv) matched a timing input in both selector settings and number of key tiles. Twelve retained more, with a median difference of +39.9 percentage points across all thirteen. For example, 8phb and 8gxb both span 13 tiles, yet retained 37.3% and 100%. This check measures the first selection only. Actual warm times also depend on subsequent passes, the kernel and the GPU. It does not estimate accuracy.
+
+Fable also timed [six natural inputs on a GH200](benchmarks/ob0-natural-attention-calls.csv) using a C366 test build with default settings, level 2 and the full workload. The jobs ranged from 873 to 1,384 tokens. For each input and precision, the run order was sparse, dense, dense, sparse in fresh processes. We averaged calls 2 and 3 from each process. Across the six jobs, the median warm time saved was **4.88% in 8-bit** and **5.56% in 16-bit**. At 1,209 tokens (8x5v), the 16-bit saving was 1.05%. At 1,384 (8jgg) it was 11.39%. Neither setting merged tokens. These diagnostics stay outside the H100 SXM curves.
 
 ### Dense and sparse attention
 
-At [C365](https://github.com/sokrypton/colabfold-cuda/commit/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7), the two settings use the same H100 SXM binary. Only `AF3_FL_SP_MODE` changes. In 8-bit it also controls token attention during eligible early diffusion steps. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
+At [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26), the two settings use the same H100 SXM binary. Only `AF3_FL_SP_MODE` changes. Both settings keep every diffusion key by default. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
 
 | Precision | Dense | Sparse | Warm time saved by sparsity |
 |---|---:|---:|---:|
-| 8-bit | 3.344114× | 3.640763× | 8.15% |
-| 16-bit | 2.450488× | 2.684729× | 8.72% |
+| 8-bit | 3.339683× | 3.655134× | 8.63% |
+| 16-bit | 2.452296× | 2.687822× | 8.76% |
 
 The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average warm calls 2 and 3 within each length before taking the geometric mean. The two sweeps run separately, so small differences can reflect timing noise. Some lengths use the same kernels in both sweeps.
 
-* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/af3.cu#L2379-L2396).
-* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C365 the [triangle length checks](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff. The [8-bit diffusion token path](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12782-L12808) first changes outputs at 600 tokens among these seven inputs.
+**Current builds** use [explicit flags](#current-warp-flags). Omit `--spatt` for dense, add it for sparse, and leave `AF3_FL_SP_MODE` unset in both. For the third run use [ToMA alone](#diffusion-token-merging). Compare each switch against the same unmerged dense run.
+
+**For C370 and earlier sparse benchmarks**, use the following settings.
+
+* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/af3.cu#L1318-L1346), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/flash90.cuh#L212-L234) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/af3.cu#L2401-L2418).
+* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C370 the [triangle length checks](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/common.cuh#L509-L518) first admit 600 tokens in both precisions among the seven benchmark sizes. The confidence pass has its own cutoff. The [diffusion key selector](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/tok90.cuh#L12855-L12872) is off by default. The 8-bit dense and sparse outputs first differ at 600 tokens among these seven inputs.
 * **For both**, start a new process with `--approx=2`, no `--toma`, ten recycles, five samples, 200 steps, seed 1 and the full alignment. Add `--no-fp8` for 16-bit. Leave `AF3_TOK_SP` and its overrides unset in both runs. Keep all other flags and inputs fixed. Run traces separately from scored calls.
 
 **To reproduce C361 in 16-bit**, launch C362 with `--no-fp8 --approx=2` and `AF3_FL_SP_TAIL=0`. All 19 files matched C361 at each of the four affected lengths.
@@ -714,7 +906,7 @@ The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average wa
 
 **To reproduce C357 in 16-bit**, launch C358 in a fresh process with `--no-fp8 --approx=2` and `AF3_FL_SP_THR=40`. Leave the variable unset for the 8-bit control and ordinary scores. As [KITE noted](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8197548018), [the selector](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L94) reads this override once per process. A global override of 40 would also replace the 8-bit default of 75.
 
-For every WARP speedup commit, record the four geometric means and the time saved by sparsity in each precision. Keep the default headline. If a rerun follows the push, attach its measurement time and results to the same code commit in the benchmark record. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) first enabled this sparse path. There is one shared history through C343. The dark line then connects only the measured dense checkpoints. Each row of the [comparison](progress/ob0-attention.csv) pairs the same commit, binary, precision and seven inputs. Missing reruns have no score. Older token-merging trials stay in their own archive.
+For each scored WARP revision, record the six geometric means across all three settings and both precisions. Report dense first. Record the time saved by sparsity and the additional time saved by merging separately. If a rerun follows the push, attach its measurement time and results to the same code commit in the benchmark record. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) first enabled this sparse path. There is one shared history through C343. The dark line then connects only the measured dense checkpoints. Each row of the [comparison](progress/ob0-attention.csv) pairs the same commit, binary, precision and seven inputs. Missing reruns have no score. Older token-merging trials stay in their own archive.
 
 [Per-length comparison](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Default calls](benchmarks/ob0-toma-calls.csv) · [Default sweep details](benchmarks/ob0-toma-timings.csv)
 

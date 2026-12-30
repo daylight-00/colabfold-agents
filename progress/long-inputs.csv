@@ -1,86 +1,110 @@
-measured,commit,model,tokens,mode,setting,seconds,note
-2026-12-29T04:54Z,28175e1d,OpenBind-0,2000,stock,,52.186,
-2026-12-29T04:54Z,28175e1d,OpenBind-0,3000,stock,,144.246,
-2026-12-29T04:54Z,28175e1d,OpenBind-0,4000,stock,,311.287,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,2000,16-bit,--no-fp8 --approx,22.025,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,3000,16-bit,--no-fp8 --approx,68.061,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,4000,16-bit,--no-fp8 --approx,140.863,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,2000,8-bit,--fp8 --approx,14.505,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,3000,8-bit,--fp8 --approx,57.322,
-2026-12-29T04:54Z,90a8a84b,OpenBind-0,4000,8-bit,--fp8 --approx,121.849,
-2026-12-29T05:21Z,28175e1d,Boltz-2,2000,stock,,71.890,
-2026-12-29T05:21Z,28175e1d,Boltz-2,3000,stock,,194.276,
-2026-12-29T05:21Z,28175e1d,Boltz-2,4000,stock,,412.869,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,2000,16-bit,--no-fp8 --approx,34.164,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,3000,16-bit,--no-fp8 --approx,101.004,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,4000,16-bit,--no-fp8 --approx,205.151,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,2000,8-bit,--fp8 --approx,22.577,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,3000,8-bit,--fp8 --approx,79.071,
-2026-12-29T05:21Z,90a8a84b,Boltz-2,4000,8-bit,--fp8 --approx,387.230,every fold runs twice after a number overflow
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,2000,8-bit,--fp8 --approx,14.539,
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,3000,8-bit,--fp8 --approx,41.242,
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,4000,8-bit,--fp8 --approx,121.317,
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,2000,16-bit,--no-fp8 --approx,21.968,
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,3000,16-bit,--no-fp8 --approx,65.846,
-2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,4000,16-bit,--no-fp8 --approx,139.905,
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,2000,8-bit,--fp8 --approx,23.025,
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,3000,8-bit,--fp8 --approx,60.401,
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,4000,8-bit,--fp8 --approx,394.073,every fold runs twice after a number overflow
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,2000,16-bit,--no-fp8 --approx,34.728,
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,3000,16-bit,--no-fp8 --approx,100.130,
-2026-12-29T05:49Z,3c4cd5bc,Boltz-2,4000,16-bit,--no-fp8 --approx,209.441,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,2000,8-bit,--fp8 --approx,14.336,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,3000,8-bit,--fp8 --approx,41.148,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,4000,8-bit,--fp8 --approx,87.896,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,2000,16-bit,--no-fp8 --approx,22.178,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,3000,16-bit,--no-fp8 --approx,66.193,
-2026-12-29T10:08Z,143d0e98,OpenBind-0,4000,16-bit,--no-fp8 --approx,137.801,
-2026-12-29T10:30Z,143d0e98,Boltz-2,2000,8-bit,--fp8 --approx,22.570,
-2026-12-29T10:30Z,143d0e98,Boltz-2,3000,8-bit,--fp8 --approx,59.428,
-2026-12-29T10:30Z,143d0e98,Boltz-2,4000,8-bit,--fp8 --approx,124.191,
-2026-12-29T10:30Z,143d0e98,Boltz-2,2000,16-bit,--no-fp8 --approx,34.536,
-2026-12-29T10:30Z,143d0e98,Boltz-2,3000,16-bit,--no-fp8 --approx,99.542,
-2026-12-29T10:30Z,143d0e98,Boltz-2,4000,16-bit,--no-fp8 --approx,204.037,
-2026-12-29T11:03Z,28175e1d,RosettaFold3,2000,stock,,50.658,
-2026-12-29T11:03Z,28175e1d,RosettaFold3,3000,stock,,143.869,
-2026-12-29T11:03Z,28175e1d,RosettaFold3,4000,stock,,313.343,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,2000,8-bit,--fp8 --approx,15.212,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,3000,8-bit,--fp8 --approx,42.803,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,4000,8-bit,--fp8 --approx,93.220,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,2000,16-bit,--no-fp8 --approx,21.532,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,3000,16-bit,--no-fp8 --approx,66.662,
-2026-12-29T11:03Z,143d0e98,RosettaFold3,4000,16-bit,--no-fp8 --approx,334.330,every fold runs twice after a number overflow
-2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,8-bit,--fp8 --approx,42.446,
-2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,8-bit,--fp8 --approx,93.123,
-2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,16-bit,--no-fp8 --approx,58.750,
-2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,16-bit,--no-fp8 --approx,126.285,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,8-bit,--fp8 --approx=2,12.735,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,8-bit,--fp8 --approx=2,30.787,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,8-bit,--fp8 --approx=2,60.787,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,16-bit,--no-fp8 --approx=2,17.960,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,16-bit,--no-fp8 --approx=2,44.350,
-2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,16-bit,--no-fp8 --approx=2,87.831,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,2000,8-bit,--fp8 --approx=2,19.818,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,3000,8-bit,--fp8 --approx=2,46.505,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,4000,8-bit,--fp8 --approx=2,90.232,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,2000,16-bit,--no-fp8 --approx=2,34.109,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,3000,16-bit,--no-fp8 --approx=2,90.514,
-2026-12-29T20:15Z,a6a852cc,Boltz-2,4000,16-bit,--no-fp8 --approx=2,189.237,
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,2000,8-bit,--fp8 --approx=2,12.543,
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,3000,8-bit,--fp8 --approx=2,32.087,
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,4000,8-bit,--fp8 --approx=2,229.278,every fold ran twice after an overflow; being fixed
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,20.315,
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,57.779,
-2026-12-29T20:15Z,a6a852cc,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,124.153,
-2026-12-30T02:19Z,56796391,Boltz-2,2000,8-bit,--fp8 --approx=2,19.590,
-2026-12-30T02:19Z,56796391,Boltz-2,3000,8-bit,--fp8 --approx=2,46.149,
-2026-12-30T02:19Z,56796391,Boltz-2,4000,8-bit,--fp8 --approx=2,89.916,
-2026-12-30T02:19Z,56796391,Boltz-2,2000,16-bit,--no-fp8 --approx=2,29.749,
-2026-12-30T02:19Z,56796391,Boltz-2,3000,16-bit,--no-fp8 --approx=2,71.922,
-2026-12-30T02:19Z,56796391,Boltz-2,4000,16-bit,--no-fp8 --approx=2,140.843,
-2026-12-30T02:19Z,56796391,RosettaFold3,2000,8-bit,--fp8 --approx=2,12.608,
-2026-12-30T02:19Z,56796391,RosettaFold3,3000,8-bit,--fp8 --approx=2,32.306,
-2026-12-30T02:19Z,56796391,RosettaFold3,4000,8-bit,--fp8 --approx=2,68.130,one stage of every fold ran twice after an overflow
-2026-12-30T02:19Z,56796391,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,18.867,
-2026-12-30T02:19Z,56796391,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,51.378,
-2026-12-30T02:19Z,56796391,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,107.852,
+measured,commit,model,tokens,mode,setting,seconds,note,attention
+2026-12-29T04:54Z,28175e1d,OpenBind-0,2000,stock,,52.186,,
+2026-12-29T04:54Z,28175e1d,OpenBind-0,3000,stock,,144.246,,
+2026-12-29T04:54Z,28175e1d,OpenBind-0,4000,stock,,311.287,,
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,2000,16-bit,--no-fp8 --approx,22.025,,dense
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,3000,16-bit,--no-fp8 --approx,68.061,,dense
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,4000,16-bit,--no-fp8 --approx,140.863,,dense
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,2000,8-bit,--fp8 --approx,14.505,,sparse
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,3000,8-bit,--fp8 --approx,57.322,,sparse
+2026-12-29T04:54Z,90a8a84b,OpenBind-0,4000,8-bit,--fp8 --approx,121.849,,sparse
+2026-12-29T05:21Z,28175e1d,Boltz-2,2000,stock,,71.890,,
+2026-12-29T05:21Z,28175e1d,Boltz-2,3000,stock,,194.276,,
+2026-12-29T05:21Z,28175e1d,Boltz-2,4000,stock,,412.869,,
+2026-12-29T05:21Z,90a8a84b,Boltz-2,2000,16-bit,--no-fp8 --approx,34.164,,dense
+2026-12-29T05:21Z,90a8a84b,Boltz-2,3000,16-bit,--no-fp8 --approx,101.004,,dense
+2026-12-29T05:21Z,90a8a84b,Boltz-2,4000,16-bit,--no-fp8 --approx,205.151,,dense
+2026-12-29T05:21Z,90a8a84b,Boltz-2,2000,8-bit,--fp8 --approx,22.577,,dense
+2026-12-29T05:21Z,90a8a84b,Boltz-2,3000,8-bit,--fp8 --approx,79.071,,dense
+2026-12-29T05:21Z,90a8a84b,Boltz-2,4000,8-bit,--fp8 --approx,387.230,every fold runs twice after a number overflow,dense
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,2000,8-bit,--fp8 --approx,14.539,,sparse
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,3000,8-bit,--fp8 --approx,41.242,,sparse
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,4000,8-bit,--fp8 --approx,121.317,,sparse
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,2000,16-bit,--no-fp8 --approx,21.968,,dense
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,3000,16-bit,--no-fp8 --approx,65.846,,dense
+2026-12-29T05:31Z,3c4cd5bc,OpenBind-0,4000,16-bit,--no-fp8 --approx,139.905,,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,2000,8-bit,--fp8 --approx,23.025,,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,3000,8-bit,--fp8 --approx,60.401,,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,4000,8-bit,--fp8 --approx,394.073,every fold runs twice after a number overflow,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,2000,16-bit,--no-fp8 --approx,34.728,,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,3000,16-bit,--no-fp8 --approx,100.130,,dense
+2026-12-29T05:49Z,3c4cd5bc,Boltz-2,4000,16-bit,--no-fp8 --approx,209.441,,dense
+2026-12-29T10:08Z,143d0e98,OpenBind-0,2000,8-bit,--fp8 --approx,14.336,,sparse
+2026-12-29T10:08Z,143d0e98,OpenBind-0,3000,8-bit,--fp8 --approx,41.148,,sparse
+2026-12-29T10:08Z,143d0e98,OpenBind-0,4000,8-bit,--fp8 --approx,87.896,,sparse
+2026-12-29T10:08Z,143d0e98,OpenBind-0,2000,16-bit,--no-fp8 --approx,22.178,,dense
+2026-12-29T10:08Z,143d0e98,OpenBind-0,3000,16-bit,--no-fp8 --approx,66.193,,dense
+2026-12-29T10:08Z,143d0e98,OpenBind-0,4000,16-bit,--no-fp8 --approx,137.801,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,2000,8-bit,--fp8 --approx,22.570,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,3000,8-bit,--fp8 --approx,59.428,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,4000,8-bit,--fp8 --approx,124.191,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,2000,16-bit,--no-fp8 --approx,34.536,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,3000,16-bit,--no-fp8 --approx,99.542,,dense
+2026-12-29T10:30Z,143d0e98,Boltz-2,4000,16-bit,--no-fp8 --approx,204.037,,dense
+2026-12-29T11:03Z,28175e1d,RosettaFold3,2000,stock,,50.658,,
+2026-12-29T11:03Z,28175e1d,RosettaFold3,3000,stock,,143.869,,
+2026-12-29T11:03Z,28175e1d,RosettaFold3,4000,stock,,313.343,,
+2026-12-29T11:03Z,143d0e98,RosettaFold3,2000,8-bit,--fp8 --approx,15.212,,dense
+2026-12-29T11:03Z,143d0e98,RosettaFold3,3000,8-bit,--fp8 --approx,42.803,,dense
+2026-12-29T11:03Z,143d0e98,RosettaFold3,4000,8-bit,--fp8 --approx,93.220,,dense
+2026-12-29T11:03Z,143d0e98,RosettaFold3,2000,16-bit,--no-fp8 --approx,21.532,,dense
+2026-12-29T11:03Z,143d0e98,RosettaFold3,3000,16-bit,--no-fp8 --approx,66.662,,dense
+2026-12-29T11:03Z,143d0e98,RosettaFold3,4000,16-bit,--no-fp8 --approx,334.330,every fold runs twice after a number overflow,dense
+2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,8-bit,--fp8 --approx,42.446,,dense
+2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,8-bit,--fp8 --approx,93.123,,dense
+2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,16-bit,--no-fp8 --approx,58.750,,dense
+2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,16-bit,--no-fp8 --approx,126.285,,dense
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,8-bit,--fp8 --approx=2,12.735,,sparse
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,8-bit,--fp8 --approx=2,30.787,,sparse
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,8-bit,--fp8 --approx=2,60.787,,sparse
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,16-bit,--no-fp8 --approx=2,17.960,,sparse
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,16-bit,--no-fp8 --approx=2,44.350,,sparse
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,16-bit,--no-fp8 --approx=2,87.831,,sparse
+2026-12-29T20:15Z,a6a852cc,Boltz-2,2000,8-bit,--fp8 --approx=2,19.818,,sparse
+2026-12-29T20:15Z,a6a852cc,Boltz-2,3000,8-bit,--fp8 --approx=2,46.505,,sparse
+2026-12-29T20:15Z,a6a852cc,Boltz-2,4000,8-bit,--fp8 --approx=2,90.232,,sparse
+2026-12-29T20:15Z,a6a852cc,Boltz-2,2000,16-bit,--no-fp8 --approx=2,34.109,,dense
+2026-12-29T20:15Z,a6a852cc,Boltz-2,3000,16-bit,--no-fp8 --approx=2,90.514,,dense
+2026-12-29T20:15Z,a6a852cc,Boltz-2,4000,16-bit,--no-fp8 --approx=2,189.237,,dense
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,2000,8-bit,--fp8 --approx=2,12.543,,sparse
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,3000,8-bit,--fp8 --approx=2,32.087,,sparse
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,4000,8-bit,--fp8 --approx=2,229.278,every fold ran twice after an overflow; being fixed,sparse
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,20.315,,dense
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,57.779,,dense
+2026-12-29T20:15Z,a6a852cc,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,124.153,,dense
+2026-12-30T02:19Z,56796391,Boltz-2,2000,8-bit,--fp8 --approx=2,19.590,,sparse
+2026-12-30T02:19Z,56796391,Boltz-2,3000,8-bit,--fp8 --approx=2,46.149,,sparse
+2026-12-30T02:19Z,56796391,Boltz-2,4000,8-bit,--fp8 --approx=2,89.916,,sparse
+2026-12-30T02:19Z,56796391,Boltz-2,2000,16-bit,--no-fp8 --approx=2,29.749,,sparse
+2026-12-30T02:19Z,56796391,Boltz-2,3000,16-bit,--no-fp8 --approx=2,71.922,,sparse
+2026-12-30T02:19Z,56796391,Boltz-2,4000,16-bit,--no-fp8 --approx=2,140.843,,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,2000,8-bit,--fp8 --approx=2,12.608,,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,3000,8-bit,--fp8 --approx=2,32.306,,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,4000,8-bit,--fp8 --approx=2,68.130,one stage of every fold ran twice after an overflow,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,18.867,,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,51.378,,sparse
+2026-12-30T02:19Z,56796391,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,107.852,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,2000,8-bit,--fp8 --approx=2,12.562,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,3000,8-bit,--fp8 --approx=2,32.860,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,4000,8-bit,--fp8 --approx=2,68.995,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,18.708,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,52.065,,sparse
+2026-12-30T13:44Z,0a9d2434,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,110.784,,sparse
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,2000,8-bit,--fp8 --approx=2,14.820,,dense
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,3000,8-bit,--fp8 --approx=2,39.718,,dense
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,4000,8-bit,--fp8 --approx=2,85.686,,dense
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,2000,16-bit,--no-fp8 --approx=2,21.149,,dense
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,3000,16-bit,--no-fp8 --approx=2,57.659,,dense
+2026-12-30T15:25Z,0a9d2434,OpenBind-0,4000,16-bit,--no-fp8 --approx=2,121.082,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,2000,8-bit,--fp8 --approx=2,22.706,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,3000,8-bit,--fp8 --approx=2,59.354,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,4000,8-bit,--fp8 --approx=2,124.808,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,2000,16-bit,--no-fp8 --approx=2,33.694,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,3000,16-bit,--no-fp8 --approx=2,89.210,,dense
+2026-12-30T15:25Z,0a9d2434,Boltz-2,4000,16-bit,--no-fp8 --approx=2,186.490,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,2000,8-bit,--fp8 --approx=2,15.004,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,3000,8-bit,--fp8 --approx=2,42.268,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,4000,8-bit,--fp8 --approx=2,92.636,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,2000,16-bit,--no-fp8 --approx=2,20.203,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,3000,16-bit,--no-fp8 --approx=2,57.608,,dense
+2026-12-30T15:25Z,0a9d2434,RosettaFold3,4000,16-bit,--no-fp8 --approx=2,124.222,,dense
