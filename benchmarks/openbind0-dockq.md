@@ -1,8 +1,8 @@
-# OpenBind-0 DockQ checks for C338–C357
+# OpenBind-0 DockQ checks for C338–C365
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv)
+[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -93,6 +93,24 @@ We retained the highest-ranked sample separately for each arm, target and seed. 
 To reproduce the means, average the two score columns by precision. To reproduce each interval, form the paired differences and resample 64 whole targets with replacement 20,000 times using NumPy’s `default_rng(0)` over sorted target IDs. Divide the sum of the selected differences by the selected observation count in each draw and take the 2.5th and 97.5th percentiles.
 
 We saw no average loss in this comparison. A few targets account for much of the positive change, and three seeds give a limited view of their success rates. The reference, targets and seeds differ from the six-seed stock comparisons above. We show this result separately and leave the stock history unchanged.
+
+## C365 antibody panel
+
+[Scores for each interface, seed and sample](ob0-dockq-c365-antibody.csv) · [Paired differences and 95% intervals](ob0-dockq-c365-antibody-summary.csv)
+
+**The sparse setting lost 0.0234 mean DockQ against dense on the six longer targets.** All six scored lower on average. Removing any one of them leaves a loss of 0.0204–0.0274. On the eight shorter targets the mean difference was +0.0030.
+
+| Model tokens | Targets | Interfaces | 8-bit level 0 | C365 dense | C365 sparse | Sparse minus dense, 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| 577–768 | 8 | 12 | 0.4216 | 0.4208 | 0.4238 | +0.0030 [−0.0043, +0.0110] |
+| 769 and up | 6 | 9 | 0.2267 | 0.2046 | 0.1812 | −0.0234 [−0.0360, −0.0137] |
+| All | 14 | 21 | 0.3381 | 0.3281 | 0.3198 | −0.0083 [−0.0183, +0.0009] |
+
+On the longer targets, 83 of 225 interface scores reached 0.23 at level 0. Dense reached that threshold 73 times and sparse 65 times. The target mix differs across groups. Four of the six longer targets averaged below 0.08 even with dense attention. The longest input had 1,134 tokens. This panel alone cannot establish a length effect or predict accuracy at larger sizes.
+
+Claude ran OpenBind-0 on a GH200 for these antibody–antigen complexes with ten recycles, 200 diffusion steps, seeds 601–605 and all five samples per seed. Both [C365](https://github.com/sokrypton/colabfold-cuda/commit/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7) columns use 8-bit level 2. Dense sets `AF3_FL_SP_MODE=0`, which also [disables sparse token attention in diffusion](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12668-L12677). The level 0 reference uses [C363 settings](https://github.com/sokrypton/colabfold-cuda/commit/502121e153ccca33edeb9f4dd499afbe524ee9a2). The CSV also includes earlier C363 level 2 checks. The `own65_95` column retains each row’s own tile with a floor of 65 and threshold of 95.
+
+We averaged all 25 scores per interface and weighted interfaces equally. For each interval we resampled whole targets with replacement, keeping their interfaces, samples and seeds together across settings. For the two size groups we enumerated all 8⁸ and 6⁶ draws respectively. For all 14 targets we used 100,000 draws with NumPy’s `default_rng(0)`. The 2.5th and 97.5th percentiles give the bounds. The [stock comparison](#change-from-december-8-stock) uses the top-ranked sample and a broader set of targets.
 
 ## Experimental token merging
 
