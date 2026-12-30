@@ -42,7 +42,7 @@ figure{flex:1;margin:0}
 #plot{position:absolute;inset:0;width:100%;height:100%}
 #seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 #track:focus-within{outline:3px solid var(--house);outline-offset:2px;border-radius:4px}
-#tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
+#tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%;white-space:pre-line}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 #bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl>*{flex:1}#track{height:140px}
@@ -427,11 +427,26 @@ seek.min=T0;seek.max=T1;seek.value=T0;
 const go=t=>{let a=0,b=END;while(a<b){const c=(a+b)>>1;M[c][0]<=t?a=c+1:b=c}jump(a);now=t;seek.value=t;$('clock').textContent=day.format(now*1000)+' UTC';drawPlot();label()};
 seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
+// Commits and tests can share a timestamp, and some runs have only one precision.
+const readings=new Map();
+for(const [time,test,bits,value,id] of SPEED.points){
+  if(!readings.has(time))readings.set(time,[]);
+  const rows=readings.get(time);
+  let row=rows.find(r=>r.test===test&&r.id===id);
+  if(!row){row={test,id};rows.push(row)}
+  row[bits]=value;
+}
 track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t);
-  const near=q=>runs[q].flat().filter(p=>p[0]<=now).reduce((a,p)=>!a||Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a,null), a=near(0); tip.hidden=!a||t>now+36e3; if(tip.hidden)return;
-  const b=runs[1][a[1]].reduce((m,p)=>p[0]<=a[0]?p:m,null);
-  tip.textContent=`${a[4]}, ${day.format(a[0]*1000)} UTC: 8-bit ${a[3].toFixed(2)}×`+(b?`, 16-bit ${b[3].toFixed(2)}×`:'')+(a[0]>=SPEED.split?' with sparse attention':'')+(()=>{const d=dense.map(l=>l.find(p=>p[3]===a[4]));return a[0]>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:''})()+`. ${SPEED.tests[a[1]]}`;tip.style.left=0;
-  tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(a[0])-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
+  let at;
+  for(const time of readings.keys())if(time<=now&&(at===undefined||Math.abs(time-t)<Math.abs(at-t)))at=time;
+  tip.hidden=at===undefined||t>now+36e3; if(tip.hidden)return;
+  tip.textContent=readings.get(at).map(row=>{
+    const values=[8,16].filter(b=>row[b]!=null).map(b=>`${b}-bit ${row[b].toFixed(2)}×`).join(', ');
+    const d=dense.map(l=>l.find(p=>p[0]===at&&p[3]===row.id));
+    const extra=at>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:'';
+    return `${row.id}, ${day.format(at*1000)} UTC: ${values}`+(at>=SPEED.split?' with sparse attention':'')+extra+'. '+SPEED.tests[row.test];
+  }).join('\n');tip.style.left=0;
+  tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(at)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
 for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=false});
 track.addEventListener('pointerleave',()=>{tip.hidden=true});
 const setPace=i=>{pace=Math.max(0,Math.min(PACE.length-1,i));$('pace').textContent=PACE[pace][1];$('slower').disabled=!pace;$('faster').disabled=pace===PACE.length-1};
