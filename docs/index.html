@@ -309,16 +309,21 @@ function time() {
     if (D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
       k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion"}, "C365–C369 · 8-bit sparse geometry warning")]);
     }
+    const afterC370 = q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) > 370;
+    const benchmarks = "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/";
+    const calls = benchmarks + "ob0-warp-calls.csv";
     if (D.warp_toma?.length) {
-      const labels = ["8-bit", "16-bit"].map(p => {
+      const label = h("span", {style: "display:inline"}, "WARP · lightest lines · ToMA only from C369");
+      for (const p of ["8-bit", "16-bit"]) {
         const last = D.warp_toma.filter(q => q.precision === p).at(-1);
-        return last ? p + " " + last.speedup.toFixed(3) + "× (" + last.name + ")" : "";
-      }).filter(Boolean);
-      const href = "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/ob0-diffusion-toma.csv";
-      k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), h("a", {href}, "WARP · lightest lines · ToMA only from C369 · " + labels.join(" · "))]);
+        if (!last) continue;
+        const href = afterC370(last) ? calls : benchmarks + "ob0-diffusion-toma.csv";
+        label.append(" · ", h("a", {href}, p + " " + last.speedup.toFixed(3) + "× (" + last.name + ")"));
+      }
+      k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), label]);
     }
-    if ([D.warp, D.warp_dense, D.warp_toma].some(rows => rows?.some(q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) > 370))) {
-      k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/ob0-warp-calls.csv"}, "WARP · timings after C370 · each line connects measured commits")]);
+    if ([D.warp, D.warp_dense, D.warp_toma].some(rows => rows?.some(afterC370))) {
+      k.push(["", h("a", {href: calls}, "WARP · timings after C370 · each line connects measured commits")]);
     }
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
