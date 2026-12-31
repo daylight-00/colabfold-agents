@@ -1,0 +1,641 @@
+commit,bits,tokens,call,warm,rank,family,records,raw_ms,per_record_us,raw_share,symbol
+C372,16,1000,1,False,1,Streaming pair attention,1159,1019.23,879.404659189,0.228978702,"void fl90::streamRows16_4x4K<48, true, 128, true, false, false, true>"
+C372,16,1000,1,False,2,Triangle output and grid input,572,505.05,882.954545455,0.113463785,"void tout90::toutGinBoth90K_16_3WG<0, true, false>"
+C372,16,1000,1,False,3,Library GEMMs in triangle shapes,1228,408.5,332.654723127,0.091773005,nvjet_sm90_tst_144x128_64x6_1x2_h_ssched_bz_TNN
+C372,16,1000,1,False,4,Grid output and transition,572,406.86,711.293706294,0.091404565,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, true>"
+C372,16,1000,1,False,5,Triangle output and input,592,306.21,517.246621622,0.068792685,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,1000,1,False,6,Diffusion projections,4800,227.11,47.314583333,0.051022196,"void dgemm90::f16Tile256ZeroYK<4, 768, true, 1, true, true>"
+C372,16,1000,1,False,7,Diffusion token attention,4800,193.13,40.235416667,0.0433883,"void tk90::tok90_5s2qK<false, 48, true, 2, true, true>"
+C372,16,1000,1,False,8,Triangle input,592,190.49,321.773648649,0.042795201,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,1000,1,False,9,Adaptive normalization and residual,9400,189.63,20.173404255,0.042601995,"void adaLnNoResW32K<false, true, 8>"
+C372,16,1000,1,False,10,Diffusion projections,4800,169.56,35.325,0.038093098,"void dgemm90::f16TileHyb192_256WsPersistK<4, 768, true, true>"
+C372,16,1000,1,False,11,Up projection and SwiGLU,4800,155.06,32.304166667,0.03483555,"void upsw90::upSwigluF16_Hyb192_256WsPersistK<4, 768>"
+C372,16,1000,1,False,12,Diffusion projections,4600,113.32,24.634782609,0.025458303,"void dgemm90::f16Tile256ZeroYK<4, 1536, true, 1, true, true>"
+C372,16,1000,1,False,13,Other listed kernels,33,98.87,2996.060606061,0.022211988,opm16Fused90::opm16Fused3WgK
+C372,16,1000,1,False,14,Streaming pair attention,44,38.85,882.954545455,0.008727983,"void fl90::streamRows16_D16_4x2K<48, 27>"
+C372,16,1000,1,False,15,Atom attention,960,37.88,39.458333333,0.008510065,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,1000,1,False,16,Atom projections,636,37.83,59.481132075,0.008498832,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,1000,1,False,17,Other listed kernels,548,31.18,56.897810219,0.007004853,"void singleAttnFusedK<24, true, 2, true, true, true>"
+C372,16,1000,1,False,18,Other library kernels,21,25.75,1226.19047619,0.005784957,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,1000,1,False,19,Atom projections,400,16.14,40.35,0.003625988,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,1000,1,False,20,Streaming pair attention,15,15.09,1006.0,0.003390097,"void fl90::streamRows16_4x4K<48, true, 128, true, true, false, true>"
+C372,16,1000,1,False,21,Grid output and transition,20,13.88,694.0,0.00311826,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, false>"
+C372,16,1000,1,False,22,Other library kernels,1107,12.84,11.598915989,0.002884615,nvjet_sm90_hss_64x72_64x12_2x4_h_badd_NNT
+C372,16,1000,1,False,23,Other listed kernels,33,10.45,316.666666667,0.002347682,void tr90::msaOutTrans64K<3>
+C372,16,1000,1,False,24,Triangle output and grid input,20,10.33,516.5,0.002320723,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, true, false, false, true, false, -1>"
+C372,16,1000,1,False,25,Atom attention,240,10.13,42.208333333,0.002275791,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,1000,1,False,26,Atom projections,160,9.92,62.0,0.002228613,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,1000,1,False,27,Grid projections,20,9.92,496.0,0.002228613,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, true, false, 0>"
+C372,16,1000,1,False,28,Grid projections,22,9.86,448.181818182,0.002215133,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,1000,1,False,29,Diffusion projections,200,8.79,43.95,0.001974748,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,1000,1,False,30,Other listed kernels,78,8.05,103.205128205,0.001808501,lnh90::lnh90K
+C372,16,1000,1,False,31,Triangle output and grid input,22,7.48,340.0,0.001680446,"void tmpl64::toutGin64K<3, 2>"
+C372,16,1000,1,False,32,Other library kernels,548,7.07,12.901459854,0.001588336,nvjet_sm90_hsh_192x128_64x5_1x2_h_bz_coopB_NNT
+C372,16,1000,1,False,33,Other listed kernels,180,7.04,39.111111111,0.001581596,"void aggregateGatherLnHK8<false, true>"
+C372,16,1000,1,False,34,Other library kernels,34,6.64,195.294117647,0.001491733,nvjet_sm90_hsh_256x144_64x4_2x1_v_bz_coopA_NNT
+C372,16,1000,1,False,35,Atom projections,160,5.91,36.9375,0.001327732,"void affn90::atomQkvSt90Ln2K<1, true, true, true, false, true>"
+C372,16,1000,1,False,36,Triangle output and input,22,5.8,263.636363636,0.001303019,"void tmpl64::toutgTin64K<3, 2>"
+C372,16,1000,1,False,37,Other listed kernels,1118,5.66,5.062611807,0.001271567,"void layerNormK<float, __half, 384>"
+C372,16,1000,1,False,38,Other listed kernels,23,5.66,246.086956522,0.001271567,"void gopm::inK16TiledTrans<true, true>"
+C372,16,1000,1,False,39,Atom projections,160,5.47,34.1875,0.001228882,"void affn90::atomQkvSt90Ln2K<0, true, true, false, false, true>"
+C372,16,1000,1,False,40,Other listed kernels,33,5.34,161.818181818,0.001199676,"void lnNormHeadsK<128, 4, zs::T, 5>"
+C372,16,1000,2,True,1,Streaming pair attention,1159,1026.82,885.95340811,0.229811329,"void fl90::streamRows16_4x4K<48, true, 128, true, false, false, true>"
+C372,16,1000,2,True,2,Triangle output and grid input,572,506.11,884.807692308,0.113271861,"void tout90::toutGinBoth90K_16_3WG<0, true, false>"
+C372,16,1000,2,True,3,Grid output and transition,572,410.58,717.797202797,0.091891408,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, true>"
+C372,16,1000,2,True,4,Library GEMMs in triangle shapes,1228,408.91,332.988599349,0.091517647,nvjet_sm90_tst_144x128_64x6_1x2_h_ssched_bz_TNN
+C372,16,1000,2,True,5,Triangle output and input,592,306.6,517.905405405,0.068619771,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,1000,2,True,6,Adaptive normalization and residual,9409,306.06,32.528430226,0.068498915,"void adaLnNoResW32K<false, true, 8>"
+C372,16,1000,2,True,7,Triangle input,592,190.77,322.246621622,0.042696001,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,1000,2,True,8,Diffusion projections,4610,186.74,40.507592191,0.041794051,"void dgemm90::f16Tile256ZeroYK<4, 1536, true, 1, true, true>"
+C372,16,1000,2,True,9,Diffusion projections,4800,164.79,34.33125,0.036881448,"void dgemm90::f16TileHyb192_256WsPersistK<4, 768, true, true>"
+C372,16,1000,2,True,10,Diffusion projections,4799,144.27,30.062513024,0.032288892,"void dgemm90::f16Tile256ZeroYK<4, 768, true, 1, true, true>"
+C372,16,1000,2,True,11,Diffusion token attention,4790,141.18,29.473903967,0.031597323,"void tk90::tok90_5s2qK<false, 48, true, 2, true, true>"
+C372,16,1000,2,True,12,Up projection and SwiGLU,4801,132.52,27.602582795,0.029659139,"void upsw90::upSwigluF16_Hyb192_256WsPersistK<4, 768>"
+C372,16,1000,2,True,13,Other listed kernels,33,101.53,3076.666666667,0.022723305,opm16Fused90::opm16Fused3WgK
+C372,16,1000,2,True,14,Streaming pair attention,44,39.1,888.636363636,0.008750923,"void fl90::streamRows16_D16_4x2K<48, 27>"
+C372,16,1000,2,True,15,Other listed kernels,548,31.29,57.098540146,0.007002977,"void singleAttnFusedK<24, true, 2, true, true, true>"
+C372,16,1000,2,True,16,Other library kernels,21,25.83,1230.0,0.005780981,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,1000,2,True,17,Atom attention,882,25.83,29.285714286,0.005780981,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,1000,2,True,18,Atom projections,588,20.59,35.017006803,0.004608223,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,1000,2,True,19,Streaming pair attention,15,14.18,945.333333333,0.003173608,"void fl90::streamRows16_4x4K<48, true, 128, true, true, false, true>"
+C372,16,1000,2,True,20,Grid output and transition,20,13.07,653.5,0.002925181,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, false>"
+C372,16,1000,2,True,21,Other library kernels,1107,12.84,11.598915989,0.002873705,nvjet_sm90_hss_64x72_64x12_2x4_h_badd_NNT
+C372,16,1000,2,True,22,Atom projections,400,11.18,27.95,0.002502182,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,1000,2,True,23,Other listed kernels,33,10.63,322.121212121,0.002379087,void tr90::msaOutTrans64K<3>
+C372,16,1000,2,True,24,Atom attention,318,10.6,33.333333333,0.002372373,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,1000,2,True,25,Triangle output and grid input,20,10.27,513.5,0.002298516,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, true, false, false, true, false, -1>"
+C372,16,1000,2,True,26,Grid projections,22,9.98,453.636363636,0.002233612,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,1000,2,True,27,Grid projections,20,9.8,490.0,0.002193326,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, true, false, 0>"
+C372,16,1000,2,True,28,Atom projections,212,8.8,41.509433962,0.001969517,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,1000,2,True,29,Diffusion projections,200,8.63,43.15,0.00193147,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,1000,2,True,30,Other listed kernels,78,8.08,103.58974359,0.001808375,lnh90::lnh90K
+C372,16,1000,2,True,31,Diffusion projections,200,8.05,40.25,0.001801661,"void dgemm90::f16Tile256ZeroYK<4, 1536, true, 1, true, false>"
+C372,16,1000,2,True,32,Triangle output and grid input,22,7.5,340.909090909,0.001678566,"void tmpl64::toutGin64K<3, 2>"
+C372,16,1000,2,True,33,Other library kernels,548,7.09,12.937956204,0.001586804,nvjet_sm90_hsh_192x128_64x5_1x2_h_bz_coopB_NNT
+C372,16,1000,2,True,34,Other listed kernels,189,6.89,36.455026455,0.001542042,"void aggregateGatherLnHK8<false, true>"
+C372,16,1000,2,True,35,Other library kernels,34,6.73,197.941176471,0.001506233,nvjet_sm90_hsh_256x144_64x4_2x1_v_bz_coopA_NNT
+C372,16,1000,2,True,36,Other listed kernels,200,6.28,31.4,0.001405519,"void addLnHalf768K<true, true, true>"
+C372,16,1000,2,True,37,Atom projections,143,5.99,41.888111888,0.001340615,"void affn90::atomQkvSt90Ln2K<0, true, true, false, false, true>"
+C372,16,1000,2,True,38,Other listed kernels,23,5.83,253.47826087,0.001304805,"void gopm::inK16TiledTrans<true, true>"
+C372,16,1000,2,True,39,Triangle output and input,22,5.79,263.181818182,0.001295853,"void tmpl64::toutgTin64K<3, 2>"
+C372,16,1000,2,True,40,Other listed kernels,199,5.78,29.045226131,0.001293615,void eulerMaskLnStepK<true>
+C372,16,1400,1,False,1,Streaming pair attention,1137,2550.85,2243.491644679,0.299135727,"void fl90::streamRows16_4x4K<64, false, 130, false, false, false, true>"
+C372,16,1400,1,False,2,Library GEMMs in triangle shapes,1228,1037.32,844.723127036,0.121645519,nvjet_sm90_tst_176x128_64x5_2x1_v_ssched_bz_TNN
+C372,16,1400,1,False,3,Triangle output and grid input,561,930.92,1659.393939394,0.109168093,"void tout90::toutGinBoth90K_16_3WG<0, true, false>"
+C372,16,1400,1,False,4,Grid output and transition,561,755.61,1346.898395722,0.088609658,"void gout90::goutTrans3F16K<gout90::ParamsT, true, true, false, true, true, true, true, true>"
+C372,16,1400,1,False,5,Triangle output and input,592,583.02,984.831081081,0.068370195,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,1400,1,False,6,Triangle input,592,364.47,615.658783784,0.042741047,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,1400,1,False,7,Diffusion projections,4800,345.18,71.9125,0.040478927,"void dgemm90::f16Tile320x128_5WgZeroYK<4, 768, true, true>"
+C372,16,1400,1,False,8,Diffusion token attention,4800,301.68,62.85,0.035377724,"void tk90::tok90_5s3qK<false, 64, true, 2, true, true>"
+C372,16,1400,1,False,9,Diffusion projections,4800,221.46,46.1375,0.025970401,"void dgemm90::f16TileStrip192_128WsPersistK<4, 768, true>"
+C372,16,1400,1,False,10,Up projection and SwiGLU,4800,210.37,43.827083333,0.024669888,"void upsw90::upSwigluF16_Strip192_128WsPersistK<4, 768>"
+C372,16,1400,1,False,11,Other listed kernels,33,198.34,6010.303030303,0.023259141,opm16Fused90::opm16Fused3WgK
+C372,16,1400,1,False,12,Diffusion projections,4600,137.45,29.880434783,0.016118629,"void dgemm90::f16Tile320x128_5WgZeroYK<4, 1536, true, true>"
+C372,16,1400,1,False,13,Streaming pair attention,44,90.8,2063.636363636,0.010648029,"void fl90::streamRows16_D16_4x4K<64, 27>"
+C372,16,1400,1,False,14,Adaptive normalization and residual,9400,81.81,8.703191489,0.00959378,"void adaLnNoResW32K<false, true, 11>"
+C372,16,1400,1,False,15,Atom projections,636,52.87,83.128930818,0.006200014,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,1400,1,False,16,Atom attention,960,47.97,49.96875,0.005625396,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,1400,1,False,17,Other library kernels,30,36.61,1220.333333333,0.00429322,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,1400,1,False,18,Grid output and transition,31,36.09,1164.193548387,0.00423224,"void gout90::goutTrans3F16K<gout90::ParamsT, true, true, false, true, true, true, true, false>"
+C372,16,1400,1,False,19,Streaming pair attention,16,35.92,2245.0,0.004212304,"void fl90::streamRows16_4x4K<64, false, 30, false, false, false, true>"
+C372,16,1400,1,False,20,Streaming pair attention,16,35.83,2239.375,0.00420175,"void fl90::streamRows16_4x4K<64, false, 30, false, true, false, true>"
+C372,16,1400,1,False,21,Streaming pair attention,15,33.2,2213.333333333,0.003893332,"void fl90::streamRows16_4x4K<64, false, 130, false, true, false, true>"
+C372,16,1400,1,False,22,Triangle output and grid input,31,31.06,1001.935483871,0.003642376,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, true, false, false, true, false, -1>"
+C372,16,1400,1,False,23,Grid projections,31,29.25,943.548387097,0.003430119,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, true, false, 0>"
+C372,16,1400,1,False,24,Other listed kernels,548,28.69,52.354014599,0.003364449,void st90::singleAttn90K<1>
+C372,16,1400,1,False,25,Atom projections,400,22.36,55.9,0.002622136,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,1400,1,False,26,Grid projections,22,17.15,779.545454545,0.002011164,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,1400,1,False,27,Other listed kernels,78,14.96,191.794871795,0.001754345,lnh90::lnh90K
+C372,16,1400,1,False,28,Triangle output and grid input,22,14.57,662.272727273,0.00170861,"void tmpl64::toutGin64K<3, 2>"
+C372,16,1400,1,False,29,Other listed kernels,33,14.55,440.909090909,0.001706265,void tr90::msaOutTrans64K<3>
+C372,16,1400,1,False,30,Atom projections,160,13.95,87.1875,0.001635903,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,1400,1,False,31,Other library kernels,1107,12.69,11.463414634,0.001488144,nvjet_sm90_hss_64x64_64x13_1x2_h_badd_NNT
+C372,16,1400,1,False,32,Atom attention,240,12.44,51.833333333,0.001458827,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,1400,1,False,33,Diffusion projections,200,12.01,60.05,0.001408401,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,1400,1,False,34,Other library kernels,33,11.8,357.575757576,0.001383775,nvjet_sm90_hsh_192x176_64x4_1x2_h_bz_coopB_NNT
+C372,16,1400,1,False,35,Triangle output and input,22,11.01,500.454545455,0.001291132,"void tmpl64::toutgTin64K<3, 2>"
+C372,16,1400,1,False,36,Other listed kernels,33,10.48,317.575757576,0.00122898,"void lnNormHeadsK<128, 4, zs::T, 5>"
+C372,16,1400,1,False,37,Other listed kernels,180,9.97,55.388888889,0.001169172,"void aggregateGatherLnHK8<false, true>"
+C372,16,1400,1,False,38,Other listed kernels,40,9.87,246.75,0.001157445,void opm0ResAddK<zs::T>
+C372,16,1400,1,False,39,Other listed kernels,10,9.33,933.0,0.00109412,emb572::recycleEmbedK
+C372,16,1400,1,False,40,Other library kernels,550,9.01,16.381818182,0.001056594,nvjet_sm90_hsh_256x128_64x4_2x1_v_bz_coopA_NNT
+C372,16,1400,2,True,1,Streaming pair attention,1137,2550.54,2243.218997361,0.298745534,"void fl90::streamRows16_4x4K<64, false, 130, false, false, false, true>"
+C372,16,1400,2,True,2,Library GEMMs in triangle shapes,1228,1038.25,845.480456026,0.121610542,nvjet_sm90_tst_176x128_64x5_2x1_v_ssched_bz_TNN
+C372,16,1400,2,True,3,Triangle output and grid input,561,934.78,1666.274509804,0.109491069,"void tout90::toutGinBoth90K_16_3WG<0, true, false>"
+C372,16,1400,2,True,4,Grid output and transition,561,755.0,1345.811051693,0.088433382,"void gout90::goutTrans3F16K<gout90::ParamsT, true, true, false, true, true, true, true, true>"
+C372,16,1400,2,True,5,Triangle output and input,592,583.83,986.199324324,0.068384187,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,1400,2,True,6,Adaptive normalization and residual,9419,399.25,42.387726935,0.046764275,"void adaLnNoResW32K<false, true, 11>"
+C372,16,1400,2,True,7,Triangle input,592,364.84,616.283783784,0.042733821,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,1400,2,True,8,Diffusion projections,4600,263.08,57.191304348,0.030814641,"void dgemm90::f16Tile320x128_5WgZeroYK<4, 1536, true, true>"
+C372,16,1400,2,True,9,Diffusion projections,4800,204.62,42.629166667,0.023967204,"void dgemm90::f16TileStrip192_128WsPersistK<4, 768, true>"
+C372,16,1400,2,True,10,Other listed kernels,33,200.48,6075.151515152,0.023482284,opm16Fused90::opm16Fused3WgK
+C372,16,1400,2,True,11,Diffusion projections,4799,181.63,37.847468223,0.021274378,"void dgemm90::f16Tile320x128_5WgZeroYK<4, 768, true, true>"
+C372,16,1400,2,True,12,Up projection and SwiGLU,4801,155.24,32.334930223,0.018183309,"void upsw90::upSwigluF16_Strip192_128WsPersistK<4, 768>"
+C372,16,1400,2,True,13,Diffusion token attention,4790,138.94,29.006263048,0.016274085,"void tk90::tok90_5s3qK<false, 64, true, 2, true, true>"
+C372,16,1400,2,True,14,Streaming pair attention,44,90.8,2063.636363636,0.010635432,"void fl90::streamRows16_D16_4x4K<64, 27>"
+C372,16,1400,2,True,15,Other library kernels,30,36.79,1226.333333333,0.004309224,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,1400,2,True,16,Grid output and transition,31,36.6,1180.64516129,0.004286969,"void gout90::goutTrans3F16K<gout90::ParamsT, true, true, false, true, true, true, true, false>"
+C372,16,1400,2,True,17,Streaming pair attention,16,36.12,2257.5,0.004230747,"void fl90::streamRows16_4x4K<64, false, 30, false, false, false, true>"
+C372,16,1400,2,True,18,Streaming pair attention,16,35.99,2249.375,0.00421552,"void fl90::streamRows16_4x4K<64, false, 30, false, true, false, true>"
+C372,16,1400,2,True,19,Streaming pair attention,15,33.69,2246.0,0.00394612,"void fl90::streamRows16_4x4K<64, false, 130, false, true, false, true>"
+C372,16,1400,2,True,20,Triangle output and grid input,31,31.02,1000.64516129,0.003633382,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, true, false, false, true, false, -1>"
+C372,16,1400,2,True,21,Atom attention,882,29.7,33.673469388,0.00347877,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,1400,2,True,22,Grid projections,31,29.34,946.451612903,0.003436603,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, true, false, 0>"
+C372,16,1400,2,True,23,Other listed kernels,548,29.09,53.083941606,0.003407321,void st90::singleAttn90K<1>
+C372,16,1400,2,True,24,Atom projections,588,27.15,46.173469388,0.003180088,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,1400,2,True,25,Grid projections,22,17.27,785.0,0.00202284,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,1400,2,True,26,Other listed kernels,78,14.97,191.923076923,0.001753441,lnh90::lnh90K
+C372,16,1400,2,True,27,Other listed kernels,33,14.62,443.03030303,0.001712445,void tr90::msaOutTrans64K<3>
+C372,16,1400,2,True,28,Triangle output and grid input,22,14.59,663.181818182,0.001708931,"void tmpl64::toutGin64K<3, 2>"
+C372,16,1400,2,True,29,Atom attention,318,13.23,41.603773585,0.001549634,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,1400,2,True,30,Atom projections,400,13.13,32.825,0.001537921,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,1400,2,True,31,Other library kernels,1107,12.72,11.490514905,0.001489898,nvjet_sm90_hss_64x64_64x13_1x2_h_badd_NNT
+C372,16,1400,2,True,32,Diffusion projections,200,12.23,61.15,0.001432504,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,1400,2,True,33,Other library kernels,33,11.85,359.090909091,0.001387994,nvjet_sm90_hsh_192x176_64x4_1x2_h_bz_coopB_NNT
+C372,16,1400,2,True,34,Atom projections,212,11.37,53.632075472,0.001331772,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,1400,2,True,35,Triangle output and input,22,11.03,501.363636364,0.001291947,"void tmpl64::toutgTin64K<3, 2>"
+C372,16,1400,2,True,36,Diffusion projections,200,10.73,53.65,0.001256808,"void dgemm90::f16Tile320x128_5WgZeroYK<4, 1536, true, false>"
+C372,16,1400,2,True,37,Other listed kernels,33,10.56,320.0,0.001236896,"void lnNormHeadsK<128, 4, zs::T, 5>"
+C372,16,1400,2,True,38,Other listed kernels,40,9.86,246.5,0.001154905,void opm0ResAddK<zs::T>
+C372,16,1400,2,True,39,Other listed kernels,10,9.42,942.0,0.001103367,emb572::recycleEmbedK
+C372,16,1400,2,True,40,Other listed kernels,189,9.38,49.62962963,0.001098682,"void aggregateGatherLnHK8<false, true>"
+C372,16,200,1,False,1,Diffusion token attention,4800,61.23,12.75625,0.116097838,"void tk90::tok90R4_128ctaK<false, 2, true, true, false>"
+C372,16,200,1,False,2,Diffusion projections,4800,60.54,12.6125,0.114789534,"void dgemm90::f16ZeroY1WgN96K<8, 1536, true, true, 4, 0>"
+C372,16,200,1,False,3,Adaptive normalization and residual,9400,56.94,6.057446809,0.107963595,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, false, false, true, true, false, false, 0>"
+C372,16,200,1,False,4,Diffusion projections,4800,48.26,10.054166667,0.091505499,"void dgemm90::f16Tile192ZeroYK<4, 768, true, 0>"
+C372,16,200,1,False,5,Up projection and SwiGLU,4800,42.17,8.785416667,0.079958286,"void upsw90::upSwigluF16_2Wg192K<4, 768, 1>"
+C372,16,200,1,False,6,Diffusion projections,4800,36.62,7.629166667,0.069434964,"void dgemm90::f16ZeroY1WgN96K<8, 768, true, true, 4, 0>"
+C372,16,200,1,False,7,Other fused attention,1184,25.52,21.554054054,0.04838832,"void fl90::flash90K<4, 4, __half, 1, 32, false, true, false, true, false, false, true, 4, false, 0, 16, true, false, false, false, false, true, true, 24, true, false>"
+C372,16,200,1,False,8,Atom attention,1200,19.49,16.241666667,0.036954873,"void atomwg::atomAttentionWg90K<false, 4, false, false>"
+C372,16,200,1,False,9,Grid output and transition,592,19.31,32.618243243,0.036613576,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, false, false, true, false>"
+C372,16,200,1,False,10,Triangle input,1184,16.9,14.273648649,0.032043989,"void tin90::tin90K<false, 2, tin90::EdgeParams, true, 3, false, true, true, true, true, true, true, false, false, false, 0>"
+C372,16,200,1,False,11,Triangle output and grid input,592,14.48,24.459459459,0.027455442,"void tout90::toutGin90K<false, false, 3, false, false, 0, false, true, 2, 0, false, false, false, true, false, -1>"
+C372,16,200,1,False,12,Atom projections,796,13.99,17.575376884,0.026526356,void affn90::atomFfnQkv90LnK<true>
+C372,16,200,1,False,13,Grid projections,592,12.55,21.199324324,0.02379598,"void gout90::goutgGin90K<false, false, gout90::ParamsGGE, true, true, false, false, true, 3, false, true, false, false, 0>"
+C372,16,200,1,False,14,Triangle product,1184,11.65,9.839527027,0.022089496,void ctrpp::contractPPK<true>
+C372,16,200,1,False,15,Other listed kernels,592,9.14,15.439189189,0.0173303,"void tout90::toutg90K<2, 2, true, false>"
+C372,16,200,1,False,16,Other library kernels,1107,9.06,8.184281843,0.017178612,nvjet_sm90_hss_64x16_64x16_2x4_h_badd_NNT
+C372,16,200,1,False,17,Other listed kernels,1110,5.85,5.27027027,0.01109215,"void layerNormK<float, __half, 384>"
+C372,16,200,1,False,18,Other listed kernels,548,5.57,10.164233577,0.010561244,"void singleAttnFusedK<24, true, 1, true, false, true>"
+C372,16,200,1,False,19,Other library kernels,5,5.2,1040.0,0.009859689,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,200,1,False,20,Atom projections,400,5.18,12.95,0.009821767,"void affn90::atomFfn90LnK<false, true, true, true, true, true, true, false>"
+C372,16,200,1,False,21,Other listed kernels,33,4.99,151.212121212,0.009461509,opm16Fused90::opm16Fused3WgK
+C372,16,200,1,False,22,Other listed kernels,199,3.33,16.733668342,0.006313993,void eulerMaskLnStepK<true>
+C372,16,200,1,False,23,Up projection and SwiGLU,548,2.96,5.401459854,0.005612438,"void upsw90::upSwigluF16Pers1K<128, 4>"
+C372,16,200,1,False,24,Diffusion projections,200,2.9,14.5,0.005498673,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,200,1,False,25,Other listed kernels,33,2.49,75.454545455,0.004721274,void tr90::msaOutTrans64K<3>
+C372,16,200,1,False,26,Other library kernels,548,2.4,4.379562044,0.004550626,nvjet_sm90_hsh_64x40_64x16_4x1_v_bz_NNT
+C372,16,200,1,False,27,Atom projections,200,2.11,10.55,0.004000758,"void affn90::atomQkvSt90LnK<0, true, true, false, false>"
+C372,16,200,1,False,28,Atom projections,200,2.0,10.0,0.003792188,"void affn90::atomQkvSt90LnK<1, true, true, true, false>"
+C372,16,200,1,False,29,Other listed kernels,180,1.99,11.055555556,0.003773227,"void aggregateGatherLnHK8<false, true>"
+C372,16,200,1,False,30,Diffusion projections,145,1.77,12.206896552,0.003356086,dgemm90::kMajorPerm32K
+C372,16,200,1,False,31,Other listed kernels,100,1.51,15.1,0.002863102,upsw90::packUpW16K
+C372,16,200,1,False,32,Other listed kernels,23,1.25,54.347826087,0.002370118,"void gopm::inK16TiledTrans<true, false>"
+C372,16,200,1,False,33,Other listed kernels,33,1.02,30.909090909,0.001934016,msa8::vgToHeadsK
+C372,16,200,1,False,34,Streaming pair attention,44,0.98,22.272727273,0.001858172,"void fl90::streamRows16_D16_4x2K<16, 27>"
+C372,16,200,1,False,35,Other listed kernels,199,0.87,4.371859296,0.001649602,augmentAndPreCopyStepK
+C372,16,200,1,False,36,Other library kernels,200,0.85,4.25,0.00161168,nvjet_sm90_hss_32x64_64x16_4x2_h_bz_NNN
+C372,16,200,1,False,37,Other listed kernels,200,0.73,3.65,0.001384149,"void addLnHalf768K<true, true, true>"
+C372,16,200,1,False,38,Other library kernels,33,0.68,20.606060606,0.001289344,nvjet_sm90_hsh_128x200_64x5_2x1_v_bz_coopA_NNT
+C372,16,200,1,False,39,Other listed kernels,414,0.67,1.618357488,0.001270383,ptc::kMajorK
+C372,16,200,1,False,40,Other listed kernels,78,0.57,7.307692308,0.001080774,lnh90::lnh90K
+C372,16,200,2,True,1,Adaptive normalization and residual,9400,63.33,6.737234043,0.120858779,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, false, false, true, true, false, false, 0>"
+C372,16,200,2,True,2,Diffusion projections,4800,60.66,12.6375,0.115763359,"void dgemm90::f16ZeroY1WgN96K<8, 1536, true, true, 4, 0>"
+C372,16,200,2,True,3,Diffusion token attention,4800,57.35,11.947916667,0.109446565,"void tk90::tok90R4_128ctaK<false, 2, true, true, false>"
+C372,16,200,2,True,4,Diffusion projections,4800,46.23,9.63125,0.088225191,"void dgemm90::f16Tile192ZeroYK<4, 768, true, 0>"
+C372,16,200,2,True,5,Up projection and SwiGLU,4800,43.09,8.977083333,0.082232824,"void upsw90::upSwigluF16_2Wg192K<4, 768, 1>"
+C372,16,200,2,True,6,Diffusion projections,4800,40.61,8.460416667,0.0775,"void dgemm90::f16ZeroY1WgN96K<8, 768, true, true, 4, 0>"
+C372,16,200,2,True,7,Other fused attention,1184,25.68,21.689189189,0.049007634,"void fl90::flash90K<4, 4, __half, 1, 32, false, true, false, true, false, false, true, 4, false, 0, 16, true, false, false, false, false, true, true, 24, true, false>"
+C372,16,200,2,True,8,Grid output and transition,592,19.57,33.057432432,0.037347328,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, false, false, true, false>"
+C372,16,200,2,True,9,Atom attention,1200,17.87,14.891666667,0.034103053,"void atomwg::atomAttentionWg90K<false, 4, false, false>"
+C372,16,200,2,True,10,Triangle input,1184,16.97,14.33277027,0.032385496,"void tin90::tin90K<false, 2, tin90::EdgeParams, true, 3, false, true, true, true, true, true, true, false, false, false, 0>"
+C372,16,200,2,True,11,Triangle output and grid input,592,14.58,24.628378378,0.027824427,"void tout90::toutGin90K<false, false, 3, false, false, 0, false, true, 2, 0, false, false, false, true, false, -1>"
+C372,16,200,2,True,12,Atom projections,800,12.96,16.2,0.024732824,void affn90::atomFfnQkv90LnK<true>
+C372,16,200,2,True,13,Grid projections,592,12.73,21.503378378,0.024293893,"void gout90::goutgGin90K<false, false, gout90::ParamsGGE, true, true, false, false, true, 3, false, true, false, false, 0>"
+C372,16,200,2,True,14,Triangle product,1184,11.73,9.907094595,0.022385496,void ctrpp::contractPPK<true>
+C372,16,200,2,True,15,Other listed kernels,592,9.24,15.608108108,0.017633588,"void tout90::toutg90K<2, 2, true, false>"
+C372,16,200,2,True,16,Other library kernels,1107,9.13,8.247515808,0.017423664,nvjet_sm90_hss_64x16_64x16_2x4_h_badd_NNT
+C372,16,200,2,True,17,Other listed kernels,1110,5.88,5.297297297,0.011221374,"void layerNormK<float, __half, 384>"
+C372,16,200,2,True,18,Other listed kernels,548,5.64,10.291970803,0.010763359,"void singleAttnFusedK<24, true, 1, true, false, true>"
+C372,16,200,2,True,19,Other library kernels,5,5.21,1042.0,0.009942748,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,200,2,True,20,Other listed kernels,33,5.01,151.818181818,0.009561069,opm16Fused90::opm16Fused3WgK
+C372,16,200,2,True,21,Atom projections,400,4.81,12.025,0.009179389,"void affn90::atomFfn90LnK<false, true, true, true, true, true, true, false>"
+C372,16,200,2,True,22,Up projection and SwiGLU,548,2.99,5.45620438,0.005706107,"void upsw90::upSwigluF16Pers1K<128, 4>"
+C372,16,200,2,True,23,Other listed kernels,199,2.89,14.522613065,0.005515267,void eulerMaskLnStepK<true>
+C372,16,200,2,True,24,Diffusion projections,200,2.8,14.0,0.005343511,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,200,2,True,25,Other listed kernels,33,2.5,75.757575758,0.004770992,void tr90::msaOutTrans64K<3>
+C372,16,200,2,True,26,Other library kernels,548,2.44,4.452554745,0.004656489,nvjet_sm90_hsh_64x40_64x16_4x1_v_bz_NNT
+C372,16,200,2,True,27,Atom projections,200,2.11,10.55,0.004026718,"void affn90::atomQkvSt90LnK<0, true, true, false, false>"
+C372,16,200,2,True,28,Atom projections,200,1.91,9.55,0.003645038,"void affn90::atomQkvSt90LnK<1, true, true, true, false>"
+C372,16,200,2,True,29,Other listed kernels,180,1.89,10.5,0.00360687,"void aggregateGatherLnHK8<false, true>"
+C372,16,200,2,True,30,Other listed kernels,23,1.28,55.652173913,0.002442748,"void gopm::inK16TiledTrans<true, false>"
+C372,16,200,2,True,31,Other listed kernels,199,1.11,5.577889447,0.002118321,augmentAndPreCopyStepK
+C372,16,200,2,True,32,Other listed kernels,33,1.03,31.212121212,0.001965649,msa8::vgToHeadsK
+C372,16,200,2,True,33,Other listed kernels,200,1.02,5.1,0.001946565,"void addLnHalf768K<true, true, true>"
+C372,16,200,2,True,34,Streaming pair attention,44,0.99,22.5,0.001889313,"void fl90::streamRows16_D16_4x2K<16, 27>"
+C372,16,200,2,True,35,Other library kernels,200,0.9,4.5,0.001717557,nvjet_sm90_hss_32x64_64x16_4x2_h_bz_NNN
+C372,16,200,2,True,36,Other library kernels,33,0.68,20.606060606,0.00129771,nvjet_sm90_hsh_128x200_64x5_2x1_v_bz_coopA_NNT
+C372,16,200,2,True,37,Other listed kernels,78,0.57,7.307692308,0.001087786,lnh90::lnh90K
+C372,16,200,2,True,38,Grid projections,22,0.54,24.545454545,0.001030534,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,200,2,True,39,Triangle product,44,0.51,11.590909091,0.000973282,void ctrpp::contractPPK<false>
+C372,16,200,2,True,40,Other listed kernels,11,0.47,42.727272727,0.000896947,"void gopm::inK16TiledTrans<false, false>"
+C372,16,600,1,False,1,Streaming pair attention,1184,266.21,224.839527027,0.137434177,"void fl90::streamRows16_4x2K<32, true, 28, false, true>"
+C372,16,600,1,False,2,Grid output and transition,592,143.71,242.753378378,0.07419205,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, false>"
+C372,16,600,1,False,3,Triangle product,1040,126.21,121.355769231,0.06515746,"void ctr4s::ctrPb8GeneralK<208, 4, 2>"
+C372,16,600,1,False,4,Diffusion token attention,4800,126.18,26.2875,0.065141972,"void tk90::tok90_7wg600K<false, 32, true, 2, true, true>"
+C372,16,600,1,False,5,Adaptive normalization and residual,9400,118.11,12.564893617,0.060975736,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, true, false, true, true, true, false, 0>"
+C372,16,600,1,False,6,Grid projections,592,115.99,195.929054054,0.05988126,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, false, false, 0>"
+C372,16,600,1,False,7,Diffusion projections,4800,109.49,22.810416667,0.056525555,"void dgemm90::f16Tile192_3WgWsPersistK<4, 768, true, false>"
+C372,16,600,1,False,8,Up projection and SwiGLU,4800,101.98,21.245833333,0.052648425,"void upsw90::upSwigluF16_192WsPersistK<4, 768>"
+C372,16,600,1,False,9,Triangle output and input,520,101.69,195.557692308,0.052498709,"void tout90::toutgTin90K16_3WgPb8<2, true>"
+C372,16,600,1,False,10,Diffusion projections,4800,101.2,21.083333333,0.052245741,"void dgemm90::f16ZeroY192x96K<6, 768, true, 0>"
+C372,16,600,1,False,11,Diffusion projections,4800,99.88,20.808333333,0.051564275,"void dgemm90::f16ZeroY192x96K<6, 1536, true, 0>"
+C372,16,600,1,False,12,Triangle output and grid input,520,97.39,187.288461538,0.050278782,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 2, false, false, false, true, false, -1>"
+C372,16,600,1,False,13,Triangle input,592,69.53,117.449324324,0.035895715,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,600,1,False,14,Other listed kernels,548,42.0,76.642335766,0.021683015,"void swigluK<__half, false, 1536, false>"
+C372,16,600,1,False,15,Other listed kernels,33,36.22,1097.575757576,0.018699019,opm16Fused90::opm16Fused3WgK
+C372,16,600,1,False,16,Atom attention,960,28.41,29.59375,0.014667011,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,600,1,False,17,Atom projections,636,26.65,41.902515723,0.013758389,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,600,1,False,18,Library GEMMs in triangle shapes,188,18.81,100.053191489,0.009710893,nvjet_sm90_tst_160x128_64x5_2x1_v_ssched_bz_TNN
+C372,16,600,1,False,19,Other library kernels,14,15.65,1117.857142857,0.008079504,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,600,1,False,20,Other library kernels,1107,12.46,11.25564589,0.006432628,nvjet_sm90_hss_64x48_64x15_2x4_h_badd_NNT
+C372,16,600,1,False,21,Other listed kernels,548,11.72,21.386861314,0.006050594,void st90::singleAttn90K<1>
+C372,16,600,1,False,22,Atom projections,400,11.48,28.7,0.005926691,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,600,1,False,23,Streaming pair attention,44,10.28,233.636363636,0.005307176,"void fl90::streamRows16_D16_4x2K<32, 27>"
+C372,16,600,1,False,24,Triangle output and input,52,10.02,192.692307692,0.005172948,"void tout90::toutgTin90K16_3WgPb8<1, true>"
+C372,16,600,1,False,25,Triangle output and grid input,52,9.76,187.692307692,0.00503872,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 1, false, false, false, true, false, -1>"
+C372,16,600,1,False,26,Atom attention,240,7.41,30.875,0.003825503,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,600,1,False,27,Other listed kernels,1114,7.03,6.31059246,0.003629324,"void layerNormK<float, __half, 384>"
+C372,16,600,1,False,28,Other listed kernels,33,6.69,202.727272727,0.003453795,void tr90::msaOutTrans64K<3>
+C372,16,600,1,False,29,Atom projections,160,6.42,40.125,0.003314404,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,600,1,False,30,Diffusion projections,200,5.8,29.0,0.002994321,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,600,1,False,31,Other library kernels,548,5.76,10.510948905,0.002973671,nvjet_sm90_hsh_128x120_64x6_4x1_v_bz_NNT
+C372,16,600,1,False,32,Other listed kernels,180,4.34,24.111111111,0.002240578,"void aggregateGatherLnHK8<false, true>"
+C372,16,600,1,False,33,Other library kernels,548,4.1,7.481751825,0.002116675,nvjet_sm90_hsh_64x120_64x9_4x1_v_bz_NNT
+C372,16,600,1,False,34,Atom projections,160,4.04,25.25,0.0020857,"void affn90::atomQkvSt90Ln2K<1, true, true, true, false, true>"
+C372,16,600,1,False,35,Grid projections,22,3.93,178.636363636,0.002028911,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,600,1,False,36,Triangle output and input,20,3.85,192.5,0.00198761,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,600,1,False,37,Triangle output and grid input,20,3.75,187.5,0.001935983,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, false, false, false, true, false, -1>"
+C372,16,600,1,False,38,Atom projections,160,3.72,23.25,0.001920496,"void affn90::atomQkvSt90Ln2K<0, true, true, false, false, true>"
+C372,16,600,1,False,39,Other listed kernels,199,3.65,18.341708543,0.001884357,void eulerMaskLnStepK<true>
+C372,16,600,1,False,40,Other listed kernels,23,3.49,151.739130435,0.001801755,"void gopm::inK16TiledTrans<true, true>"
+C372,16,600,2,True,1,Streaming pair attention,1184,268.15,226.478040541,0.137809641,"void fl90::streamRows16_4x2K<32, true, 28, false, true>"
+C372,16,600,2,True,2,Adaptive normalization and residual,9419,180.32,19.144282833,0.092671395,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, true, false, true, true, true, false, 0>"
+C372,16,600,2,True,3,Grid output and transition,592,145.46,245.709459459,0.074755884,"void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, true, true, true, true, false>"
+C372,16,600,2,True,4,Triangle product,1040,126.63,121.759615385,0.065078631,"void ctr4s::ctrPb8GeneralK<208, 4, 2>"
+C372,16,600,2,True,5,Grid projections,592,116.99,197.618243243,0.06012437,"void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, false, true, 2, true, true, false, false, 0>"
+C372,16,600,2,True,6,Diffusion token attention,4801,110.71,23.059779213,0.056896906,"void tk90::tok90_7wg600K<false, 32, true, 2, true, true>"
+C372,16,600,2,True,7,Up projection and SwiGLU,4809,104.45,21.719692244,0.05367972,"void upsw90::upSwigluF16_192WsPersistK<4, 768>"
+C372,16,600,2,True,8,Diffusion projections,4810,102.44,21.297297297,0.052646726,"void dgemm90::f16ZeroY192x96K<6, 1536, true, 0>"
+C372,16,600,2,True,9,Triangle output and input,520,102.05,196.25,0.052446295,"void tout90::toutgTin90K16_3WgPb8<2, true>"
+C372,16,600,2,True,10,Diffusion projections,4810,98.72,20.523908524,0.050734916,"void dgemm90::f16Tile192_3WgWsPersistK<4, 768, true, false>"
+C372,16,600,2,True,11,Triangle output and grid input,520,97.4,187.307692308,0.050056532,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 2, false, false, false, true, false, -1>"
+C372,16,600,2,True,12,Diffusion projections,4800,94.58,19.704166667,0.048607257,"void dgemm90::f16ZeroY192x96K<6, 768, true, 0>"
+C372,16,600,2,True,13,Triangle input,592,69.85,117.989864865,0.035897831,"void tin90::tin90K<false, 2, tin90::Params, true, 3, false, true, true, true, true, false, true, false, true, true, 0>"
+C372,16,600,2,True,14,Other listed kernels,548,43.63,79.616788321,0.022422654,"void swigluK<__half, false, 1536, false>"
+C372,16,600,2,True,15,Other listed kernels,33,36.49,1105.757575758,0.018753212,opm16Fused90::opm16Fused3WgK
+C372,16,600,2,True,16,Atom attention,933,18.84,20.192926045,0.009682393,"void atomwg::atomAttentionWg90E8Dec16K<6, true>"
+C372,16,600,2,True,17,Library GEMMs in triangle shapes,188,18.83,100.159574468,0.009677254,nvjet_sm90_tst_160x128_64x5_2x1_v_ssched_bz_TNN
+C372,16,600,2,True,18,Other library kernels,14,15.72,1122.857142857,0.008078939,sm90_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+C372,16,600,2,True,19,Other library kernels,1107,12.48,11.273712737,0.006413814,nvjet_sm90_hss_64x48_64x15_2x4_h_badd_NNT
+C372,16,600,2,True,20,Atom projections,622,12.27,19.726688103,0.00630589,"void affn90::atomFfnQkv90Ln2K<true, false, true, false>"
+C372,16,600,2,True,21,Other listed kernels,548,11.76,21.459854015,0.006043787,void st90::singleAttn90K<1>
+C372,16,600,2,True,22,Streaming pair attention,44,10.29,233.863636364,0.005288313,"void fl90::streamRows16_D16_4x2K<32, 27>"
+C372,16,600,2,True,23,Triangle output and input,52,10.07,193.653846154,0.005175249,"void tout90::toutgTin90K16_3WgPb8<1, true>"
+C372,16,600,2,True,24,Triangle output and grid input,52,9.79,188.269230769,0.00503135,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 1, false, false, false, true, false, -1>"
+C372,16,600,2,True,25,Atom projections,390,7.83,20.076923077,0.004024052,"void affn90::atomFfn90Ln2K<true, true, true, false, false>"
+C372,16,600,2,True,26,Other listed kernels,1114,7.09,6.364452424,0.003643746,"void layerNormK<float, __half, 384>"
+C372,16,600,2,True,27,Other listed kernels,33,6.72,203.636363636,0.003453592,void tr90::msaOutTrans64K<3>
+C372,16,600,2,True,28,Atom attention,267,5.91,22.134831461,0.003037311,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,16,600,2,True,29,Other library kernels,548,5.76,10.510948905,0.002960222,nvjet_sm90_hsh_128x120_64x6_4x1_v_bz_NNT
+C372,16,600,2,True,30,Atom projections,178,4.39,24.662921348,0.002256141,"void affn90::atomFfnQkv90Ln2K<true, false, false, false>"
+C372,16,600,2,True,31,Other listed kernels,189,4.2,22.222222222,0.002158495,"void aggregateGatherLnHK8<false, true>"
+C372,16,600,2,True,32,Other library kernels,548,4.14,7.554744526,0.00212766,nvjet_sm90_hsh_64x120_64x9_4x1_v_bz_NNT
+C372,16,600,2,True,33,Other listed kernels,190,4.1,21.578947368,0.002107102,"void addLnHalf768K<true, true, true>"
+C372,16,600,2,True,34,Other listed kernels,199,4.1,20.603015075,0.002107102,void eulerMaskLnStepK<true>
+C372,16,600,2,True,35,Other listed kernels,199,4.07,20.452261307,0.002091685,augmentAndPreCopyStepK
+C372,16,600,2,True,36,Grid projections,22,3.9,177.272727273,0.002004317,"void tmpl64::goutgGin64K<3, 2, false>"
+C372,16,600,2,True,37,Triangle output and input,20,3.82,191.0,0.001963203,"void tout90::toutgTin90K16_3WG<true, true, true>"
+C372,16,600,2,True,38,Triangle output and grid input,20,3.75,187.5,0.001927228,"void tout90::toutGin90K<false, false, 3, false, true, 0, true, true, 2, 0, false, false, false, true, false, -1>"
+C372,16,600,2,True,39,Diffusion projections,190,3.56,18.736842105,0.001829582,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,16,600,2,True,40,Other listed kernels,23,3.56,154.782608696,0.001829582,"void gopm::inK16TiledTrans<true, true>"
+C372,8,1000,1,False,1,Streaming pair attention,592,378.73,639.746621622,0.118242273,"void fl90::streamRows8_4x4K<48, true, 124, true, true, true, false, 2, true>"
+C372,8,1000,1,False,2,Streaming pair attention,592,373.49,630.89527027,0.116606307,"void fl90::streamRows8_4x4K<48, true, 124, true, true, true, true, 2, true>"
+C372,8,1000,1,False,3,Grid output and transition,423,316.26,747.659574468,0.098738682,"void rowcol8_90::detail::goutTrans3TinE8KBoth<true, false, false>"
+C372,8,1000,1,False,4,Library GEMMs in triangle shapes,936,172.23,184.006410256,0.053771464,nvjet_sm90_bsb_176x128_128x5_1x2_h_ssched_bx_TNN
+C372,8,1000,1,False,5,Triangle output and input,468,169.99,363.226495726,0.05307212,"void tout90::toutgTin90K8H<3, 0>"
+C372,8,1000,1,False,6,Grid projections,587,145.9,248.551959114,0.045551046,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,1000,1,False,7,Diffusion token attention,4483,126.06,28.119562793,0.039356853,"void tk90::tok90_5s3q_pv8tK<true, 148, true, true, true, false>"
+C372,8,1000,1,False,8,Triangle output and grid input,312,120.6,386.538461538,0.037652201,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 3>"
+C372,8,1000,1,False,9,Diffusion projections,4483,92.98,20.740575507,0.029029035,void dgemm90::mixXaWResK<true>
+C372,8,1000,1,False,10,Up projection and SwiGLU,4803,88.93,18.515511139,0.027764596,void upsw90::upSwigluE8WResK<true>
+C372,8,1000,1,False,11,Diffusion projections,2592,82.93,31.994598765,0.025891352,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 768, false, false, false, false, true, 0, false>"
+C372,8,1000,1,False,12,Diffusion projections,2960,80.5,27.195945946,0.025132688,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 1536, false, false, false, false, true, 0, false>"
+C372,8,1000,1,False,13,Grid output and transition,109,77.02,706.605504587,0.024046207,"void rowcol8_90::detail::goutTrans3TinE8KBoth<false, false, false>"
+C372,8,1000,1,False,14,Adaptive normalization and residual,5032,72.39,14.385930048,0.022600687,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, true, 0>"
+C372,8,1000,1,False,15,Diffusion projections,2211,69.24,31.31614654,0.021617234,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 768, false, false, false, false, true, 1, false>"
+C372,8,1000,1,False,16,Triangle output and grid input,156,60.34,386.794871795,0.018838589,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 4>"
+C372,8,1000,1,False,17,Other listed kernels,33,56.57,1714.242424242,0.017661567,opm16Fused90::opm8Fused3WgK
+C372,8,1000,1,False,18,Adaptive normalization and residual,4054,53.39,13.169708929,0.016668748,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, true, 1>"
+C372,8,1000,1,False,19,Diffusion projections,1843,48.81,26.483993489,0.015238839,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 1536, false, false, false, false, true, 1, false>"
+C372,8,1000,1,False,20,Atom attention,966,34.68,35.900621118,0.010827349,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,1000,1,False,21,Atom projections,640,32.42,50.65625,0.010121761,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,1000,1,False,22,Grid output and transition,55,28.26,513.818181818,0.008822978,"void rowcol8_90::detail::goutTrans3K8Both<true, false, true>"
+C372,8,1000,1,False,23,Streaming pair attention,44,27.52,625.454545455,0.008591945,"void fl90::streamRows8_4x4K<48, true, 24, true, true, true, false, 2, true>"
+C372,8,1000,1,False,24,Library GEMMs in triangle shapes,136,25.2,185.294117647,0.007867624,nvjet_sm90_qqtsq_176x128_128x5_1x2_h_ssched_bz_TNN
+C372,8,1000,1,False,25,Triangle output and input,68,24.29,357.205882353,0.007583515,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,1000,1,False,26,Library GEMMs in triangle shapes,112,23.95,213.839285714,0.007477365,nvjet_sm90_qqtst_128x128_128x6_1x2_h_ssched_bz_TNT
+C372,8,1000,1,False,27,Triangle output and input,56,22.45,400.892857143,0.007009054,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,1000,1,False,28,Triangle output and grid input,52,22.17,426.346153846,0.006921636,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, true, 3>"
+C372,8,1000,1,False,29,Triangle output and grid input,52,19.92,383.076923077,0.00621917,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, true, 3>"
+C372,8,1000,1,False,30,Other library kernels,1107,17.67,15.962059621,0.005516703,nvjet_sm90_hss_64x72_64x12_2x4_h_badd_NNT
+C372,8,1000,1,False,31,Other listed kernels,548,15.86,28.941605839,0.004951608,void st90::singleAttn90K<1>
+C372,8,1000,1,False,32,Other listed kernels,548,14.85,27.098540146,0.004636278,"void swigluK<__half, false, 1536, false>"
+C372,8,1000,1,False,33,Diffusion token attention,320,14.35,44.84375,0.004480175,"void tk90::tok90_5s3q_pv8tK<true, 48, true, false, false, false>"
+C372,8,1000,1,False,34,Other listed kernels,15,13.23,882.0,0.004130503,prewn8::preWn8_n256K
+C372,8,1000,1,False,35,Atom projections,322,10.96,34.037267081,0.003421792,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+C372,8,1000,1,False,36,Other listed kernels,33,10.64,322.424242424,0.003321886,void tr90::msaOutTrans64K<3>
+C372,8,1000,1,False,37,Diffusion projections,320,10.2,31.875,0.003184515,"void dgemm90::mixTile192PersistK<4, true>"
+C372,8,1000,1,False,38,Atom attention,240,9.8,40.833333333,0.003059632,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,8,1000,1,False,39,Other listed kernels,1118,9.65,8.631484794,0.0030128,"void layerNormK<float, __half, 384>"
+C372,8,1000,1,False,40,Atom projections,160,9.12,57.0,0.002847331,"void affn90::atomFfnQkv90Ln2K<true, false, false, true>"
+C372,8,1000,2,True,1,Streaming pair attention,592,388.12,655.608108108,0.120227991,"void fl90::streamRows8_4x4K<48, true, 124, true, true, true, false, 2, true>"
+C372,8,1000,2,True,2,Streaming pair attention,592,382.78,646.587837838,0.118573818,"void fl90::streamRows8_4x4K<48, true, 124, true, true, true, true, 2, true>"
+C372,8,1000,2,True,3,Grid output and transition,423,320.61,757.943262411,0.099315408,"void rowcol8_90::detail::goutTrans3TinE8KBoth<true, false, false>"
+C372,8,1000,2,True,4,Library GEMMs in triangle shapes,936,174.0,185.897435897,0.053900006,nvjet_sm90_bsb_176x128_128x5_1x2_h_ssched_bx_TNN
+C372,8,1000,2,True,5,Triangle output and input,468,170.28,363.846153846,0.052747661,"void tout90::toutgTin90K8H<3, 0>"
+C372,8,1000,2,True,6,Grid projections,587,146.69,249.897785349,0.045440183,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,1000,2,True,7,Adaptive normalization and residual,5777,132.24,22.890773758,0.040964005,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, true, 0>"
+C372,8,1000,2,True,8,Diffusion token attention,4515,123.18,27.282392027,0.038157487,"void tk90::tok90_5s3q_pv8tK<true, 148, true, true, true, false>"
+C372,8,1000,2,True,9,Triangle output and grid input,312,120.95,387.66025641,0.0374667,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 3>"
+C372,8,1000,2,True,10,Diffusion projections,4498,101.63,22.594486438,0.03148194,void dgemm90::mixXaWResK<true>
+C372,8,1000,2,True,11,Up projection and SwiGLU,4813,101.57,21.103261999,0.031463354,void upsw90::upSwigluE8WResK<true>
+C372,8,1000,2,True,12,Diffusion projections,3002,80.97,26.972018654,0.025082089,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 768, false, false, false, false, true, 0, false>"
+C372,8,1000,2,True,13,Grid output and transition,109,79.96,733.577981651,0.024769221,"void rowcol8_90::detail::goutTrans3TinE8KBoth<false, false, false>"
+C372,8,1000,2,True,14,Diffusion projections,3271,77.52,23.699174564,0.024013382,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 1536, false, false, false, false, true, 0, false>"
+C372,8,1000,2,True,15,Adaptive normalization and residual,3331,75.26,22.593815671,0.023313302,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, true, 1>"
+C372,8,1000,2,True,16,Triangle output and grid input,156,60.47,387.628205128,0.018731801,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 4>"
+C372,8,1000,2,True,17,Other listed kernels,33,57.39,1739.090909091,0.017777709,opm16Fused90::opm8Fused3WgK
+C372,8,1000,2,True,18,Diffusion projections,1811,47.63,26.300386527,0.014754352,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 768, false, false, false, false, true, 1, false>"
+C372,8,1000,2,True,19,Diffusion projections,1510,36.09,23.900662252,0.011179605,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 1536, false, false, false, false, true, 1, false>"
+C372,8,1000,2,True,20,Grid output and transition,55,28.47,517.636363636,0.008819156,"void rowcol8_90::detail::goutTrans3K8Both<true, false, true>"
+C372,8,1000,2,True,21,Streaming pair attention,44,28.12,639.090909091,0.008710737,"void fl90::streamRows8_4x4K<48, true, 24, true, true, true, false, 2, true>"
+C372,8,1000,2,True,22,Library GEMMs in triangle shapes,136,25.65,188.602941176,0.007945604,nvjet_sm90_qqtsq_176x128_128x5_1x2_h_ssched_bz_TNN
+C372,8,1000,2,True,23,Triangle output and input,68,24.31,357.5,0.007530512,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,1000,2,True,24,Library GEMMs in triangle shapes,112,24.09,215.089285714,0.007462363,nvjet_sm90_qqtst_128x128_128x6_1x2_h_ssched_bz_TNT
+C372,8,1000,2,True,25,Triangle output and input,56,22.55,402.678571429,0.006985317,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,1000,2,True,26,Triangle output and grid input,52,22.51,432.884615385,0.006972926,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, true, 3>"
+C372,8,1000,2,True,27,Atom attention,930,20.16,21.677419355,0.006244966,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,1000,2,True,28,Triangle output and grid input,52,19.89,382.5,0.006161328,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, true, 3>"
+C372,8,1000,2,True,29,Other library kernels,1107,18.79,16.973803071,0.005820581,nvjet_sm90_hss_64x72_64x12_2x4_h_badd_NNT
+C372,8,1000,2,True,30,Other listed kernels,548,17.72,32.335766423,0.005489127,"void swigluK<__half, false, 1536, false>"
+C372,8,1000,2,True,31,Other listed kernels,548,16.53,30.164233577,0.005120501,void st90::singleAttn90K<1>
+C372,8,1000,2,True,32,Other listed kernels,15,13.65,910.0,0.004228363,prewn8::preWn8_n256K
+C372,8,1000,2,True,33,Atom projections,620,13.45,21.693548387,0.004166409,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,1000,2,True,34,Other listed kernels,33,10.68,323.636363636,0.003308345,void tr90::msaOutTrans64K<3>
+C372,8,1000,2,True,35,Other listed kernels,1118,10.22,9.141323792,0.003165851,"void layerNormK<float, __half, 384>"
+C372,8,1000,2,True,36,Triangle input,45,9.06,201.333333333,0.002806518,"void tin90::tin90K<false, 2, tin90::ParamsI8, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,1000,2,True,37,Grid projections,22,8.62,391.818181818,0.002670219,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+C372,8,1000,2,True,38,Diffusion token attention,298,8.55,28.691275168,0.002648535,"void tk90::tok90_5s3q_pv8tK<true, 48, true, false, false, false>"
+C372,8,1000,2,True,39,Other library kernels,548,8.36,15.255474453,0.002589678,nvjet_sm90_hsh_192x128_64x5_1x2_h_bz_coopB_NNT
+C372,8,1000,2,True,40,Other library kernels,548,7.64,13.941605839,0.002366644,nvjet_sm90_hsh_96x128_64x6_2x1_v_bz_NNN
+C372,8,1400,1,False,1,Streaming pair attention,592,968.6,1636.148648649,0.155418632,"void fl90::streamRows8_4x4K<64, true, 126, false, true, true, true, 2, true>"
+C372,8,1400,1,False,2,Streaming pair attention,592,967.56,1634.391891892,0.155251757,"void fl90::streamRows8_4x4K<64, true, 126, false, true, true, false, 2, true>"
+C372,8,1400,1,False,3,Grid output and transition,423,600.61,1419.88179669,0.096372068,"void rowcol8_90::detail::goutTrans3TinE8KBoth<true, false, false>"
+C372,8,1400,1,False,4,Library GEMMs in triangle shapes,936,411.62,439.764957265,0.066047303,nvjet_sm90_bsb_176x128_128x5_2x1_v_ssched_bx_TNN
+C372,8,1400,1,False,5,Triangle output and input,468,330.43,706.047008547,0.0530198,"void tout90::toutgTin90K8H<3, 0>"
+C372,8,1400,1,False,6,Grid projections,587,281.52,479.591141397,0.045171849,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,1400,1,False,7,Diffusion projections,4803,271.77,56.583385384,0.043607394,"void dgemm90::outDownXaFp8K<768, true, false>"
+C372,8,1400,1,False,8,Triangle output and grid input,312,232.79,746.121794872,0.037352781,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 3>"
+C372,8,1400,1,False,9,Diffusion token attention,4483,231.46,51.630604506,0.037139373,"void tk90::tok90_5s3q_pv8tK<true, 164, false, true, true, false>"
+C372,8,1400,1,False,10,Diffusion projections,4123,158.47,38.435605142,0.025427618,"void dgemm90::outDownXaFp8K<1536, true, true>"
+C372,8,1400,1,False,11,Grid output and transition,109,148.68,1364.036697248,0.023856744,"void rowcol8_90::detail::goutTrans3TinE8KBoth<false, false, false>"
+C372,8,1400,1,False,12,Diffusion projections,4483,124.84,27.8474236,0.02003145,void dgemm90::mixXaWResK<true>
+C372,8,1400,1,False,13,Up projection and SwiGLU,4803,117.91,24.549240058,0.018919483,void upsw90::upSwigluE8WResK<true>
+C372,8,1400,1,False,14,Triangle output and grid input,156,116.48,746.666666667,0.018690029,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 4>"
+C372,8,1400,1,False,15,Other listed kernels,33,112.37,3405.151515152,0.018030551,opm16Fused90::opm8Fused3WgK
+C372,8,1400,1,False,16,Streaming pair attention,44,70.23,1596.136363636,0.011268894,"void fl90::streamRows8_4x4K<64, true, 26, false, true, true, false, 2, true>"
+C372,8,1400,1,False,17,Library GEMMs in triangle shapes,136,62.38,458.676470588,0.010009307,nvjet_sm90_qqtsq_176x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,1400,1,False,18,Grid output and transition,55,56.01,1018.363636364,0.008987196,"void rowcol8_90::detail::goutTrans3K8Both<false, false, true>"
+C372,8,1400,1,False,19,Library GEMMs in triangle shapes,112,52.82,471.607142857,0.008475338,nvjet_sm90_qqtst_176x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,1400,1,False,20,Triangle output and input,68,47.89,704.264705882,0.007684285,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,1400,1,False,21,Triangle output and input,56,44.75,799.107142857,0.00718045,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,1400,1,False,22,Atom projections,640,44.33,69.265625,0.007113058,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,1400,1,False,23,Atom attention,966,43.64,45.175983437,0.007002343,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,1400,1,False,24,Triangle output and grid input,52,43.0,826.923076923,0.00689965,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, true, 3>"
+C372,8,1400,1,False,25,Triangle output and grid input,52,38.6,742.307692308,0.006193639,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, true, 3>"
+C372,8,1400,1,False,26,Other library kernels,1107,33.22,30.009033424,0.005330381,nvjet_sm90_hss_64x64_64x13_1x2_h_badd_NNT
+C372,8,1400,1,False,27,Adaptive normalization and residual,4803,31.25,6.506350198,0.005014281,"void adaLnNoResE8Lb12K<12, false>"
+C372,8,1400,1,False,28,Adaptive normalization and residual,4123,30.65,7.433907349,0.004918006,"void adaLnNoResE8Lb12K<12, true>"
+C372,8,1400,1,False,29,Other listed kernels,548,29.52,53.868613139,0.00473669,void st90::singleAttn90K<1>
+C372,8,1400,1,False,30,Diffusion projections,680,22.95,33.75,0.003682488,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 1536, false, false, false, false, true, 0, false>"
+C372,8,1400,1,False,31,Diffusion token attention,320,22.7,70.9375,0.003642373,"void tk90::tok90_5s3q_pv8tK<true, 64, false, false, false, false>"
+C372,8,1400,1,False,32,Other listed kernels,20,18.44,922.0,0.002958827,prewn8::preWn8_n256K
+C372,8,1400,1,False,33,Triangle input,45,17.66,392.444444444,0.00283367,"void tin90::tin90K<false, 2, tin90::ParamsI8, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,1400,1,False,34,Other listed kernels,548,17.25,31.47810219,0.002767883,"void swigluK<__half, false, 1536, false>"
+C372,8,1400,1,False,35,Grid projections,22,16.43,746.818181818,0.002636308,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+C372,8,1400,1,False,36,Other library kernels,548,15.88,28.97810219,0.002548057,nvjet_sm90_hsh_128x128_64x6_2x1_v_bz_NNT
+C372,8,1400,1,False,37,Atom projections,322,14.79,45.931677019,0.002373159,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+C372,8,1400,1,False,38,Other listed kernels,33,14.67,444.545454545,0.002353904,void tr90::msaOutTrans64K<3>
+C372,8,1400,1,False,39,Diffusion projections,320,14.25,44.53125,0.002286512,"void dgemm90::mixTile192PersistK<4, true>"
+C372,8,1400,1,False,40,Atom projections,160,13.19,82.4375,0.002116428,"void affn90::atomFfnQkv90Ln2K<true, false, false, true>"
+C372,8,1400,2,True,1,Streaming pair attention,592,982.1,1658.952702703,0.15625348,"void fl90::streamRows8_4x4K<64, true, 126, false, true, true, true, 2, true>"
+C372,8,1400,2,True,2,Streaming pair attention,592,981.17,1657.381756757,0.156105516,"void fl90::streamRows8_4x4K<64, true, 126, false, true, true, false, 2, true>"
+C372,8,1400,2,True,3,Grid output and transition,423,602.0,1423.1678487,0.09577904,"void rowcol8_90::detail::goutTrans3TinE8KBoth<true, false, false>"
+C372,8,1400,2,True,4,Library GEMMs in triangle shapes,936,413.25,441.506410256,0.065748652,nvjet_sm90_bsb_176x128_128x5_2x1_v_ssched_bx_TNN
+C372,8,1400,2,True,5,Triangle output and input,468,330.12,705.384615385,0.052522553,"void tout90::toutgTin90K8H<3, 0>"
+C372,8,1400,2,True,6,Grid projections,587,283.38,482.759795571,0.045086153,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,1400,2,True,7,Triangle output and grid input,312,232.86,746.346153846,0.037048351,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 3>"
+C372,8,1400,2,True,8,Adaptive normalization and residual,4156,177.9,42.805582291,0.028304138,"void adaLnNoResE8Lb12K<12, true>"
+C372,8,1400,2,True,9,Diffusion projections,4515,173.22,38.365448505,0.027559544,void dgemm90::mixXaWResK<true>
+C372,8,1400,2,True,10,Grid output and transition,109,153.25,1405.963302752,0.024382289,"void rowcol8_90::detail::goutTrans3TinE8KBoth<false, false, false>"
+C372,8,1400,2,True,11,Up projection and SwiGLU,4813,146.47,30.432162892,0.023303581,void upsw90::upSwigluE8WResK<true>
+C372,8,1400,2,True,12,Diffusion token attention,4495,145.26,32.315906563,0.023111069,"void tk90::tok90_5s3q_pv8tK<true, 164, false, true, true, false>"
+C372,8,1400,2,True,13,Adaptive normalization and residual,4791,139.95,29.211020664,0.02226624,"void adaLnNoResE8Lb12K<12, false>"
+C372,8,1400,2,True,14,Diffusion projections,4803,132.54,27.595252967,0.021087299,"void dgemm90::outDownXaFp8K<768, true, false>"
+C372,8,1400,2,True,15,Diffusion projections,4149,132.2,31.863099542,0.021033204,"void dgemm90::outDownXaFp8K<1536, true, true>"
+C372,8,1400,2,True,16,Triangle output and grid input,156,116.47,746.602564103,0.01853054,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 3, false, false, true, false, true, 4>"
+C372,8,1400,2,True,17,Other listed kernels,33,115.06,3486.666666667,0.018306207,opm16Fused90::opm8Fused3WgK
+C372,8,1400,2,True,18,Streaming pair attention,44,73.19,1663.409090909,0.011644631,"void fl90::streamRows8_4x4K<64, true, 26, false, true, true, false, 2, true>"
+C372,8,1400,2,True,19,Library GEMMs in triangle shapes,136,63.21,464.779411765,0.010056799,nvjet_sm90_qqtsq_176x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,1400,2,True,20,Grid output and transition,55,57.18,1039.636363636,0.009097418,"void rowcol8_90::detail::goutTrans3K8Both<false, false, true>"
+C372,8,1400,2,True,21,Library GEMMs in triangle shapes,112,53.55,478.125,0.00851988,nvjet_sm90_qqtst_176x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,1400,2,True,22,Triangle output and input,68,47.82,703.235294118,0.007608229,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,1400,2,True,23,Triangle output and input,56,44.87,801.25,0.00713888,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,1400,2,True,24,Triangle output and grid input,52,43.76,841.538461538,0.006962277,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, true, 3>"
+C372,8,1400,2,True,25,Triangle output and grid input,52,38.67,743.653846154,0.006152451,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, true, 3>"
+C372,8,1400,2,True,26,Other library kernels,1107,35.36,31.942186089,0.005625825,nvjet_sm90_hss_64x64_64x13_1x2_h_badd_NNT
+C372,8,1400,2,True,27,Atom attention,930,32.21,34.634408602,0.005124656,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,1400,2,True,28,Other listed kernels,548,32.13,58.631386861,0.005111928,void st90::singleAttn90K<1>
+C372,8,1400,2,True,29,Atom projections,620,19.2,30.967741935,0.003054747,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,1400,2,True,30,Other listed kernels,548,18.99,34.653284672,0.003021335,"void swigluK<__half, false, 1536, false>"
+C372,8,1400,2,True,31,Diffusion projections,647,18.93,29.258114374,0.003011789,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 1536, false, false, false, false, true, 0, false>"
+C372,8,1400,2,True,32,Other listed kernels,20,18.9,945.0,0.003007016,prewn8::preWn8_n256K
+C372,8,1400,2,True,33,Triangle input,45,17.61,391.333333333,0.002801776,"void tin90::tin90K<false, 2, tin90::ParamsI8, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,1400,2,True,34,Other library kernels,548,17.61,32.135036496,0.002801776,nvjet_sm90_hsh_128x128_64x6_2x1_v_bz_NNT
+C372,8,1400,2,True,35,Grid projections,22,16.63,755.909090909,0.002645856,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+C372,8,1400,2,True,36,Adaptive normalization and residual,298,15.21,51.040268456,0.002419932,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, true, true, true, true, false, false, 0>"
+C372,8,1400,2,True,37,Other listed kernels,33,14.97,453.636363636,0.002381748,void tr90::msaOutTrans64K<3>
+C372,8,1400,2,True,38,Other listed kernels,1122,13.73,12.237076649,0.002184462,"void layerNormK<float, __half, 384>"
+C372,8,1400,2,True,39,Diffusion projections,298,13.3,44.630872483,0.002116049,"void dgemm90::mixTile192PersistK<4, true>"
+C372,8,1400,2,True,40,Library GEMMs in triangle shapes,44,13.08,297.272727273,0.002081046,nvjet_sm90_qqtst_128x160_128x5_1x1_h_ssched_bz_coopA_algo2_TNT
+C372,8,200,1,False,1,Diffusion token attention,4803,50.11,10.433062669,0.107532189,"void tk90::tok90R4_128ctaK<true, 2, true, true, false>"
+C372,8,200,1,False,2,Adaptive normalization and residual,9086,45.52,5.009905349,0.097682403,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, false, false, true, true, false, false, 0>"
+C372,8,200,1,False,3,Diffusion projections,4803,41.13,8.563397876,0.088261803,"void dgemm90::fp8ZeroYTileK<1, 96, 6, 1536, false, false, false, false, false, 0, false>"
+C372,8,200,1,False,4,Diffusion projections,4483,34.66,7.731429846,0.074377682,"void dgemm90::fp8ZeroYTileK<2, 192, 4, 768, true, false, false, false, false, 0, false>"
+C372,8,200,1,False,5,Diffusion projections,4803,32.61,6.789506558,0.069978541,"void dgemm90::fp8ZeroYTileK<1, 96, 7, 768, false, false, false, false, false, 0, false>"
+C372,8,200,1,False,6,Other fused attention,1184,30.17,25.481418919,0.064742489,"void fl90::flash90K<4, 4, __half, 1, 32, true, true, true, true, false, false, true, 4, false, 0, 16, false, false, false, false, false, true, true, 24, true, false>"
+C372,8,200,1,False,7,Up projection and SwiGLU,4803,28.71,5.977514054,0.061609442,"void upsw90::upSwigluE8ZeroYK<768, 128, false>"
+C372,8,200,1,False,8,Atom attention,1206,19.77,16.393034826,0.042424893,"void atomwg::atomAttentionWg90K<false, 4, false, false>"
+C372,8,200,1,False,9,Grid output and transition,592,15.66,26.452702703,0.03360515,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true, true, true>"
+C372,8,200,1,False,10,Atom projections,800,14.34,17.925,0.030772532,void affn90::atomFfnQkv90LnK<true>
+C372,8,200,1,False,11,Triangle output and grid input,592,14.11,23.834459459,0.03027897,"void tout90::toutGin90K<true, true, 3, true, false, 0, false, true, 2, 0, false, false, false, true, false, -1>"
+C372,8,200,1,False,12,Triangle product,1184,13.05,11.021959459,0.028004292,tc8::contractPP8K
+C372,8,200,1,False,13,Grid projections,592,12.58,21.25,0.026995708,"void gout90::goutgGin90K<true, true, gout90::ParamsGGE, true, true, false, true, true, 3, false, true, false, false, 1>"
+C372,8,200,1,False,14,Triangle output and input,592,12.45,21.030405405,0.026716738,"void tout90::toutgTin90K8H<0, 0>"
+C372,8,200,1,False,15,Other library kernels,1107,9.17,8.283649503,0.019678112,nvjet_sm90_hss_64x16_64x16_2x4_h_badd_NNT
+C372,8,200,1,False,16,Triangle input,592,7.95,13.429054054,0.017060086,"void tin90::tin90K<false, 2, tin90::EdgeParams, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,200,1,False,17,Other listed kernels,548,6.31,11.51459854,0.013540773,"void singleAttnFusedK<24, true, 1, true, false, true>"
+C372,8,200,1,False,18,Atom projections,402,5.36,13.333333333,0.011502146,"void affn90::atomFfn90LnK<false, true, true, true, true, true, true, false>"
+C372,8,200,1,False,19,Other listed kernels,1110,5.33,4.801801802,0.011437768,"void layerNormK<float, __half, 384>"
+C372,8,200,1,False,20,Up projection and SwiGLU,548,4.51,8.229927007,0.009678112,"void upsw90::upSwigluF16Pers1K<128, 4>"
+C372,8,200,1,False,21,Other listed kernels,199,3.35,16.834170854,0.007188841,void eulerMaskLnStepK<true>
+C372,8,200,1,False,22,Other listed kernels,2520,3.18,1.261904762,0.006824034,gout90::packE8K
+C372,8,200,1,False,23,Diffusion projections,320,3.01,9.40625,0.006459227,void dgemm90::mixOneWaveSplitK<4>
+C372,8,200,1,False,24,Diffusion projections,201,2.98,14.825870647,0.00639485,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,8,200,1,False,25,Other listed kernels,224,2.92,13.035714286,0.006266094,gout90::goutAbsMaxFinK
+C372,8,200,1,False,26,Triangle input,112,2.87,25.625,0.006158798,tin90::tinPackE8CompWK
+C372,8,200,1,False,27,Other listed kernels,33,2.79,84.545454545,0.005987124,opm16Fused90::opm8Fused3WgK
+C372,8,200,1,False,28,Other library kernels,548,2.67,4.872262774,0.005729614,nvjet_sm90_hsh_64x40_64x16_4x1_v_bz_NNT
+C372,8,200,1,False,29,Other listed kernels,3,2.59,863.333333333,0.00555794,prewn8::preWn8_n256K
+C372,8,200,1,False,30,Other listed kernels,33,2.52,76.363636364,0.005407725,void tr90::msaOutTrans64K<3>
+C372,8,200,1,False,31,Atom projections,201,2.04,10.149253731,0.004377682,"void affn90::atomQkvSt90LnK<0, true, true, false, true>"
+C372,8,200,1,False,32,Adaptive normalization and residual,320,1.97,6.15625,0.004227468,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, false, true, true, true, false, false, 0>"
+C372,8,200,1,False,33,Atom projections,201,1.9,9.452736318,0.004077253,"void affn90::atomQkvSt90LnK<1, true, true, true, true>"
+C372,8,200,1,False,34,Other listed kernels,177,1.38,7.796610169,0.002961373,tri90::absMaxHK
+C372,8,200,1,False,35,Other listed kernels,102,1.15,11.274509804,0.002467811,void aggregateGatherHK8<true>
+C372,8,200,1,False,36,Other listed kernels,22,1.14,51.818181818,0.002446352,void gopm::inK8TiledTrans<true>
+C372,8,200,1,False,37,Other listed kernels,98,1.12,11.428571429,0.002403433,"void aggregateGatherLnHK8<true, true>"
+C372,8,200,1,False,38,Other listed kernels,33,1.04,31.515151515,0.00223176,msa8::vgToHeadsK
+C372,8,200,1,False,39,Streaming pair attention,44,0.98,22.272727273,0.002103004,"void fl90::streamRows16_D16_4x2K<16, 27>"
+C372,8,200,1,False,40,Diffusion projections,75,0.93,12.4,0.001995708,dgemm90::kMajorPerm32K
+C372,8,200,2,True,1,Diffusion token attention,4803,47.24,9.835519467,0.10847302,"void tk90::tok90R4_128ctaK<true, 2, true, true, false>"
+C372,8,200,2,True,2,Adaptive normalization and residual,9086,42.75,4.705040722,0.098163031,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, false, false, true, true, false, false, 0>"
+C372,8,200,2,True,3,Diffusion projections,4803,38.75,8.067874245,0.088978186,"void dgemm90::fp8ZeroYTileK<1, 96, 6, 1536, false, false, false, false, false, 0, false>"
+C372,8,200,2,True,4,Diffusion projections,4483,32.84,7.325451706,0.075407577,"void dgemm90::fp8ZeroYTileK<2, 192, 4, 768, true, false, false, false, false, 0, false>"
+C372,8,200,2,True,5,Diffusion projections,4803,31.15,6.485529877,0.07152698,"void dgemm90::fp8ZeroYTileK<1, 96, 7, 768, false, false, false, false, false, 0, false>"
+C372,8,200,2,True,6,Other fused attention,1184,31.04,26.216216216,0.071274397,"void fl90::flash90K<4, 4, __half, 1, 32, true, true, true, true, false, false, true, 4, false, 0, 16, false, false, false, false, false, true, true, 24, true, false>"
+C372,8,200,2,True,7,Up projection and SwiGLU,4803,27.97,5.823443681,0.064225029,"void upsw90::upSwigluE8ZeroYK<768, 128, false>"
+C372,8,200,2,True,8,Atom attention,1206,18.48,15.323383085,0.042433984,"void atomwg::atomAttentionWg90K<false, 4, false, false>"
+C372,8,200,2,True,9,Grid output and transition,592,15.76,26.621621622,0.036188289,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true, true, true>"
+C372,8,200,2,True,10,Triangle output and grid input,592,14.34,24.222972973,0.032927669,"void tout90::toutGin90K<true, true, 3, true, false, 0, false, true, 2, 0, false, false, false, true, false, -1>"
+C372,8,200,2,True,11,Triangle product,1184,13.31,11.241554054,0.030562572,tc8::contractPP8K
+C372,8,200,2,True,12,Atom projections,804,13.3,16.542288557,0.03053961,void affn90::atomFfnQkv90LnK<true>
+C372,8,200,2,True,13,Grid projections,592,12.99,21.942567568,0.029827784,"void gout90::goutgGin90K<true, true, gout90::ParamsGGE, true, true, false, true, true, 3, false, true, false, false, 1>"
+C372,8,200,2,True,14,Triangle output and input,592,12.34,20.844594595,0.028335247,"void tout90::toutgTin90K8H<0, 0>"
+C372,8,200,2,True,15,Other library kernels,1107,9.3,8.401084011,0.021354765,nvjet_sm90_hss_64x16_64x16_2x4_h_badd_NNT
+C372,8,200,2,True,16,Triangle input,592,7.95,13.429054054,0.018254879,"void tin90::tin90K<false, 2, tin90::EdgeParams, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,200,2,True,17,Other listed kernels,548,6.66,12.153284672,0.015292767,"void singleAttnFusedK<24, true, 1, true, false, true>"
+C372,8,200,2,True,18,Other listed kernels,1110,5.61,5.054054054,0.012881745,"void layerNormK<float, __half, 384>"
+C372,8,200,2,True,19,Atom projections,402,4.98,12.388059701,0.011435132,"void affn90::atomFfn90LnK<false, true, true, true, true, true, true, false>"
+C372,8,200,2,True,20,Up projection and SwiGLU,548,4.64,8.467153285,0.01065442,"void upsw90::upSwigluF16Pers1K<128, 4>"
+C372,8,200,2,True,21,Other listed kernels,199,3.04,15.27638191,0.006980482,void eulerMaskLnStepK<true>
+C372,8,200,2,True,22,Diffusion projections,320,2.97,9.28125,0.006819747,void dgemm90::mixOneWaveSplitK<4>
+C372,8,200,2,True,23,Other library kernels,548,2.84,5.182481752,0.00652124,nvjet_sm90_hsh_64x40_64x16_4x1_v_bz_NNT
+C372,8,200,2,True,24,Diffusion projections,201,2.82,14.029850746,0.006475316,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,8,200,2,True,25,Other listed kernels,33,2.76,83.636363636,0.006337543,opm16Fused90::opm8Fused3WgK
+C372,8,200,2,True,26,Other listed kernels,3,2.59,863.333333333,0.005947187,prewn8::preWn8_n256K
+C372,8,200,2,True,27,Other listed kernels,33,2.54,76.96969697,0.005832377,void tr90::msaOutTrans64K<3>
+C372,8,200,2,True,28,Atom projections,201,1.97,9.800995025,0.004523536,"void affn90::atomQkvSt90LnK<0, true, true, false, true>"
+C372,8,200,2,True,29,Atom projections,201,1.83,9.104477612,0.004202067,"void affn90::atomQkvSt90LnK<1, true, true, true, true>"
+C372,8,200,2,True,30,Adaptive normalization and residual,320,1.81,5.65625,0.004156142,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, false, true, true, true, false, false, 0>"
+C372,8,200,2,True,31,Other listed kernels,22,1.14,51.818181818,0.002617681,void gopm::inK8TiledTrans<true>
+C372,8,200,2,True,32,Other listed kernels,103,1.12,10.873786408,0.002571757,void aggregateGatherHK8<true>
+C372,8,200,2,True,33,Other listed kernels,98,1.07,10.918367347,0.002456946,"void aggregateGatherLnHK8<true, true>"
+C372,8,200,2,True,34,Other listed kernels,33,1.03,31.212121212,0.002365098,msa8::vgToHeadsK
+C372,8,200,2,True,35,Streaming pair attention,44,0.97,22.045454545,0.002227325,"void fl90::streamRows16_D16_4x2K<16, 27>"
+C372,8,200,2,True,36,Other library kernels,1,0.92,920.0,0.002112514,nvjet_sm90_qqhsh_128x304_128x3_2x1_v_bz_coopA_bias_TNT
+C372,8,200,2,True,37,Other library kernels,201,0.92,4.577114428,0.002112514,nvjet_sm90_hss_32x64_64x16_4x2_h_bz_NNN
+C372,8,200,2,True,38,Other listed kernels,199,0.89,4.472361809,0.002043628,augmentAndPreCopyStepK
+C372,8,200,2,True,39,Other listed kernels,201,0.76,3.781094527,0.001745121,"void addLnHalf768K<true, true, true>"
+C372,8,200,2,True,40,Other library kernels,33,0.66,20.0,0.001515499,nvjet_sm90_hsh_128x200_64x5_2x1_v_bz_coopA_NNT
+C372,8,600,1,False,1,Grid output and transition,587,114.45,194.974446337,0.086730828,"void rowcol8_90::detail::goutTrans3K8Both<true, false, true>"
+C372,8,600,1,False,2,Streaming pair attention,636,102.71,161.493710692,0.077834192,"void fl90::streamRows8_4x4K<32, true, 126, false, true, true, false, 2, true>"
+C372,8,600,1,False,3,Streaming pair attention,592,97.39,164.510135135,0.073802667,"void fl90::streamRows8_4x4K<32, true, 126, false, true, true, true, 2, true>"
+C372,8,600,1,False,4,Triangle output and input,536,68.64,128.059701493,0.052015762,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,600,1,False,5,Diffusion token attention,4483,65.74,14.664287308,0.049818127,"void tk90::tok90_7wg600_pv8tK<true, 132, true, true, false>"
+C372,8,600,1,False,6,Library GEMMs in triangle shapes,1072,63.92,59.626865672,0.048438921,nvjet_sm90_qqtsq_160x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,600,1,False,7,Diffusion projections,4483,61.34,13.682801695,0.046483783,void dgemm90::mixXaWResK<true>
+C372,8,600,1,False,8,Up projection and SwiGLU,4803,57.89,12.052883614,0.043869354,void upsw90::upSwigluE8WResK<true>
+C372,8,600,1,False,9,Grid projections,587,53.99,91.976149915,0.040913913,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,600,1,False,10,Triangle output and grid input,364,50.59,138.983516484,0.038337375,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, false, 3>"
+C372,8,600,1,False,11,Triangle input,592,45.97,77.652027027,0.034836314,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,600,1,False,12,Adaptive normalization and residual,5032,45.95,9.131558029,0.034821158,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false, 0>"
+C372,8,600,1,False,13,Diffusion projections,2960,44.34,14.97972973,0.033601091,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 1536, false, false, false, false, true, 0, false>"
+C372,8,600,1,False,14,Diffusion projections,2592,40.31,15.551697531,0.030547135,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 768, false, false, false, false, true, 0, false>"
+C372,8,600,1,False,15,Adaptive normalization and residual,4054,35.55,8.769116922,0.026939982,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false, 1>"
+C372,8,600,1,False,16,Diffusion projections,2211,32.32,14.617819991,0.02449227,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 768, false, false, false, false, true, 1, false>"
+C372,8,600,1,False,17,Diffusion projections,1843,29.55,16.033640803,0.022393149,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 1536, false, false, false, false, true, 1, false>"
+C372,8,600,1,False,18,Atom attention,966,25.71,26.614906832,0.019483177,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,600,1,False,19,Triangle output and grid input,172,23.84,138.604651163,0.018066081,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, false, 4>"
+C372,8,600,1,False,20,Atom projections,640,22.77,35.578125,0.017255229,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,600,1,False,21,Other listed kernels,33,21.02,636.96969697,0.015929069,opm16Fused90::opm8Fused3WgK
+C372,8,600,1,False,22,Other library kernels,1107,10.67,9.638663053,0.008085784,nvjet_sm90_hss_64x48_64x15_2x4_h_badd_NNT
+C372,8,600,1,False,23,Other listed kernels,548,8.83,16.113138686,0.006691422,void st90::singleAttn90K<1>
+C372,8,600,1,False,24,Library GEMMs in triangle shapes,112,8.1,72.321428571,0.006138224,nvjet_sm90_qqtst_160x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,600,1,False,25,Triangle output and grid input,52,7.97,153.269230769,0.006039709,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, false, 3>"
+C372,8,600,1,False,26,Triangle output and input,56,7.96,142.142857143,0.006032131,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,600,1,False,27,Atom projections,322,7.93,24.627329193,0.006009397,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+C372,8,600,1,False,28,Other listed kernels,9,7.92,880.0,0.006001819,prewn8::preWn8_n256K
+C372,8,600,1,False,29,Diffusion token attention,320,7.44,23.25,0.005638072,"void tk90::tok90_7wg600_pv8tK<true, 32, false, false, false>"
+C372,8,600,1,False,30,Atom attention,240,7.08,29.5,0.005365262,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,8,600,1,False,31,Diffusion projections,320,6.74,21.0625,0.005107608,"void dgemm90::mixTile192PersistK<4, true>"
+C372,8,600,1,False,32,Other listed kernels,33,6.73,203.939393939,0.00510003,void tr90::msaOutTrans64K<3>
+C372,8,600,1,False,33,Atom projections,160,5.98,37.375,0.004531676,"void affn90::atomFfnQkv90Ln2K<true, false, false, true>"
+C372,8,600,1,False,34,Other library kernels,548,5.69,10.383211679,0.004311913,nvjet_sm90_hsh_128x120_64x6_4x1_v_bz_NNT
+C372,8,600,1,False,35,Diffusion projections,201,5.43,27.014925373,0.004114883,"void dgemm90::f16Tile192x256_3WgZeroYK<2, 128, false, false>"
+C372,8,600,1,False,36,Other library kernels,548,4.77,8.704379562,0.003614732,nvjet_sm90_hsh_64x120_64x9_4x1_v_bz_NNT
+C372,8,600,1,False,37,Other listed kernels,178,4.19,23.539325843,0.003175205,"void aggregateGatherLnHK8<true, true>"
+C372,8,600,1,False,38,Grid projections,22,3.98,180.909090909,0.003016065,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+C372,8,600,1,False,39,Other listed kernels,1114,3.94,3.536804309,0.002985753,"void layerNormK<float, __half, 384>"
+C372,8,600,1,False,40,Other library kernels,4,3.79,947.5,0.002872082,nvjet_sm90_qqhsh_192x192_128x4_1x2_h_bz_coopB_bias_TNN
+C372,8,600,2,True,1,Grid output and transition,587,115.03,195.962521295,0.087655262,"void rowcol8_90::detail::goutTrans3K8Both<true, false, true>"
+C372,8,600,2,True,2,Streaming pair attention,636,103.81,163.22327044,0.079105387,"void fl90::streamRows8_4x4K<32, true, 126, false, true, true, false, 2, true>"
+C372,8,600,2,True,3,Streaming pair attention,592,98.11,165.726351351,0.074761868,"void fl90::streamRows8_4x4K<32, true, 126, false, true, true, true, 2, true>"
+C372,8,600,2,True,4,Adaptive normalization and residual,5364,73.87,13.771439224,0.056290482,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false, 0>"
+C372,8,600,2,True,5,Diffusion projections,4484,70.91,15.814005352,0.054034901,void dgemm90::mixXaWResK<true>
+C372,8,600,2,True,6,Triangle output and input,536,68.78,128.320895522,0.052411796,"void tout90::toutgTin90K8H<2, 0>"
+C372,8,600,2,True,7,Up projection and SwiGLU,4794,68.19,14.224030038,0.051962204,void upsw90::upSwigluE8WResK<true>
+C372,8,600,2,True,8,Library GEMMs in triangle shapes,1072,64.03,59.729477612,0.048792197,nvjet_sm90_qqtsq_160x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,600,2,True,9,Diffusion token attention,4485,59.77,13.32664437,0.045545988,"void tk90::tok90_7wg600_pv8tK<true, 132, true, true, false>"
+C372,8,600,2,True,10,Adaptive normalization and residual,3714,54.41,14.649973075,0.041461556,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false, 1>"
+C372,8,600,2,True,11,Grid projections,587,54.1,92.163543441,0.04122533,"void rowcol8_90::detail::ginColOnly90K8<true, false>"
+C372,8,600,2,True,12,Triangle output and grid input,364,50.73,139.368131868,0.038657319,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, false, 3>"
+C372,8,600,2,True,13,Diffusion projections,3096,46.85,15.132428941,0.035700678,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 1536, false, false, false, false, true, 0, false>"
+C372,8,600,2,True,14,Triangle input,592,45.86,77.466216216,0.034946278,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false, false, 0>"
+C372,8,600,2,True,15,Diffusion projections,2787,34.81,12.490132759,0.026525947,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 768, false, false, false, false, true, 0, false>"
+C372,8,600,2,True,16,Diffusion projections,2016,27.24,13.511904762,0.020757449,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 768, false, false, false, false, true, 1, false>"
+C372,8,600,2,True,17,Diffusion projections,1697,26.59,15.668827342,0.020262135,"void dgemm90::fp8ZeroYTileK<3, 96, 6, 1536, false, false, false, false, true, 1, false>"
+C372,8,600,2,True,18,Triangle output and grid input,172,23.91,139.011627907,0.018219919,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 2, false, false, true, false, false, 4>"
+C372,8,600,2,True,19,Other listed kernels,33,21.22,643.03030303,0.016170083,opm16Fused90::opm8Fused3WgK
+C372,8,600,2,True,20,Atom attention,963,12.01,12.471443406,0.009151871,"void atomwg::atomAttentionWg90E8K<6, true>"
+C372,8,600,2,True,21,Other library kernels,1107,11.05,9.981933153,0.008420331,nvjet_sm90_hss_64x48_64x15_2x4_h_badd_NNT
+C372,8,600,2,True,22,Atom projections,642,8.79,13.691588785,0.006698164,"void affn90::atomFfnQkv90Ln2K<true, true, true, true>"
+C372,8,600,2,True,23,Other listed kernels,548,8.76,15.98540146,0.006675303,void st90::singleAttn90K<1>
+C372,8,600,2,True,24,Library GEMMs in triangle shapes,112,8.1,72.321428571,0.006172369,nvjet_sm90_qqtst_160x128_128x5_2x1_v_ssched_bz_TNN
+C372,8,600,2,True,25,Triangle output and grid input,52,8.0,153.846153846,0.006096167,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false, false, true, false, false, 3>"
+C372,8,600,2,True,26,Other listed kernels,9,8.0,888.888888889,0.006096167,prewn8::preWn8_n256K
+C372,8,600,2,True,27,Triangle output and input,56,7.95,141.964285714,0.006058066,"void tout90::toutgTin90K8H<1, 0>"
+C372,8,600,2,True,28,Other listed kernels,33,6.77,205.151515152,0.005158881,void tr90::msaOutTrans64K<3>
+C372,8,600,2,True,29,Other library kernels,548,5.92,10.802919708,0.004511164,nvjet_sm90_hsh_128x120_64x6_4x1_v_bz_NNT
+C372,8,600,2,True,30,Atom attention,253,5.38,21.264822134,0.004099672,"void atomwg::atomAttentionWg90K<true, 6, true, true>"
+C372,8,600,2,True,31,Other library kernels,548,5.0,9.124087591,0.003810104,nvjet_sm90_hsh_64x120_64x9_4x1_v_bz_NNT
+C372,8,600,2,True,32,Diffusion projections,318,4.62,14.528301887,0.003520536,"void dgemm90::mixTile192PersistK<4, true>"
+C372,8,600,2,True,33,Atom projections,182,4.19,23.021978022,0.003192867,"void affn90::atomFfnQkv90Ln2K<true, false, false, true>"
+C372,8,600,2,True,34,Atom projections,321,4.09,12.741433022,0.003116665,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+C372,8,600,2,True,35,Other listed kernels,1114,4.08,3.662477558,0.003109045,"void layerNormK<float, __half, 384>"
+C372,8,600,2,True,36,Grid projections,22,3.99,181.363636364,0.003040463,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+C372,8,600,2,True,37,Adaptive normalization and residual,318,3.98,12.51572327,0.003032843,"void gatedAddAdaLnW32K<false, 1, false, true, true, true, true, true, true, true, false, false, 0>"
+C372,8,600,2,True,38,Other library kernels,4,3.82,955.0,0.00291092,nvjet_sm90_qqhsh_192x192_128x4_1x2_h_bz_coopB_bias_TNN
+C372,8,600,2,True,39,Other listed kernels,548,3.69,6.733576642,0.002811857,"void swigluK<__half, false, 1536, false>"
+C372,8,600,2,True,40,Diffusion token attention,318,3.67,11.540880503,0.002796617,"void tk90::tok90_7wg600_pv8tK<true, 32, false, false, false>"

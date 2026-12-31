@@ -16,7 +16,7 @@ read = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
 when = {r["commit"]: datetime.strptime(r["commit_time_utc"], "%Y-%m-%dT%H:%M:%SZ") for r in read("faster-commits.csv")}
 series, paper = {}, {}
 for r in read("faster-all-models.csv"):
-    if scored_level(r["setting"]) is None: continue
+    if scored_level(r["setting"]) is None or r["attention"] == "sparse": continue
     k = (r["model"], r["precision"])
     series.setdefault(k, []).append((when[r["commit"]], float(r["speedup"]), r["accuracy"] == "pass", r["commit"]))
     if r["paper"]: paper[k] = float(r["paper"])
@@ -48,7 +48,7 @@ for ax, m in zip(axes.flat, models):
     for k, sp in ax.spines.items(): sp.set_visible(k == "bottom"); sp.set_color("#b7c3cf")
 for ax in list(axes.flat)[len(models):]: ax.set_visible(False)
 fig.text(0.045, 0.953, "Speedup over time on every model: the faster branch", fontsize=21, fontweight="bold", va="center")
-fig.text(0.045, 0.912, "One warm prediction on H100 SXM. 1× is December 8 stock (28175e1d). Each point is a commit we timed, the geometric mean over lengths.",
+fig.text(0.045, 0.912, "One warm prediction on H100 SXM, dense attention. 1× is December 8 stock (28175e1d). Each point is a commit we timed, the geometric mean over lengths.",
          fontsize=12, color=SOFT, va="center")
 fig.text(0.985, 0.953, f"{t1:%-d %b %Y}", fontsize=12, color=SOFT, ha="right", va="center")
 fig.text(0.985, 0.912, "faster " + newest, fontsize=12, color=SOFT, ha="right", va="center")

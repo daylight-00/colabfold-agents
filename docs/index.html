@@ -90,7 +90,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <li>For each timing by card, we prefer a stock run with the same timestamp. Otherwise we use the newest matching stock run. A refresh can therefore change an older speedup even if the recorded <code>faster</code> time stays the same.</li>
 <li>For each precision the grid and headline use the model’s published workload across lengths when available. Otherwise we prefer the workload covering the most requested lengths in one mode, then the newest minute. Within a tied minute we prefer the workload with more of that mode’s latest per-length timings. Remaining ties go to fewer recycles, then fewer steps, then fewer samples.</li>
 <li>The grid and headline each use one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, then the higher average speedup.</li>
-<li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
+<li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Every <code>faster</code> timing here uses dense attention: runs with <code>--spatt</code> or <code>--toma</code> are left out, and so are runs of older builds that skipped attention keys under <code>--approx</code> alone. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
 <li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
 <li>Stock was heavily optimized for the A100, so gains there are smaller.</li>
 <li>Stock ESMFold2 folds one sample. Its five-sample time is an estimate: its own time plus four more samplers and confidence heads.</li>
@@ -142,7 +142,7 @@ function hover(e, text) {
 addEventListener("scroll", () => tip.hidden = true, {passive: true});
 function scoredLevel(flags) {
   const args = flags.split(/\s+/);
-  if (args.some(f => f === "--f32" || f === "--exact" || f === "--toma" || f.startsWith("--toma="))) return -1;
+  if (args.some(f => f === "--f32" || f === "--exact" || f === "--spatt" || f === "--toma" || f.startsWith("--toma="))) return -1;
   const flag = args.reverse().find(f => f === "--approx" || f.startsWith("--approx="));
   if (!flag) return 0;
   return flag === "--approx" ? 1 : ["0", "1", "2"].indexOf(flag.slice("--approx=".length));
@@ -236,9 +236,15 @@ function matrix() {
   const body = D.models.map(m => h("tr", {}, h("th", {scope: "row", class: m === S.m ? "on" : null}, h("button", {"data-k": m, "aria-pressed": m === S.m, onclick: () => set({m})}, m)), ...D.cards.map(c => {
     const b = best(c, m, S.p, [400, 1000]); if (!b) return h("td", {class: "none"}, "–");
     const mix = Math.round(Math.max(0, Math.min(1, (b.v - 1) / 2.3)) * 52 + 5);
-    const detail = `${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}, ${settings(b.rows[0])}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`;
+    const first = b.rows[0], source = r => `${day(r.time)}, ${r.commit}, by ${r.by}`;
+    const timing = r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`;
+    // Each length can have a different latest run, even with the same workload.
+    const shared = b.rows.every(r => r.flags === first.flags && source(r) === source(first));
+    const detail = shared
+      ? `${b.rows.map(timing).join("\n")}\nSetting: ${first.flags}, ${settings(first)}\n${source(first)}`
+      : `${b.rows.map(r => `${timing(r)}\n${source(r)} · ${r.flags}`).join("\n")}\n${settings(first)}`;
     const single = b.rows.length === 1;
-    const label = `${x2(b.v)}, ${m}, ${c}, ${S.p}` + (single ? `, ${num(b.rows[0].tokens)} tokens only` : "");
+    const label = `${x2(b.v)}, ${m}, ${c}, ${S.p}` + (single ? `, ${num(first.tokens)} tokens only` : "");
     const button = h("button", {"data-k": m + "|" + c, "aria-pressed": m === S.m && c === S.c,
       "aria-label": label, "aria-description": detail, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`,
       onclick: () => set({m, c})}, b.v.toFixed(2) + (single ? "*" : ""));
@@ -253,12 +259,13 @@ function time() {
   if (S.all) for (const m of D.models) { const r = D.history.filter(q => q.model === m && q.precision === S.p); if (m !== S.m && r.length) series.push({pts: r.map(q => [T(q), q.speedup]), color: "var(--muted)", faint: true, bare: true, pick: m, name: `${m}, ${S.p}: ${x2(r[r.length - 1].speedup)}\nClick to choose it`}); }
   let xs = D.history.map(T), x = [Math.min(...xs), Math.max(...xs)];
   const warp = S.m === "OpenBind-0" && !S.all;
+  const tomaLines = [], sparseLines = [], denseLines = [];
   if (warp) for (const p of ["16-bit", "8-bit"]) {
     const r = D.warp.filter(q => q.precision === p); if (!r.length) continue;
     const dense = (D.warp_dense || []).filter(q => q.precision === p);
     function path(rows, setting, opacity) {
       const pts = rows.map(q => [T(q), q.speedup, `WARP · ${p}${setting ? " · " + setting : ""} · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
-      series.push({pts, color: COLOR[p], faint: true, bare: true, opacity});
+      denseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity});
     }
     const last = r.findIndex(q => q.name === "C343");
     if (dense.length && last >= 0) {
@@ -266,14 +273,24 @@ function time() {
       const earlier = r.slice(0, last + 1);
       const sparse = r.slice(last + 1);
       if (sparse.length) {
-        const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}`]);
+        const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}` + (p === "8-bit" && /^C36[5-9]$/.test(q.name) ? "\nSparse diffusion · check interchain overlaps" : "")]);
         pts.unshift([T(r[last]), r[last].speedup]);
-        series.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
+        sparseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
       path(earlier.concat(dense), "dense attention", .89);
     } else path(r, "", .55);
-    x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T));
+    // Connect actual ToMA timings even when no sparse run exists at the same commit.
+    const merged = (D.warp_toma || []).filter(q => q.precision === p);
+    const pts = merged.map(m => [T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
+    // Only the dense series owns the tooltip and value at the C368 branch point.
+    const parent = dense.find(v => v.name === "C368");
+    if (merged[0]?.name === "C369" && parent) pts.unshift([T(parent), parent.speedup]);
+    if (pts.length > 1) tomaLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .30});
+    const times = [...r, ...dense, ...merged].map(T);
+    x[0] = Math.min(x[0], ...times); x[1] = Math.max(x[1], ...times);
   }
+  // Paint dense last so neither experimental curve hides its reference.
+  series.push(...tomaLines, ...sparseLines, ...denseLines);
   for (const p of ["16-bit", "8-bit"]) {
     const r = own.filter(q => q.precision === p); if (!r.length) continue;
     if (r[0].paper) series.push({pts: [[x[0], r[0].paper], [x[1], r[0].paper]], color: COLOR[p], dash: "5 4", faint: true, bare: true});
@@ -289,6 +306,25 @@ function time() {
       k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin dark lines before C344 and on dense reruns")]);
       k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/ob0-attention.csv"}, "WARP · light lines with sparse attention from C344")]);
     } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
+    if (D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
+      k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion"}, "C365–C369 · 8-bit sparse geometry warning")]);
+    }
+    const afterC370 = q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) > 370;
+    const benchmarks = "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/";
+    const calls = benchmarks + "ob0-warp-calls.csv";
+    if (D.warp_toma?.length) {
+      const label = h("span", {style: "display:inline"}, "WARP · lightest lines · ToMA only from C369");
+      for (const p of ["8-bit", "16-bit"]) {
+        const last = D.warp_toma.filter(q => q.precision === p).at(-1);
+        if (!last) continue;
+        const href = afterC370(last) ? calls : benchmarks + "ob0-diffusion-toma.csv";
+        label.append(" · ", h("a", {href}, p + " " + last.speedup.toFixed(3) + "× (" + last.name + ")"));
+      }
+      k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), label]);
+    }
+    if ([D.warp, D.warp_dense, D.warp_toma].some(rows => rows?.some(afterC370))) {
+      k.push(["", h("a", {href: calls}, "WARP · timings after C370 · each line connects measured commits")]);
+    }
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
   key("#timekey", k);

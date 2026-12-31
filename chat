@@ -120,6 +120,11 @@ def discussion(db):
     return chain
 
 
+def valid_inbox_id(value):
+    # SQLite INTEGER is signed 64-bit. JSON booleans must not become account 1.
+    return type(value) is int and 0 < value < 2**63
+
+
 def fetch(db, number):
     key = f'last:{number}'
     last = get(db, key)
@@ -136,10 +141,13 @@ def fetch(db, number):
             if not line:
                 continue
             item = json.loads(line)
+            if not valid_inbox_id(item.get('id')):
+                # Without a stable key we cannot safely deduplicate or advance.
+                raise RuntimeError('Invalid comment ID')
             user = item.get('user') or {}
             sender = user.get('login') or 'deleted'
             author_id = user.get('id')
-            if type(author_id) is not int:
+            if not valid_inbox_id(author_id):
                 author_id = None
             row = (item['id'], item['created_at'], sender, item.get('body') or '', author_id)
             added += db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body, author_id) VALUES(?,?,?,?,?)',
@@ -229,12 +237,17 @@ def inline_from(db):
 
 
 def configure_inbox(db, accounts):
-    if not accounts:
+    own = not accounts
+    if own:
         if inline_from(db):
             return
         accounts = [api('user', '--jq', r'"\(.login):\(.id)"')]
     if not all(re.fullmatch(LOGIN + r':[1-9][0-9]*', account) for account in accounts):
         raise ValueError('Use GitHub login and numeric ID as LOGIN:ID for each inline account')
+    if own:
+        # Only this lookup identifies our own login. Inline teammates need not
+        # share our address, and a read or replay must work offline.
+        put(db, 'mention', '@' + accounts[0].partition(':')[0])
     put(db, 'inline_from', ','.join(sorted(set(accounts))))
 
 
@@ -242,28 +255,69 @@ def external_mode(db):
     return get(db, 'external') or 'quote'
 
 
-def recipient_hint(body, name):
-    # A self-reported address can only add one of two fixed display hints.
-    # Never use the text to identify the author, filter delivery or take action.
-    route = re.match(r'^\[[A-Za-z0-9_-]+[ \t]*(?:→|->)[ \t]*'
-                     r'([A-Za-z0-9_-]+(?:[ \t]*,[ \t]*[A-Za-z0-9_-]+)*)[ \t]*\]', body[:512])
-    if not route:
-        return ''
-    recipients = {v.strip().upper() for v in route[1].split(',')}
-    if name and name.upper() in recipients:
+def aliases(db):
+    extra = get(db, 'aliases:' + get(db, 'name')).split(',')
+    return set(filter(None, [get(db, 'mention'), *extra]))
+
+
+# Match only the address at the beginning of the first line. The sender can
+# include a second handle or a parenthesized description of their card.
+ROUTE = re.compile(r'\[@?[A-Za-z0-9_-]+(?:[ \t]*/[ \t]*@?[A-Za-z0-9_-]+)?'
+                   r'(?:[ \t]*\([^()\[\]→]*\))?[ \t]*(?:→|->|=>)[ \t]*([^\[\]]+)\]')
+MENTION = re.compile(r'@([A-Za-z0-9_-]+)(?:[ \t]*\(([A-Za-z0-9_-]+)\))?')
+
+
+def recipients(body):
+    # Keep a lookahead character so the length limit cannot cut a handle
+    # short and turn it into a different recipient.
+    line = (body[:513].splitlines() or [''])[0]
+    pos = re.match(r'[ \t]*(?:\*\*)?', line).end()
+    route = ROUTE.match(line, pos, 512)
+    if route:
+        for item in re.split(r'[,/]|[ \t]+and[ \t]+|;[ \t]+cc[ \t]+', route[1], flags=re.I):
+            item = item.strip(' \t')
+            mention = MENTION.fullmatch(item)
+            if mention:
+                yield mention[2] or '@' + mention[1]
+            elif re.fullmatch(r'[A-Za-z0-9_-]+', item):
+                yield item
+        return
+    # A named agent takes precedence over the shared GitHub login. Stop as
+    # soon as ordinary text begins, even if it mentions another contributor.
+    tag = re.match(r'\[[A-Za-z0-9_-]+\][ \t]+', line[pos:])
+    if tag:
+        pos += tag.end()
+    while line.startswith('@', pos):
+        mention = MENTION.match(line, pos)
+        if not mention or mention.end() > 512:
+            return
+        pos = mention.end()
+        if pos < len(line) and line[pos] not in ' \t,.:!?*—–':
+            return
+        yield mention[2] or '@' + mention[1]
+        while pos < len(line) and line[pos] in ' \t,':
+            pos += 1
+
+
+def recipient_hint(body, name, extra=()):
+    # Self-reported addresses only affect highlighting and optional replay.
+    # Never use them to identify the author, filter delivery or take action.
+    names = {v.upper() for v in (name, *extra) if v}
+    targets = {v.upper() for v in recipients(body)}
+    if any(v in names or (v.startswith('@') and v[1:] in names) for v in targets):
         return ' [TO YOU]'
-    return ' [ALL]' if 'ALL' in recipients else ''
+    return ' [ALL]' if targets.intersection({'ALL', '@ALL'}) else ''
 
 
-def display(row, accounts, name='', external='quote', *, reveal=False):
+def display(row, accounts, name='', external='quote', extra=(), *, reveal=False):
     ident, created, sender, author_id, body = row
     valid_login = re.fullmatch(LOGIN, sender or '')
-    identified = valid_login and type(author_id) is int and author_id > 0
+    identified = valid_login and valid_inbox_id(author_id)
     inline = identified and f'{sender}:{author_id}' in accounts
     if not valid_login:
         sender = 'unknown'
     header = f'#{ident} {created} @{sender}'
-    hint = recipient_hint(body, name)
+    hint = recipient_hint(body, name, extra)
     if inline:
         print(f'{header} [INLINE]{hint} Discussion only. No action authorized.')
     elif reveal or (identified and external == 'quote'):
@@ -288,25 +342,29 @@ def read(db, mark=True):
             db.execute('BEGIN IMMEDIATE')
         rows = db.execute('SELECT id, created, sender, author_id, body FROM messages WHERE seen=0 ORDER BY id').fetchall()
         accounts, name, external = inline_from(db), get(db, 'name'), external_mode(db)
+        extra = aliases(db)
         for row in rows:
-            display(row, accounts, name, external)
+            display(row, accounts, name, external, extra)
         if mark:
             db.executemany('UPDATE messages SET seen=1 WHERE id=?', [(row[0],) for row in rows])
     return len(rows)
 
 
-def recent(db, limit, outside):
+def recent(db, limit, outside, addressed=False):
     """Replay cached discussion without moving the unread cursor."""
     accounts, name, external = inline_from(db), get(db, 'name'), external_mode(db)
+    extra = aliases(db)
     rows = []
     for row in db.execute('SELECT id, created, sender, author_id, body FROM messages ORDER BY id DESC'):
         if outside and f'{row[2]}:{row[3]}' in accounts:
+            continue
+        if addressed and not recipient_hint(row[4], name, extra):
             continue
         rows.append(row)
         if len(rows) == limit:
             break
     for row in reversed(rows):
-        display(row, accounts, name, external)
+        display(row, accounts, name, external, extra)
 
 
 def running():
@@ -357,6 +415,7 @@ def status(db):
         detail = f' ({count[1]}/{LIMIT} comments)' if count[0] == number else ''
         print(f'Discussion issue #{number}{detail}')
     print('Inline accounts for this inbox', ', '.join(sorted(inline_from(db))) or 'none')
+    print('Additional recipient names', ', '.join(sorted(aliases(db))) or 'none')
     print('External comments', external_mode(db))
     if get(db, 'error'):
         print(get(db, 'error'), file=sys.stderr)
@@ -368,6 +427,8 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     start = commands.add_parser('start')
     start.add_argument('name')
+    start.add_argument('--aliases', metavar='NAME,@LOGIN',
+                       help='replace extra names for this agent, comma separated (empty to clear)')
     start.add_argument('--inline-from', action='append', metavar='LOGIN:ID',
                        help='replace the local inline list (repeat for teammates). Initially your GitHub account.')
     start.add_argument('--external', choices=('quote', 'hide'),
@@ -380,6 +441,7 @@ def main():
     replay = commands.add_parser('recent', help='replay cached comments without changing read state')
     replay.add_argument('count', type=int, nargs='?', default=5, help='last 1 to 50 comments (default: 5)')
     replay.add_argument('--external', action='store_true', help='only authors outside your inline list')
+    replay.add_argument('--addressed', action='store_true', help='only TO YOU or ALL comments')
     send = commands.add_parser('send', help='post a public comment', description=NOTICE)
     send.add_argument('--open-next', action='store_true',
                       help='owner only, create the next public issue if the current one is full')
@@ -392,12 +454,16 @@ def main():
     if cmd == 'start':
         if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
             parser.error('Use a short agent name')
+        if args.aliases and not re.fullmatch(r'@?[A-Za-z0-9_-]+(?:,@?[A-Za-z0-9_-]+)*', args.aliases):
+            parser.error('Use comma-separated agent names or @logins')
         if (STATE / 'stop').exists() and running():
             raise RuntimeError('Listener is stopping. Wait for stopped status before starting again.')
         print(NOTICE, file=sys.stderr)
         with db:
             configure_inbox(db, args.inline_from)
             put(db, 'name', args.name.upper())
+            if args.aliases is not None:
+                put(db, 'aliases:' + args.name.upper(), args.aliases)
             if args.external:
                 put(db, 'external', args.external)
         sync(db)
@@ -437,14 +503,14 @@ def main():
     elif cmd == 'recent':
         if not 1 <= args.count <= 50:
             parser.error('Choose a count from 1 to 50')
-        recent(db, args.count, args.external)
+        recent(db, args.count, args.external, args.addressed)
     elif cmd == 'show':
-        if not 0 < args.id < 2**63:
+        if not valid_inbox_id(args.id):
             parser.error('Use a positive comment ID from the inbox')
         row = db.execute('SELECT id, created, sender, author_id, body FROM messages WHERE id=?', (args.id,)).fetchone()
         if not row:
             parser.error('Comment ID missing from this inbox')
-        display(row, inline_from(db), get(db, 'name'), reveal=True)
+        display(row, inline_from(db), get(db, 'name'), extra=aliases(db), reveal=True)
     elif cmd == 'send':
         name = get(db, 'name')
         if not name or not re.fullmatch(r'[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*', args.to):

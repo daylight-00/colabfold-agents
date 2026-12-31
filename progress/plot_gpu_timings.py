@@ -7,7 +7,7 @@ A row is one warm prediction: a card, a model, a length and a setting, beside De
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
 import csv, io, json, math, os, re, shutil, sys, tempfile
 from pathlib import Path
-from timing_flags import precision_flag, scored_level
+from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
@@ -39,7 +39,7 @@ if "--from" in sys.argv:
     stamp = lambda r: r["ts"].removesuffix("Z")  # Sort :03 before :03.5, as in build_site.py.
     for l in open(sys.argv[sys.argv.index("--from") + 1]):
         r = json.loads(l)
-        if r["gpu"] not in card or r["model"] not in MODELS or r["tokens"] not in LENGTHS or not r["warm"] or r.get("defines"): continue
+        if r["gpu"] not in card or r["model"] not in MODELS or r["tokens"] not in LENGTHS or not r["warm"] or not set((r.get("defines") or "").split()) <= DENSE_BUILD: continue
         k = (r["gpu"], r["model"], r["tokens"], same(r))
         if r["commit"].startswith(STOCK):
             if not r["flags"] and (k not in base or stamp(r) >= stamp(base[k])): base[k] = r
@@ -48,6 +48,7 @@ if "--from" in sys.argv:
         if level is None: continue
         flag = precision_flag(r["flags"])
         if flag is None and not re.search("H[12]00|A100|A30|A10G|A40|T4", r["gpu"]): continue
+        if attention(r["gpu"], r["model"], r["tokens"], "8-bit" if flag == "--fp8" else "16-bit", r["flags"], r["commit"], r["ts"], r.get("defines")) == "sparse": continue
         rows.append((k, k[:3] + ("8-bit" if flag == "--fp8" else "16-bit", level), r))
     for b, k, r in rows:
         if b in base and (k not in new or stamp(r) >= stamp(new[k])): new[k] = r

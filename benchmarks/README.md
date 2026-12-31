@@ -1,12 +1,16 @@
 # Benchmark data
 
-[Reproduce a score](../BENCHMARK.md#check-the-score) · [See the challenge](../CHALLENGE.md) · [Download all model targets](targets.csv)
+[Reproduce a score](../BENCHMARK.md#check-the-score) · [See the challenge](../CHALLENGE.md) · [Download all model targets](targets.csv) · [Find AF3 kernels and compare build times](af3-build-split/)
 
 The [input checksums](bench7-inputs.sha256) cover four files per length for the seven OpenBind-0 inputs. From a current checkout, use `benchmarks/bench7-inputs.sha256`. Set `BENCH7_CHECKSUMS` to an absolute path if you store it elsewhere.
 
+Put independent timing archives directly in `benchmarks/` with a `log_sha256` column. The WARP plot checks new measurements against those logs. Put tables that reuse logs for analysis in a subdirectory, as in the [C372 stage breakdown](ob0-c372-cupti/README.md).
+
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
+| H100 SXM, independent settings from C371 | [All calls](ob0-warp-calls.csv) | [Protocol and results](../BENCHMARK.md#first-results-with-separate-switches) |
 | H100 SXM, dense vs sparse attention | [Geometric means](../progress/ob0-attention.csv) · [Per length](ob0-attention-timings.csv) · [Dense calls](ob0-dense-calls.csv) · [Protocol](../BENCHMARK.md#dense-and-sparse-attention) |
+| H100 SXM, C372 dense CUPTI profiles at 8 and 16 bits | [Warm stage times and speed goals](ob0-c372-cupti/README.md) · [By length](ob0-c372-cupti/profiles.csv) | [First and warm calls](ob0-c372-cupti/kernels.csv) · [By family](ob0-c372-cupti/families.csv) |
 | H100 SXM, C361 8-bit CUPTI profile | [Warm times and interpretation](ob0-c361-cupti/README.md) · [By length](ob0-c361-cupti/profiles.csv) | [120 kernels](ob0-c361-cupti/kernels.csv) · [By family](ob0-c361-cupti/families.csv) |
 | H100 SXM, WARP results since C322 with archived token-merging runs through C351 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
 | H100 SXM, C351 with sparse attention and merging | [Test and stage times](ob0-sparse-toma-c351.md) · [By length](ob0-sparse-toma-c351.csv) | [42 calls](ob0-sparse-toma-c351-calls.csv) · [Three-seed DockQ](ob0-sparse-toma-dockq-c351.md) |
@@ -32,6 +36,12 @@ FOLDJET ([@SanggeunParrk](https://github.com/SanggeunParrk)) compared 16-bit app
 The report covers that AF3 revision with unpaired MSAs. Its proposed trim setting applies to the [earlier implementation](https://github.com/sokrypton/colabfold-cuda/issues/1389#issuecomment-8207419650). The separate five-seed antibody study also predates the [later 8-bit changes](https://github.com/sokrypton/colabfold-cuda/issues/1389#issuecomment-8207719227). OpenBind-0 has its own comparisons below.
 
 ## OpenBind-0 accuracy
+
+[C374 sparse schedule](openbind0-dockq.md#c374-sparse-attention-in-16-bit) · [C373 sparse repair](openbind0-dockq.md#c373-sparse-attention-in-16-bit) · [C373 intervals](ob0-c373-spatt16-summary.csv) · [C370 compared with dense attention](openbind0-dockq.md#c370-options-against-dense-attention) · [First six seeds](ob0-c370-dockq.csv) · [Twelve more seeds for 8-bit sparse and dense](ob0-c370-dockq-extra.csv) · [Six more for 8-bit ToMA and all 16-bit settings](ob0-c370-dockq-paired.csv) · [Changes by target](ob0-c370-current-targets.csv) · [Paired intervals](ob0-c370-current-summary.csv)
+
+Run `python3 benchmarks/audit_c374.py` for the 16-bit schedule, [acceptable-share intervals](ob0-c374-spatt16-shares.csv) and [extra seeds](ob0-c374-spatt16-followup.csv). Run `python3 benchmarks/audit_c373.py` from the repository root to check the four C373 comparisons, 92 target rows and 23 bond counts per setting.
+
+Run `python3 benchmarks/audit_c370.py` from the repository root to check the current tables above as well as the [original six-seed intervals](ob0-c370-dockq-summary.csv) and [target rows](ob0-c370-dockq-targets.csv). The current 8-bit sparse comparison pairs all 18 seeds with dense. Both ToMA settings and 16-bit sparse attention use the 12 seeds with matching dense scores. The last six 8-bit dense seeds serve as controls in both comparisons. The audit checks the highest-ranked sample per seed, counts overlaps once per prediction and repeats the paired bootstrap over equally weighted targets. The 18-target ToMA subset uses differences in the recorded scores or pose metadata. The audit does not rescore coordinates.
 
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
 
@@ -85,3 +95,14 @@ divided by candidate warm mean. At each length, **matched** allows only 2/2 or
 of each length's minimum and maximum separately gives the exact endpoints.
 Matching can hide shared drift when both processes slow down on call 3.
 These descriptive ranges cannot estimate run-order bias or between-run uncertainty.
+
+## Reconcile the OpenBind-0 attention sweeps
+
+From the repository root, run the audit against all published paired checkpoints or stop at a specific checkpoint.
+
+```sh
+python3 benchmarks/audit_ob0_attention.py
+python3 benchmarks/audit_ob0_attention.py --through C360
+```
+
+The audit checks the two warm calls in the dense and default sweeps against the per-length means. For each checkpoint and precision it verifies both geometric mean speedups, their ratio, the percentage of time saved and the faster-length count. It reports the sweep-start gaps and groups comparisons by whether output files changed. A sign flip means that comparing the arms by call ordinal gives opposite winners on calls 2 and 3. A strict win means both default warm calls are faster than both dense warm calls. These summaries describe timing and file identity for the published runs.

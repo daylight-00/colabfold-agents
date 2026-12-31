@@ -1,88 +1,88 @@
 card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit
-H100 SXM,OpenBind-0,400,16-bit,--no-fp8,1.03,1.86,1.82,2026-12-29,90a8a84b
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8,1.03,1.86,1.81,2026-12-29,90a8a84b
 H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx,0.89,1.86,2.08,2026-12-29,143d0e98
-H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx=2,0.91,1.86,2.06,2026-12-30,58750fd2
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx=2,0.90,1.86,2.07,2026-12-30,2f8f6f89
 H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.86,2.16,2026-12-29,90a8a84b
 H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.86,2.63,2026-12-29,b91d128a
-H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx=2,0.74,1.86,2.53,2026-12-30,58750fd2
-H100 SXM,OpenBind-0,1000,16-bit,--no-fp8,5.46,10.46,1.92,2026-12-29,90a8a84b
-H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.33,10.46,2.42,2026-12-29,143d0e98
-H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx=2,4.22,10.46,2.48,2026-12-30,58750fd2
-H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.67,10.46,2.85,2026-12-29,90a8a84b
-H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.21,10.46,3.26,2026-12-29,b91d128a
-H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx=2,3.20,10.46,3.27,2026-12-30,58750fd2
-H100 SXM,Boltz-2,400,16-bit,default,1.71,2.93,1.72,2026-12-28,aacfe7fc
-H100 SXM,Boltz-2,400,16-bit,--no-fp8 --approx,1.59,2.93,1.85,2026-12-29,143d0e98
-H100 SXM,Boltz-2,400,16-bit,--no-fp8 --approx=2,1.59,2.93,1.84,2026-12-30,58750fd2
-H100 SXM,Boltz-2,400,8-bit,--fp8,1.37,2.93,2.14,2026-12-28,aacfe7fc
-H100 SXM,Boltz-2,400,8-bit,--fp8 --approx,1.18,2.93,2.48,2026-12-29,b91d128a
-H100 SXM,Boltz-2,400,8-bit,--fp8 --approx=2,1.26,2.93,2.33,2026-12-30,58750fd2
-H100 SXM,Boltz-2,1000,16-bit,default,8.68,15.29,1.76,2026-12-28,aacfe7fc
-H100 SXM,Boltz-2,1000,16-bit,--no-fp8 --approx,7.34,15.29,2.08,2026-12-29,143d0e98
-H100 SXM,Boltz-2,1000,16-bit,--no-fp8 --approx=2,7.25,15.29,2.11,2026-12-30,58750fd2
-H100 SXM,Boltz-2,1000,8-bit,--fp8,6.65,15.29,2.30,2026-12-28,aacfe7fc
-H100 SXM,Boltz-2,1000,8-bit,--fp8 --approx,5.09,15.29,3.00,2026-12-29,b91d128a
-H100 SXM,Boltz-2,1000,8-bit,--fp8 --approx=2,5.14,15.29,2.97,2026-12-30,58750fd2
-H100 SXM,RosettaFold3,400,16-bit,default,0.75,1.48,1.96,2026-12-28,7426011c
-H100 SXM,RosettaFold3,400,16-bit,--no-fp8 --approx,0.69,1.48,2.15,2026-12-29,143d0e98
-H100 SXM,RosettaFold3,400,16-bit,--no-fp8 --approx=2,0.69,1.48,2.14,2026-12-30,58750fd2
-H100 SXM,RosettaFold3,400,8-bit,--fp8,0.67,1.48,2.20,2026-12-28,7426011c
-H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx,0.55,1.48,2.69,2026-12-29,b91d128a
-H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx=2,0.56,1.48,2.66,2026-12-30,58750fd2
-H100 SXM,RosettaFold3,1000,16-bit,default,4.90,9.48,1.94,2026-12-28,7426011c
-H100 SXM,RosettaFold3,1000,16-bit,--no-fp8 --approx,3.98,9.48,2.39,2026-12-29,143d0e98
-H100 SXM,RosettaFold3,1000,16-bit,--no-fp8 --approx=2,3.94,9.48,2.41,2026-12-30,58750fd2
-H100 SXM,RosettaFold3,1000,8-bit,--fp8,4.13,9.48,2.30,2026-12-28,7426011c
-H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx,2.96,9.48,3.20,2026-12-29,b91d128a
-H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx=2,2.90,9.48,3.27,2026-12-30,58750fd2
-H100 SXM,Chai-1,400,16-bit,default,2.02,4.61,2.28,2026-12-28,aacfe7fc
-H100 SXM,Chai-1,400,16-bit,--no-fp8 --approx,1.99,4.61,2.31,2026-12-29,143d0e98
-H100 SXM,Chai-1,400,16-bit,--no-fp8 --approx=2,1.99,4.61,2.31,2026-12-30,58750fd2
-H100 SXM,Chai-1,400,8-bit,--fp8,1.57,4.61,2.94,2026-12-28,aacfe7fc
-H100 SXM,Chai-1,400,8-bit,--fp8 --approx,1.53,4.61,3.02,2026-12-29,b91d128a
-H100 SXM,Chai-1,400,8-bit,--fp8 --approx=2,1.53,4.61,3.02,2026-12-30,58750fd2
+H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx=2,0.72,1.86,2.59,2026-12-30,2f8f6f89
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8,5.46,10.38,1.90,2026-12-29,90a8a84b
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.33,10.38,2.40,2026-12-29,143d0e98
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx=2,4.34,10.38,2.39,2026-12-30,2f8f6f89
+H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.67,10.38,2.82,2026-12-29,90a8a84b
+H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.25,10.38,3.19,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx=2,3.23,10.38,3.21,2026-12-30,2f8f6f89
+H100 SXM,Boltz-2,400,16-bit,default,1.71,2.92,1.71,2026-12-28,aacfe7fc
+H100 SXM,Boltz-2,400,16-bit,--no-fp8 --approx,1.59,2.92,1.84,2026-12-29,143d0e98
+H100 SXM,Boltz-2,400,16-bit,--no-fp8 --approx=2,1.62,2.92,1.81,2026-12-30,0a9d2434
+H100 SXM,Boltz-2,400,8-bit,--fp8,1.37,2.92,2.13,2026-12-28,aacfe7fc
+H100 SXM,Boltz-2,400,8-bit,--fp8 --approx,1.18,2.92,2.48,2026-12-29,b91d128a
+H100 SXM,Boltz-2,400,8-bit,--fp8 --approx=2,1.24,2.92,2.35,2026-12-30,0a9d2434
+H100 SXM,Boltz-2,1000,16-bit,default,8.68,15.41,1.78,2026-12-28,aacfe7fc
+H100 SXM,Boltz-2,1000,16-bit,--no-fp8 --approx,7.34,15.41,2.10,2026-12-29,143d0e98
+H100 SXM,Boltz-2,1000,16-bit,--no-fp8 --approx=2,7.44,15.41,2.07,2026-12-30,0a9d2434
+H100 SXM,Boltz-2,1000,8-bit,--fp8,6.65,15.41,2.32,2026-12-28,aacfe7fc
+H100 SXM,Boltz-2,1000,8-bit,--fp8 --approx,5.09,15.41,3.03,2026-12-29,b91d128a
+H100 SXM,Boltz-2,1000,8-bit,--fp8 --approx=2,5.26,15.41,2.93,2026-12-30,0a9d2434
+H100 SXM,RosettaFold3,400,16-bit,default,0.75,1.43,1.90,2026-12-28,7426011c
+H100 SXM,RosettaFold3,400,16-bit,--no-fp8 --approx,0.69,1.43,2.08,2026-12-29,143d0e98
+H100 SXM,RosettaFold3,400,16-bit,--no-fp8 --approx=2,0.70,1.43,2.05,2026-12-30,0a9d2434
+H100 SXM,RosettaFold3,400,8-bit,--fp8,0.67,1.43,2.13,2026-12-28,7426011c
+H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx,0.55,1.43,2.60,2026-12-29,b91d128a
+H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx=2,0.56,1.43,2.58,2026-12-30,0a9d2434
+H100 SXM,RosettaFold3,1000,16-bit,default,4.90,9.42,1.92,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,16-bit,--no-fp8 --approx,3.98,9.42,2.37,2026-12-29,143d0e98
+H100 SXM,RosettaFold3,1000,16-bit,--no-fp8 --approx=2,3.91,9.42,2.41,2026-12-30,0a9d2434
+H100 SXM,RosettaFold3,1000,8-bit,--fp8,4.13,9.42,2.28,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx,2.96,9.42,3.18,2026-12-29,b91d128a
+H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx=2,3.00,9.42,3.14,2026-12-30,0a9d2434
+H100 SXM,Chai-1,400,16-bit,default,2.02,4.65,2.30,2026-12-28,aacfe7fc
+H100 SXM,Chai-1,400,16-bit,--no-fp8 --approx,1.99,4.65,2.33,2026-12-29,143d0e98
+H100 SXM,Chai-1,400,16-bit,--no-fp8 --approx=2,2.02,4.65,2.30,2026-12-30,2f8f6f89
+H100 SXM,Chai-1,400,8-bit,--fp8,1.57,4.65,2.97,2026-12-28,aacfe7fc
+H100 SXM,Chai-1,400,8-bit,--fp8 --approx,1.53,4.65,3.04,2026-12-29,b91d128a
+H100 SXM,Chai-1,400,8-bit,--fp8 --approx=2,1.52,4.65,3.06,2026-12-30,2f8f6f89
 H100 SXM,Chai-1,1000,16-bit,default,11.38,28.58,2.51,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,1000,16-bit,--no-fp8 --approx,11.11,28.58,2.57,2026-12-29,143d0e98
-H100 SXM,Chai-1,1000,16-bit,--no-fp8 --approx=2,11.01,28.58,2.60,2026-12-30,58750fd2
+H100 SXM,Chai-1,1000,16-bit,--no-fp8 --approx=2,10.80,28.58,2.65,2026-12-30,2f8f6f89
 H100 SXM,Chai-1,1000,8-bit,--fp8,8.48,28.58,3.37,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,1000,8-bit,--fp8 --approx,7.84,28.58,3.64,2026-12-29,b91d128a
-H100 SXM,Chai-1,1000,8-bit,--fp8 --approx=2,7.80,28.58,3.66,2026-12-30,58750fd2
-H100 SXM,Protenix-2,400,16-bit,--no-fp8,2.38,3.40,1.43,2026-12-29,90a8a84b
-H100 SXM,Protenix-2,400,16-bit,--no-fp8 --approx,1.99,3.40,1.70,2026-12-29,90a8a84b
-H100 SXM,Protenix-2,400,16-bit,--no-fp8 --approx=2,2.13,3.40,1.59,2026-12-30,58750fd2
-H100 SXM,Protenix-2,400,8-bit,--fp8,1.60,3.40,2.12,2026-12-29,90a8a84b
-H100 SXM,Protenix-2,400,8-bit,--fp8 --approx,1.49,3.40,2.27,2026-12-29,b91d128a
-H100 SXM,Protenix-2,400,8-bit,--fp8 --approx=2,1.59,3.40,2.13,2026-12-30,58750fd2
+H100 SXM,Chai-1,1000,8-bit,--fp8 --approx=2,7.73,28.58,3.70,2026-12-30,2f8f6f89
+H100 SXM,Protenix-2,400,16-bit,--no-fp8,2.38,3.36,1.42,2026-12-29,90a8a84b
+H100 SXM,Protenix-2,400,16-bit,--no-fp8 --approx,1.99,3.36,1.69,2026-12-29,90a8a84b
+H100 SXM,Protenix-2,400,16-bit,--no-fp8 --approx=2,2.01,3.36,1.67,2026-12-30,2f8f6f89
+H100 SXM,Protenix-2,400,8-bit,--fp8,1.60,3.36,2.10,2026-12-29,90a8a84b
+H100 SXM,Protenix-2,400,8-bit,--fp8 --approx,1.49,3.36,2.25,2026-12-29,b91d128a
+H100 SXM,Protenix-2,400,8-bit,--fp8 --approx=2,1.60,3.36,2.11,2026-12-30,2f8f6f89
 H100 SXM,Protenix-2,1000,16-bit,--no-fp8,12.33,20.72,1.68,2026-12-29,90a8a84b
 H100 SXM,Protenix-2,1000,16-bit,--no-fp8 --approx,11.00,20.72,1.88,2026-12-29,90a8a84b
-H100 SXM,Protenix-2,1000,16-bit,--no-fp8 --approx=2,11.24,20.72,1.84,2026-12-30,58750fd2
+H100 SXM,Protenix-2,1000,16-bit,--no-fp8 --approx=2,11.07,20.72,1.87,2026-12-30,2f8f6f89
 H100 SXM,Protenix-2,1000,8-bit,--fp8,9.09,20.72,2.28,2026-12-29,90a8a84b
 H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx,7.67,20.72,2.70,2026-12-29,b91d128a
-H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx=2,7.81,20.72,2.65,2026-12-30,58750fd2
-H100 SXM,OpenDDE,400,16-bit,default,3.62,5.75,1.59,2026-12-28,7426011c
-H100 SXM,OpenDDE,400,16-bit,--approx,3.30,5.75,1.74,2026-12-28,7426011c
-H100 SXM,OpenDDE,400,16-bit,--no-fp8 --approx=2,3.26,5.75,1.76,2026-12-30,58750fd2
-H100 SXM,OpenDDE,400,8-bit,--fp8,2.64,5.75,2.18,2026-12-28,7426011c
-H100 SXM,OpenDDE,400,8-bit,--fp8 --approx,2.34,5.75,2.46,2026-12-29,b91d128a
-H100 SXM,OpenDDE,400,8-bit,--fp8 --approx=2,2.46,5.75,2.33,2026-12-30,58750fd2
-H100 SXM,OpenDDE,1000,16-bit,default,21.81,37.04,1.70,2026-12-28,7426011c
-H100 SXM,OpenDDE,1000,16-bit,--approx,19.06,37.04,1.94,2026-12-28,7426011c
-H100 SXM,OpenDDE,1000,16-bit,--no-fp8 --approx=2,19.20,37.04,1.93,2026-12-30,58750fd2
-H100 SXM,OpenDDE,1000,8-bit,--fp8,16.25,37.04,2.28,2026-12-28,7426011c
-H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx,13.37,37.04,2.77,2026-12-29,b91d128a
-H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx=2,13.82,37.04,2.68,2026-12-30,58750fd2
-H100 SXM,Mol-1,400,16-bit,default,4.65,8.95,1.93,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,400,16-bit,--approx,4.14,8.95,2.16,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,400,16-bit,--no-fp8 --approx=2,3.97,8.95,2.25,2026-12-30,58750fd2
-H100 SXM,Mol-1,400,8-bit,--fp8,3.50,8.95,2.56,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,400,8-bit,--fp8 --approx,3.04,8.95,2.95,2026-12-29,b91d128a
-H100 SXM,Mol-1,400,8-bit,--fp8 --approx=2,2.93,8.95,3.05,2026-12-30,58750fd2
-H100 SXM,Mol-1,1000,16-bit,default,28.10,55.71,1.98,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,1000,16-bit,--approx,22.81,55.71,2.44,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,1000,16-bit,--no-fp8 --approx=2,22.90,55.71,2.43,2026-12-30,58750fd2
-H100 SXM,Mol-1,1000,8-bit,--fp8,21.20,55.71,2.63,2026-12-28,aacfe7fc
-H100 SXM,Mol-1,1000,8-bit,--fp8 --approx,16.44,55.71,3.39,2026-12-29,b91d128a
-H100 SXM,Mol-1,1000,8-bit,--fp8 --approx=2,15.43,55.71,3.61,2026-12-30,58750fd2
+H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx=2,7.50,20.72,2.76,2026-12-30,2f8f6f89
+H100 SXM,OpenDDE,400,16-bit,default,3.62,5.74,1.59,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,16-bit,--approx,3.30,5.74,1.74,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,16-bit,--no-fp8 --approx=2,3.25,5.74,1.77,2026-12-30,2f8f6f89
+H100 SXM,OpenDDE,400,8-bit,--fp8,2.64,5.74,2.17,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,8-bit,--fp8 --approx,2.34,5.74,2.45,2026-12-29,b91d128a
+H100 SXM,OpenDDE,400,8-bit,--fp8 --approx=2,2.44,5.74,2.35,2026-12-30,2f8f6f89
+H100 SXM,OpenDDE,1000,16-bit,default,21.81,37.09,1.70,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,16-bit,--approx,19.06,37.09,1.95,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,16-bit,--no-fp8 --approx=2,18.92,37.09,1.96,2026-12-30,2f8f6f89
+H100 SXM,OpenDDE,1000,8-bit,--fp8,16.25,37.09,2.28,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx,13.37,37.09,2.78,2026-12-29,b91d128a
+H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx=2,13.73,37.09,2.70,2026-12-30,2f8f6f89
+H100 SXM,Mol-1,400,16-bit,default,4.65,8.89,1.91,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,400,16-bit,--approx,4.14,8.89,2.15,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,400,16-bit,--no-fp8 --approx=2,3.87,8.89,2.30,2026-12-30,2f8f6f89
+H100 SXM,Mol-1,400,8-bit,--fp8,3.50,8.89,2.54,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,400,8-bit,--fp8 --approx,3.04,8.89,2.93,2026-12-29,b91d128a
+H100 SXM,Mol-1,400,8-bit,--fp8 --approx=2,3.01,8.89,2.95,2026-12-30,2f8f6f89
+H100 SXM,Mol-1,1000,16-bit,default,28.10,55.32,1.97,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,1000,16-bit,--approx,22.81,55.32,2.42,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,1000,16-bit,--no-fp8 --approx=2,22.30,55.32,2.48,2026-12-30,2f8f6f89
+H100 SXM,Mol-1,1000,8-bit,--fp8,21.20,55.32,2.61,2026-12-28,aacfe7fc
+H100 SXM,Mol-1,1000,8-bit,--fp8 --approx,16.44,55.32,3.37,2026-12-29,b91d128a
+H100 SXM,Mol-1,1000,8-bit,--fp8 --approx=2,15.49,55.32,3.57,2026-12-30,2f8f6f89
 H200,OpenBind-0,400,16-bit,--no-fp8,0.99,1.78,1.81,2026-12-28,87a8f991
 H200,OpenBind-0,400,16-bit,--no-fp8 --approx,0.87,1.78,2.05,2026-12-28,87a8f991
 H200,OpenBind-0,400,8-bit,--fp8,0.84,1.78,2.11,2026-12-28,87a8f991
@@ -90,7 +90,7 @@ H200,OpenBind-0,400,8-bit,--fp8 --approx,0.68,1.78,2.64,2026-12-28,87a8f991
 H200,OpenBind-0,1000,16-bit,--no-fp8,5.33,10.05,1.89,2026-12-28,87a8f991
 H200,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.38,10.05,2.29,2026-12-28,87a8f991
 H200,OpenBind-0,1000,8-bit,--fp8,4.31,10.05,2.33,2026-12-28,87a8f991
-H200,OpenBind-0,1000,8-bit,--fp8 --approx,3.16,10.05,3.18,2026-12-28,87a8f991
+H200,OpenBind-0,1000,8-bit,--fp8 --approx,3.19,10.05,3.15,2026-12-27,2afc7bb8
 H200,Protenix-2,400,16-bit,--no-fp8,1.89,3.00,1.59,2026-12-28,87a8f991
 H200,Protenix-2,400,16-bit,--no-fp8 --approx,1.77,3.00,1.69,2026-12-28,87a8f991
 H200,Protenix-2,400,8-bit,--fp8,1.42,3.00,2.11,2026-12-28,87a8f991
@@ -137,60 +137,88 @@ B200,Mol-1,1000,16-bit,--no-fp8 --approx,19.35,38.33,1.98,2026-12-28,87a8f991
 B200,Mol-1,1000,8-bit,--fp8 --approx,19.08,38.33,2.01,2026-12-28,87a8f991
 A100,OpenBind-0,400,16-bit,--no-fp8,2.96,3.68,1.24,2026-12-28,61fe08b9
 A100,OpenBind-0,400,16-bit,--no-fp8 --approx,2.98,3.68,1.24,2026-12-28,61fe08b9
+A100,OpenBind-0,400,16-bit,--no-fp8 --approx=2,2.91,3.68,1.26,2026-12-30,2f8f6f89
 A100,OpenBind-0,400,8-bit,--fp8,2.69,3.68,1.37,2026-12-28,61fe08b9
 A100,OpenBind-0,400,8-bit,--fp8 --approx,2.70,3.68,1.36,2026-12-28,61fe08b9
+A100,OpenBind-0,400,8-bit,--fp8 --approx=2,2.66,3.68,1.38,2026-12-30,2f8f6f89
 A100,OpenBind-0,1000,16-bit,--no-fp8,16.52,19.65,1.19,2026-12-28,61fe08b9
-A100,OpenBind-0,1000,16-bit,--no-fp8 --approx,13.99,19.65,1.40,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,16-bit,--no-fp8 --approx,17.16,19.65,1.15,2026-12-25,3d9050d2
+A100,OpenBind-0,1000,16-bit,--no-fp8 --approx=2,16.04,19.65,1.23,2026-12-30,2f8f6f89
 A100,OpenBind-0,1000,8-bit,--fp8,15.84,19.65,1.24,2026-12-28,61fe08b9
-A100,OpenBind-0,1000,8-bit,--fp8 --approx,13.34,19.65,1.47,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,8-bit,--fp8 --approx,17.16,19.65,1.15,2026-12-25,3d9050d2
+A100,OpenBind-0,1000,8-bit,--fp8 --approx=2,15.42,19.65,1.28,2026-12-30,2f8f6f89
 A100,Boltz-2,400,16-bit,--no-fp8,4.75,6.15,1.30,2026-12-28,61fe08b9
 A100,Boltz-2,400,16-bit,--no-fp8 --approx,4.75,6.15,1.30,2026-12-28,61fe08b9
+A100,Boltz-2,400,16-bit,--no-fp8 --approx=2,4.64,6.15,1.33,2026-12-30,2f8f6f89
 A100,Boltz-2,400,8-bit,--fp8,4.48,6.15,1.37,2026-12-28,61fe08b9
 A100,Boltz-2,400,8-bit,--fp8 --approx,4.49,6.15,1.37,2026-12-28,61fe08b9
+A100,Boltz-2,400,8-bit,--fp8 --approx=2,4.36,6.15,1.41,2026-12-30,2f8f6f89
 A100,Boltz-2,1000,16-bit,--no-fp8,25.30,29.99,1.19,2026-12-28,61fe08b9
-A100,Boltz-2,1000,16-bit,--no-fp8 --approx,21.84,29.99,1.37,2026-12-28,61fe08b9
+A100,Boltz-2,1000,16-bit,--no-fp8 --approx,25.68,29.99,1.17,2026-12-25,3d9050d2
+A100,Boltz-2,1000,16-bit,--no-fp8 --approx=2,24.55,29.99,1.22,2026-12-30,2f8f6f89
 A100,Boltz-2,1000,8-bit,--fp8,24.58,29.99,1.22,2026-12-28,61fe08b9
-A100,Boltz-2,1000,8-bit,--fp8 --approx,21.19,29.99,1.42,2026-12-28,61fe08b9
+A100,Boltz-2,1000,8-bit,--fp8 --approx,25.68,29.99,1.17,2026-12-25,3d9050d2
+A100,Boltz-2,1000,8-bit,--fp8 --approx=2,23.62,29.99,1.27,2026-12-30,2f8f6f89
 A100,RosettaFold3,400,16-bit,--no-fp8,2.11,2.63,1.25,2026-12-27,3d263bf5
 A100,RosettaFold3,400,16-bit,--no-fp8 --approx,2.12,2.63,1.24,2026-12-27,3d263bf5
+A100,RosettaFold3,400,16-bit,--no-fp8 --approx=2,2.04,2.63,1.29,2026-12-30,2f8f6f89
 A100,RosettaFold3,400,8-bit,--fp8,2.07,2.63,1.27,2026-12-27,3d263bf5
 A100,RosettaFold3,400,8-bit,--fp8 --approx,2.09,2.63,1.26,2026-12-27,3d263bf5
+A100,RosettaFold3,400,8-bit,--fp8 --approx=2,2.02,2.63,1.30,2026-12-30,2f8f6f89
 A100,RosettaFold3,1000,16-bit,--no-fp8,14.99,17.20,1.15,2026-12-27,3d263bf5
-A100,RosettaFold3,1000,16-bit,--no-fp8 --approx,14.99,17.20,1.15,2026-12-27,3d263bf5
+A100,RosettaFold3,1000,16-bit,--no-fp8 --approx,15.25,17.20,1.13,2026-12-25,3d9050d2
+A100,RosettaFold3,1000,16-bit,--no-fp8 --approx=2,14.25,17.20,1.21,2026-12-30,2f8f6f89
 A100,RosettaFold3,1000,8-bit,--fp8,14.73,17.20,1.17,2026-12-27,3d263bf5
-A100,RosettaFold3,1000,8-bit,--fp8 --approx,14.73,17.20,1.17,2026-12-27,3d263bf5
+A100,RosettaFold3,1000,8-bit,--fp8 --approx,15.26,17.20,1.13,2026-12-25,3d9050d2
+A100,RosettaFold3,1000,8-bit,--fp8 --approx=2,14.07,17.20,1.22,2026-12-30,2f8f6f89
 A100,Chai-1,400,16-bit,--no-fp8,5.47,10.35,1.89,2026-12-27,3d263bf5
 A100,Chai-1,400,16-bit,--no-fp8 --approx,5.48,10.35,1.89,2026-12-27,3d263bf5
+A100,Chai-1,400,16-bit,--no-fp8 --approx=2,5.52,10.35,1.88,2026-12-30,2f8f6f89
 A100,Chai-1,400,8-bit,--fp8,5.05,10.35,2.05,2026-12-27,3d263bf5
 A100,Chai-1,400,8-bit,--fp8 --approx,5.05,10.35,2.05,2026-12-27,3d263bf5
+A100,Chai-1,400,8-bit,--fp8 --approx=2,5.11,10.35,2.02,2026-12-30,2f8f6f89
 A100,Chai-1,1000,16-bit,--no-fp8,34.44,60.83,1.77,2026-12-27,3d263bf5
 A100,Chai-1,1000,16-bit,--no-fp8 --approx,34.46,60.83,1.77,2026-12-27,3d263bf5
+A100,Chai-1,1000,16-bit,--no-fp8 --approx=2,34.71,60.83,1.75,2026-12-30,2f8f6f89
 A100,Chai-1,1000,8-bit,--fp8,31.62,60.83,1.92,2026-12-27,3d263bf5
 A100,Chai-1,1000,8-bit,--fp8 --approx,31.54,60.83,1.93,2026-12-27,3d263bf5
+A100,Chai-1,1000,8-bit,--fp8 --approx=2,31.98,60.83,1.90,2026-12-30,2f8f6f89
 A100,Protenix-2,400,16-bit,--no-fp8,5.09,6.67,1.31,2026-12-27,3d263bf5
 A100,Protenix-2,400,16-bit,--no-fp8 --approx,4.99,6.67,1.34,2026-12-27,3d263bf5
+A100,Protenix-2,400,16-bit,--no-fp8 --approx=2,4.99,6.67,1.34,2026-12-30,2f8f6f89
 A100,Protenix-2,400,8-bit,--fp8,4.34,6.67,1.54,2026-12-27,3d263bf5
 A100,Protenix-2,400,8-bit,--fp8 --approx,4.31,6.67,1.55,2026-12-27,3d263bf5
+A100,Protenix-2,400,8-bit,--fp8 --approx=2,4.31,6.67,1.55,2026-12-30,2f8f6f89
 A100,Protenix-2,1000,16-bit,--no-fp8,31.19,40.28,1.29,2026-12-27,3d263bf5
-A100,Protenix-2,1000,16-bit,--no-fp8 --approx,30.36,40.28,1.33,2026-12-27,3d263bf5
+A100,Protenix-2,1000,16-bit,--no-fp8 --approx,31.35,40.28,1.29,2026-12-25,3d9050d2
+A100,Protenix-2,1000,16-bit,--no-fp8 --approx=2,29.81,40.28,1.35,2026-12-30,2f8f6f89
 A100,Protenix-2,1000,8-bit,--fp8,27.88,40.28,1.45,2026-12-27,3d263bf5
-A100,Protenix-2,1000,8-bit,--fp8 --approx,27.23,40.28,1.48,2026-12-27,3d263bf5
+A100,Protenix-2,1000,8-bit,--fp8 --approx,28.77,40.28,1.40,2026-12-25,3d9050d2
+A100,Protenix-2,1000,8-bit,--fp8 --approx=2,26.80,40.28,1.50,2026-12-30,2f8f6f89
 A100,OpenDDE,400,16-bit,--no-fp8,9.20,11.43,1.24,2026-12-27,3d263bf5
 A100,OpenDDE,400,16-bit,--no-fp8 --approx,8.95,11.43,1.28,2026-12-27,3d263bf5
+A100,OpenDDE,400,16-bit,--no-fp8 --approx=2,8.71,11.43,1.31,2026-12-30,2f8f6f89
 A100,OpenDDE,400,8-bit,--fp8,7.30,11.43,1.56,2026-12-27,3d263bf5
 A100,OpenDDE,400,8-bit,--fp8 --approx,7.18,11.43,1.59,2026-12-27,3d263bf5
+A100,OpenDDE,400,8-bit,--fp8 --approx=2,7.17,11.43,1.59,2026-12-30,2f8f6f89
 A100,OpenDDE,1000,16-bit,--no-fp8,58.64,72.98,1.24,2026-12-27,3d263bf5
 A100,OpenDDE,1000,16-bit,--no-fp8 --approx,57.45,72.98,1.27,2026-12-27,3d263bf5
+A100,OpenDDE,1000,16-bit,--no-fp8 --approx=2,53.79,72.98,1.36,2026-12-30,2f8f6f89
 A100,OpenDDE,1000,8-bit,--fp8,48.30,72.98,1.51,2026-12-27,3d263bf5
 A100,OpenDDE,1000,8-bit,--fp8 --approx,47.55,72.98,1.53,2026-12-27,3d263bf5
+A100,OpenDDE,1000,8-bit,--fp8 --approx=2,45.51,72.98,1.60,2026-12-30,2f8f6f89
 A100,Mol-1,400,16-bit,--no-fp8,11.38,20.04,1.76,2026-12-27,3d263bf5
 A100,Mol-1,400,16-bit,--no-fp8 --approx,10.29,20.04,1.95,2026-12-27,3d263bf5
+A100,Mol-1,400,16-bit,--no-fp8 --approx=2,9.73,20.04,2.06,2026-12-30,2f8f6f89
 A100,Mol-1,400,8-bit,--fp8,9.77,20.04,2.05,2026-12-27,3d263bf5
 A100,Mol-1,400,8-bit,--fp8 --approx,8.99,20.04,2.23,2026-12-27,3d263bf5
+A100,Mol-1,400,8-bit,--fp8 --approx=2,8.83,20.04,2.27,2026-12-30,2f8f6f89
 A100,Mol-1,1000,16-bit,--no-fp8,72.39,124.36,1.72,2026-12-27,3d263bf5
 A100,Mol-1,1000,16-bit,--no-fp8 --approx,65.56,124.36,1.90,2026-12-27,3d263bf5
+A100,Mol-1,1000,16-bit,--no-fp8 --approx=2,60.18,124.36,2.07,2026-12-30,2f8f6f89
 A100,Mol-1,1000,8-bit,--fp8,62.01,124.36,2.01,2026-12-27,3d263bf5
 A100,Mol-1,1000,8-bit,--fp8 --approx,56.78,124.36,2.19,2026-12-27,3d263bf5
+A100,Mol-1,1000,8-bit,--fp8 --approx=2,53.98,124.36,2.30,2026-12-30,2f8f6f89
 RTX PRO 6000,OpenBind-0,400,16-bit,--no-fp8,1.75,2.29,1.31,2026-12-29,74b4410a
 RTX PRO 6000,OpenBind-0,400,16-bit,--no-fp8 --approx,1.78,2.29,1.29,2026-12-29,74b4410a
 RTX PRO 6000,OpenBind-0,400,8-bit,--fp8,1.34,2.29,1.72,2026-12-29,74b4410a
@@ -308,25 +336,25 @@ L40S,OpenBind-0,400,16-bit,--no-fp8 --approx,3.50,3.79,1.08,2026-12-28,aacfe7fc
 L40S,OpenBind-0,400,8-bit,--fp8,2.57,3.79,1.47,2026-12-28,aacfe7fc
 L40S,OpenBind-0,400,8-bit,--fp8 --approx,2.35,3.79,1.61,2026-12-28,aacfe7fc
 L40S,OpenBind-0,1000,16-bit,--no-fp8,21.31,21.96,1.03,2026-12-28,aacfe7fc
-L40S,OpenBind-0,1000,16-bit,--no-fp8 --approx,21.22,21.96,1.03,2026-12-28,aacfe7fc
+L40S,OpenBind-0,1000,16-bit,--no-fp8 --approx,24.38,21.96,0.90,2026-12-25,3d9050d2
 L40S,OpenBind-0,1000,8-bit,--fp8,15.36,21.96,1.43,2026-12-28,aacfe7fc
-L40S,OpenBind-0,1000,8-bit,--fp8 --approx,14.72,21.96,1.49,2026-12-28,aacfe7fc
+L40S,OpenBind-0,1000,8-bit,--fp8 --approx,18.24,21.96,1.20,2026-12-25,3d9050d2
 L40S,Boltz-2,400,16-bit,--no-fp8,5.84,7.75,1.33,2026-12-28,aacfe7fc
 L40S,Boltz-2,400,16-bit,--no-fp8 --approx,5.80,7.75,1.34,2026-12-28,aacfe7fc
 L40S,Boltz-2,400,8-bit,--fp8,4.65,7.75,1.67,2026-12-28,aacfe7fc
 L40S,Boltz-2,400,8-bit,--fp8 --approx,4.26,7.75,1.82,2026-12-28,aacfe7fc
 L40S,Boltz-2,1000,16-bit,--no-fp8,33.91,36.92,1.09,2026-12-28,aacfe7fc
-L40S,Boltz-2,1000,16-bit,--no-fp8 --approx,33.90,36.92,1.09,2026-12-28,aacfe7fc
+L40S,Boltz-2,1000,16-bit,--no-fp8 --approx,38.06,36.92,0.97,2026-12-25,3d9050d2
 L40S,Boltz-2,1000,8-bit,--fp8,26.88,36.92,1.37,2026-12-28,aacfe7fc
-L40S,Boltz-2,1000,8-bit,--fp8 --approx,23.60,36.92,1.56,2026-12-28,aacfe7fc
+L40S,Boltz-2,1000,8-bit,--fp8 --approx,30.59,36.92,1.21,2026-12-25,3d9050d2
 L40S,RosettaFold3,400,16-bit,--no-fp8,2.79,2.93,1.05,2026-12-28,aacfe7fc
 L40S,RosettaFold3,400,16-bit,--no-fp8 --approx,2.76,2.93,1.06,2026-12-28,aacfe7fc
 L40S,RosettaFold3,400,8-bit,--fp8,2.14,2.93,1.37,2026-12-28,aacfe7fc
 L40S,RosettaFold3,400,8-bit,--fp8 --approx,2.17,2.93,1.35,2026-12-28,aacfe7fc
 L40S,RosettaFold3,1000,16-bit,--no-fp8,19.50,19.33,0.99,2026-12-28,aacfe7fc
-L40S,RosettaFold3,1000,16-bit,--no-fp8 --approx,19.43,19.33,0.99,2026-12-28,aacfe7fc
+L40S,RosettaFold3,1000,16-bit,--no-fp8 --approx,22.35,19.33,0.86,2026-12-25,3d9050d2
 L40S,RosettaFold3,1000,8-bit,--fp8,14.71,19.33,1.31,2026-12-28,aacfe7fc
-L40S,RosettaFold3,1000,8-bit,--fp8 --approx,13.82,19.33,1.40,2026-12-28,aacfe7fc
+L40S,RosettaFold3,1000,8-bit,--fp8 --approx,16.98,19.33,1.14,2026-12-25,3d9050d2
 L40S,Chai-1,400,16-bit,--no-fp8,7.03,11.56,1.64,2026-12-28,aacfe7fc
 L40S,Chai-1,400,16-bit,--no-fp8 --approx,7.04,11.56,1.64,2026-12-28,aacfe7fc
 L40S,Chai-1,400,8-bit,--fp8,6.85,11.56,1.69,2026-12-28,aacfe7fc
@@ -340,9 +368,9 @@ L40S,Protenix-2,400,16-bit,--no-fp8 --approx,6.28,8.13,1.29,2026-12-28,aacfe7fc
 L40S,Protenix-2,400,8-bit,--fp8,6.14,8.13,1.32,2026-12-28,aacfe7fc
 L40S,Protenix-2,400,8-bit,--fp8 --approx,5.85,8.13,1.39,2026-12-28,aacfe7fc
 L40S,Protenix-2,1000,16-bit,--no-fp8,41.42,52.10,1.26,2026-12-28,aacfe7fc
-L40S,Protenix-2,1000,16-bit,--no-fp8 --approx,40.33,52.10,1.29,2026-12-28,aacfe7fc
+L40S,Protenix-2,1000,16-bit,--no-fp8 --approx,46.08,52.10,1.13,2026-12-25,3d9050d2
 L40S,Protenix-2,1000,8-bit,--fp8,39.24,52.10,1.33,2026-12-28,aacfe7fc
-L40S,Protenix-2,1000,8-bit,--fp8 --approx,37.98,52.10,1.37,2026-12-28,aacfe7fc
+L40S,Protenix-2,1000,8-bit,--fp8 --approx,42.40,52.10,1.23,2026-12-25,3d9050d2
 L40S,OpenDDE,400,16-bit,--no-fp8,12.25,14.41,1.18,2026-12-28,aacfe7fc
 L40S,OpenDDE,400,16-bit,--no-fp8 --approx,11.98,14.41,1.20,2026-12-28,aacfe7fc
 L40S,OpenDDE,400,8-bit,--fp8,11.55,14.41,1.25,2026-12-28,aacfe7fc
@@ -364,25 +392,19 @@ L40,OpenBind-0,400,16-bit,--no-fp8 --approx,5.25,5.45,1.04,2026-12-27,3d263bf5
 L40,OpenBind-0,400,8-bit,--fp8,4.52,5.45,1.20,2026-12-27,3d263bf5
 L40,OpenBind-0,400,8-bit,--fp8 --approx,3.39,5.45,1.61,2026-12-27,3d263bf5
 L40,OpenBind-0,1000,16-bit,--no-fp8,32.81,32.54,0.99,2026-12-27,3d263bf5
-L40,OpenBind-0,1000,16-bit,--no-fp8 --approx,32.61,32.54,1.00,2026-12-27,3d263bf5
 L40,OpenBind-0,1000,8-bit,--fp8,26.55,32.54,1.23,2026-12-27,3d263bf5
-L40,OpenBind-0,1000,8-bit,--fp8 --approx,22.82,32.54,1.43,2026-12-27,3d263bf5
 L40,Boltz-2,400,16-bit,--no-fp8,6.89,6.78,0.99,2026-12-27,3d263bf5
 L40,Boltz-2,400,16-bit,--no-fp8 --approx,6.85,6.78,0.99,2026-12-27,3d263bf5
 L40,Boltz-2,400,8-bit,--fp8,5.89,6.78,1.15,2026-12-27,3d263bf5
 L40,Boltz-2,400,8-bit,--fp8 --approx,4.63,6.78,1.47,2026-12-27,3d263bf5
 L40,Boltz-2,1000,16-bit,--no-fp8,41.82,40.58,0.97,2026-12-27,3d263bf5
-L40,Boltz-2,1000,16-bit,--no-fp8 --approx,41.53,40.58,0.98,2026-12-27,3d263bf5
 L40,Boltz-2,1000,8-bit,--fp8,34.00,40.58,1.19,2026-12-27,3d263bf5
-L40,Boltz-2,1000,8-bit,--fp8 --approx,29.94,40.58,1.36,2026-12-27,3d263bf5
 L40,RosettaFold3,400,16-bit,--no-fp8,3.95,3.90,0.99,2026-12-27,3d263bf5
 L40,RosettaFold3,400,16-bit,--no-fp8 --approx,3.94,3.90,0.99,2026-12-27,3d263bf5
 L40,RosettaFold3,400,8-bit,--fp8,3.20,3.90,1.22,2026-12-27,3d263bf5
 L40,RosettaFold3,400,8-bit,--fp8 --approx,2.87,3.90,1.36,2026-12-27,3d263bf5
 L40,RosettaFold3,1000,16-bit,--no-fp8,29.46,28.18,0.96,2026-12-27,3d263bf5
-L40,RosettaFold3,1000,16-bit,--no-fp8 --approx,28.78,28.18,0.98,2026-12-27,3d263bf5
 L40,RosettaFold3,1000,8-bit,--fp8,22.81,28.18,1.24,2026-12-27,3d263bf5
-L40,RosettaFold3,1000,8-bit,--fp8 --approx,21.40,28.18,1.32,2026-12-27,3d263bf5
 L40,Chai-1,400,16-bit,--no-fp8,9.54,10.06,1.05,2026-12-27,3d263bf5
 L40,Chai-1,400,16-bit,--no-fp8 --approx,9.55,10.06,1.05,2026-12-27,3d263bf5
 L40,Chai-1,400,8-bit,--fp8,9.10,10.06,1.11,2026-12-27,3d263bf5
@@ -396,9 +418,7 @@ L40,Protenix-2,400,16-bit,--no-fp8 --approx,9.03,10.71,1.19,2026-12-27,3d263bf5
 L40,Protenix-2,400,8-bit,--fp8,9.02,10.71,1.19,2026-12-27,3d263bf5
 L40,Protenix-2,400,8-bit,--fp8 --approx,8.05,10.71,1.33,2026-12-27,3d263bf5
 L40,Protenix-2,1000,16-bit,--no-fp8,62.50,73.80,1.18,2026-12-27,3d263bf5
-L40,Protenix-2,1000,16-bit,--no-fp8 --approx,60.90,73.80,1.21,2026-12-27,3d263bf5
 L40,Protenix-2,1000,8-bit,--fp8,59.57,73.80,1.24,2026-12-27,3d263bf5
-L40,Protenix-2,1000,8-bit,--fp8 --approx,56.14,73.80,1.31,2026-12-27,3d263bf5
 L40,OpenDDE,400,16-bit,--no-fp8,18.92,22.40,1.18,2026-12-27,3d263bf5
 L40,OpenDDE,400,16-bit,--no-fp8 --approx,18.45,22.40,1.21,2026-12-27,3d263bf5
 L40,OpenDDE,400,8-bit,--fp8,18.38,22.40,1.22,2026-12-27,3d263bf5
@@ -420,33 +440,25 @@ L4,OpenBind-0,400,16-bit,--no-fp8 --approx,12.71,13.30,1.05,2026-12-28,aacfe7fc
 L4,OpenBind-0,400,8-bit,--fp8,10.47,13.30,1.27,2026-12-28,aacfe7fc
 L4,OpenBind-0,400,8-bit,--fp8 --approx,9.62,13.30,1.38,2026-12-28,aacfe7fc
 L4,OpenBind-0,1000,16-bit,--no-fp8,80.05,82.47,1.03,2026-12-28,aacfe7fc
-L4,OpenBind-0,1000,16-bit,--no-fp8 --approx,79.74,82.47,1.03,2026-12-28,aacfe7fc
 L4,OpenBind-0,1000,8-bit,--fp8,59.69,82.47,1.38,2026-12-28,aacfe7fc
-L4,OpenBind-0,1000,8-bit,--fp8 --approx,58.52,82.47,1.41,2026-12-28,aacfe7fc
 L4,Boltz-2,400,16-bit,--no-fp8,16.67,17.30,1.04,2026-12-28,aacfe7fc
 L4,Boltz-2,400,16-bit,--no-fp8 --approx,16.71,17.30,1.04,2026-12-28,aacfe7fc
 L4,Boltz-2,400,8-bit,--fp8,12.89,17.30,1.34,2026-12-28,aacfe7fc
 L4,Boltz-2,400,8-bit,--fp8 --approx,12.80,17.30,1.35,2026-12-28,aacfe7fc
 L4,Boltz-2,1000,16-bit,--no-fp8,103.06,102.81,1.00,2026-12-28,aacfe7fc
-L4,Boltz-2,1000,16-bit,--no-fp8 --approx,102.55,102.81,1.00,2026-12-28,aacfe7fc
 L4,Boltz-2,1000,8-bit,--fp8,78.03,102.81,1.32,2026-12-28,aacfe7fc
-L4,Boltz-2,1000,8-bit,--fp8 --approx,76.16,102.81,1.35,2026-12-28,aacfe7fc
 L4,RosettaFold3,400,16-bit,--no-fp8,13.41,14.94,1.11,2026-12-28,aacfe7fc
 L4,RosettaFold3,400,16-bit,--no-fp8 --approx,13.39,14.94,1.12,2026-12-28,aacfe7fc
 L4,RosettaFold3,400,8-bit,--fp8,11.58,14.94,1.29,2026-12-28,aacfe7fc
 L4,RosettaFold3,400,8-bit,--fp8 --approx,11.09,14.94,1.35,2026-12-28,aacfe7fc
 L4,RosettaFold3,1000,16-bit,--no-fp8,83.96,86.70,1.03,2026-12-28,aacfe7fc
-L4,RosettaFold3,1000,16-bit,--no-fp8 --approx,83.25,86.70,1.04,2026-12-28,aacfe7fc
 L4,RosettaFold3,1000,8-bit,--fp8,68.06,86.70,1.27,2026-12-28,aacfe7fc
-L4,RosettaFold3,1000,8-bit,--fp8 --approx,64.32,86.70,1.35,2026-12-28,aacfe7fc
 L4,Protenix-2,400,16-bit,--no-fp8,21.65,27.73,1.28,2026-12-28,aacfe7fc
 L4,Protenix-2,400,16-bit,--no-fp8 --approx,21.08,27.73,1.32,2026-12-28,aacfe7fc
 L4,Protenix-2,400,8-bit,--fp8,20.16,27.73,1.38,2026-12-28,aacfe7fc
 L4,Protenix-2,400,8-bit,--fp8 --approx,19.44,27.73,1.43,2026-12-28,aacfe7fc
 L4,Protenix-2,1000,16-bit,--no-fp8,143.60,190.08,1.32,2026-12-28,aacfe7fc
-L4,Protenix-2,1000,16-bit,--no-fp8 --approx,140.72,190.08,1.35,2026-12-28,aacfe7fc
 L4,Protenix-2,1000,8-bit,--fp8,135.13,190.08,1.41,2026-12-28,aacfe7fc
-L4,Protenix-2,1000,8-bit,--fp8 --approx,131.42,190.08,1.45,2026-12-28,aacfe7fc
 L4,Mol-1,400,16-bit,--no-fp8,29.62,47.76,1.61,2026-12-28,aacfe7fc
 L4,Mol-1,400,16-bit,--no-fp8 --approx,26.76,47.76,1.78,2026-12-28,aacfe7fc
 L4,Mol-1,400,8-bit,--fp8,26.66,47.76,1.79,2026-12-28,aacfe7fc
@@ -460,25 +472,19 @@ RTX 4090,OpenBind-0,400,16-bit,--no-fp8 --approx,3.20,3.60,1.12,2026-12-28,550f5
 RTX 4090,OpenBind-0,400,8-bit,--fp8,2.48,3.60,1.45,2026-12-28,550f5539
 RTX 4090,OpenBind-0,400,8-bit,--fp8 --approx,2.22,3.60,1.62,2026-12-28,550f5539
 RTX 4090,OpenBind-0,1000,16-bit,--no-fp8,17.35,19.83,1.14,2026-12-28,550f5539
-RTX 4090,OpenBind-0,1000,16-bit,--no-fp8 --approx,17.33,19.83,1.14,2026-12-28,550f5539
 RTX 4090,OpenBind-0,1000,8-bit,--fp8,13.57,19.83,1.46,2026-12-28,550f5539
-RTX 4090,OpenBind-0,1000,8-bit,--fp8 --approx,11.82,19.83,1.68,2026-12-28,550f5539
 RTX 4090,Boltz-2,400,16-bit,--no-fp8,3.97,4.35,1.10,2026-12-28,550f5539
 RTX 4090,Boltz-2,400,16-bit,--no-fp8 --approx,3.96,4.35,1.10,2026-12-28,550f5539
 RTX 4090,Boltz-2,400,8-bit,--fp8,3.08,4.35,1.41,2026-12-28,550f5539
 RTX 4090,Boltz-2,400,8-bit,--fp8 --approx,2.95,4.35,1.47,2026-12-28,550f5539
 RTX 4090,Boltz-2,1000,16-bit,--no-fp8,22.06,23.98,1.09,2026-12-28,550f5539
-RTX 4090,Boltz-2,1000,16-bit,--no-fp8 --approx,22.08,23.98,1.09,2026-12-28,550f5539
 RTX 4090,Boltz-2,1000,8-bit,--fp8,17.06,23.98,1.41,2026-12-28,550f5539
-RTX 4090,Boltz-2,1000,8-bit,--fp8 --approx,15.48,23.98,1.55,2026-12-28,550f5539
 RTX 4090,RosettaFold3,400,16-bit,--no-fp8,3.10,3.68,1.19,2026-12-28,550f5539
 RTX 4090,RosettaFold3,400,16-bit,--no-fp8 --approx,3.10,3.68,1.19,2026-12-28,550f5539
 RTX 4090,RosettaFold3,400,8-bit,--fp8,2.84,3.68,1.30,2026-12-28,550f5539
 RTX 4090,RosettaFold3,400,8-bit,--fp8 --approx,2.50,3.68,1.47,2026-12-28,550f5539
 RTX 4090,RosettaFold3,1000,16-bit,--no-fp8,17.77,20.06,1.13,2026-12-28,550f5539
-RTX 4090,RosettaFold3,1000,16-bit,--no-fp8 --approx,17.77,20.06,1.13,2026-12-28,550f5539
 RTX 4090,RosettaFold3,1000,8-bit,--fp8,15.01,20.06,1.34,2026-12-28,550f5539
-RTX 4090,RosettaFold3,1000,8-bit,--fp8 --approx,13.02,20.06,1.54,2026-12-28,550f5539
 RTX 4090,Chai-1,400,8-bit,--fp8,5.18,6.20,1.20,2026-12-28,d9a8ab07
 RTX 4090,Chai-1,1000,8-bit,--fp8,34.73,44.36,1.28,2026-12-28,d9a8ab07
 RTX 4090,Protenix-2,400,16-bit,--no-fp8,5.58,6.82,1.22,2026-12-28,550f5539
@@ -486,9 +492,7 @@ RTX 4090,Protenix-2,400,16-bit,--no-fp8 --approx,5.42,6.82,1.26,2026-12-28,550f5
 RTX 4090,Protenix-2,400,8-bit,--fp8,5.09,6.82,1.34,2026-12-28,550f5539
 RTX 4090,Protenix-2,400,8-bit,--fp8 --approx,4.87,6.82,1.40,2026-12-28,550f5539
 RTX 4090,Protenix-2,1000,16-bit,--no-fp8,33.30,44.45,1.33,2026-12-28,550f5539
-RTX 4090,Protenix-2,1000,16-bit,--no-fp8 --approx,32.24,44.45,1.38,2026-12-28,550f5539
 RTX 4090,Protenix-2,1000,8-bit,--fp8,30.82,44.45,1.44,2026-12-28,550f5539
-RTX 4090,Protenix-2,1000,8-bit,--fp8 --approx,29.66,44.45,1.50,2026-12-28,550f5539
 RTX 4090,OpenDDE,400,8-bit,--fp8,10.15,13.91,1.37,2026-12-28,d9a8ab07
 RTX 4090,OpenDDE,1000,8-bit,--fp8,63.92,92.90,1.45,2026-12-28,d9a8ab07
 RTX 4090,Mol-1,400,16-bit,--no-fp8,7.24,12.52,1.73,2026-12-28,550f5539
@@ -504,9 +508,7 @@ RTX 4070 Ti,OpenBind-0,400,16-bit,--no-fp8 --approx,5.05,5.85,1.16,2026-12-27,3d
 RTX 4070 Ti,OpenBind-0,400,8-bit,--fp8,4.24,5.85,1.38,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenBind-0,400,8-bit,--fp8 --approx,3.72,5.85,1.57,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenBind-0,1000,16-bit,--no-fp8,31.49,32.99,1.05,2026-12-27,3d263bf5
-RTX 4070 Ti,OpenBind-0,1000,16-bit,--no-fp8 --approx,31.40,32.99,1.05,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenBind-0,1000,8-bit,--fp8,25.70,32.99,1.28,2026-12-27,3d263bf5
-RTX 4070 Ti,OpenBind-0,1000,8-bit,--fp8 --approx,23.51,32.99,1.40,2026-12-27,3d263bf5
 RTX 4070 Ti,Boltz-2,400,16-bit,--no-fp8,6.50,7.28,1.12,2026-12-27,3d263bf5
 RTX 4070 Ti,Boltz-2,400,16-bit,--no-fp8 --approx,6.51,7.28,1.12,2026-12-27,3d263bf5
 RTX 4070 Ti,Boltz-2,400,8-bit,--fp8,5.46,7.28,1.33,2026-12-27,3d263bf5
@@ -516,9 +518,7 @@ RTX 4070 Ti,RosettaFold3,400,16-bit,--no-fp8 --approx,3.91,4.52,1.16,2026-12-27,
 RTX 4070 Ti,RosettaFold3,400,8-bit,--fp8,3.09,4.52,1.46,2026-12-27,3d263bf5
 RTX 4070 Ti,RosettaFold3,400,8-bit,--fp8 --approx,3.04,4.52,1.49,2026-12-27,3d263bf5
 RTX 4070 Ti,RosettaFold3,1000,16-bit,--no-fp8,28.54,29.14,1.02,2026-12-27,3d263bf5
-RTX 4070 Ti,RosettaFold3,1000,16-bit,--no-fp8 --approx,28.53,29.14,1.02,2026-12-27,3d263bf5
 RTX 4070 Ti,RosettaFold3,1000,8-bit,--fp8,22.74,29.14,1.28,2026-12-27,3d263bf5
-RTX 4070 Ti,RosettaFold3,1000,8-bit,--fp8 --approx,22.49,29.14,1.30,2026-12-27,3d263bf5
 RTX 4070 Ti,Chai-1,400,16-bit,--no-fp8,9.25,10.49,1.13,2026-12-27,3d263bf5
 RTX 4070 Ti,Chai-1,400,16-bit,--no-fp8 --approx,9.26,10.49,1.13,2026-12-27,3d263bf5
 RTX 4070 Ti,Chai-1,400,8-bit,--fp8,9.06,10.49,1.16,2026-12-27,3d263bf5
@@ -532,9 +532,7 @@ RTX 4070 Ti,Protenix-2,400,16-bit,--no-fp8 --approx,9.23,11.23,1.22,2026-12-27,3
 RTX 4070 Ti,Protenix-2,400,8-bit,--fp8,9.30,11.23,1.21,2026-12-27,3d263bf5
 RTX 4070 Ti,Protenix-2,400,8-bit,--fp8 --approx,8.64,11.23,1.30,2026-12-27,3d263bf5
 RTX 4070 Ti,Protenix-2,1000,16-bit,--no-fp8,59.56,76.86,1.29,2026-12-27,3d263bf5
-RTX 4070 Ti,Protenix-2,1000,16-bit,--no-fp8 --approx,57.91,76.86,1.33,2026-12-27,3d263bf5
 RTX 4070 Ti,Protenix-2,1000,8-bit,--fp8,58.18,76.86,1.32,2026-12-27,3d263bf5
-RTX 4070 Ti,Protenix-2,1000,8-bit,--fp8 --approx,54.93,76.86,1.40,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenDDE,400,16-bit,--no-fp8,17.41,21.79,1.25,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenDDE,400,16-bit,--no-fp8 --approx,17.18,21.79,1.27,2026-12-27,3d263bf5
 RTX 4070 Ti,OpenDDE,400,8-bit,--fp8,17.08,21.79,1.28,2026-12-27,3d263bf5
@@ -552,25 +550,19 @@ RTX 3090,OpenBind-0,400,16-bit,--no-fp8 --approx,6.77,7.87,1.16,2026-12-28,3d263
 RTX 3090,OpenBind-0,400,8-bit,--fp8,5.53,7.87,1.42,2026-12-28,3d263bf5
 RTX 3090,OpenBind-0,400,8-bit,--fp8 --approx,5.51,7.87,1.43,2026-12-28,3d263bf5
 RTX 3090,OpenBind-0,1000,16-bit,--no-fp8,37.18,42.64,1.15,2026-12-28,3d263bf5
-RTX 3090,OpenBind-0,1000,16-bit,--no-fp8 --approx,32.89,42.64,1.30,2026-12-28,3d263bf5
 RTX 3090,OpenBind-0,1000,8-bit,--fp8,33.31,42.64,1.28,2026-12-28,3d263bf5
-RTX 3090,OpenBind-0,1000,8-bit,--fp8 --approx,28.97,42.64,1.47,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,400,16-bit,--no-fp8,8.81,9.93,1.13,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,400,16-bit,--no-fp8 --approx,8.76,9.93,1.13,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,400,8-bit,--fp8,7.01,9.93,1.42,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,400,8-bit,--fp8 --approx,7.00,9.93,1.42,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,1000,16-bit,--no-fp8,48.25,53.58,1.11,2026-12-28,3d263bf5
-RTX 3090,Boltz-2,1000,16-bit,--no-fp8 --approx,42.20,53.58,1.27,2026-12-28,3d263bf5
 RTX 3090,Boltz-2,1000,8-bit,--fp8,42.71,53.58,1.25,2026-12-28,3d263bf5
-RTX 3090,Boltz-2,1000,8-bit,--fp8 --approx,36.78,53.58,1.46,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,400,16-bit,--no-fp8,4.55,5.50,1.21,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,400,16-bit,--no-fp8 --approx,4.53,5.50,1.21,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,400,8-bit,--fp8,4.25,5.50,1.29,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,400,8-bit,--fp8 --approx,4.27,5.50,1.29,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,1000,16-bit,--no-fp8,34.12,37.35,1.09,2026-12-28,3d263bf5
-RTX 3090,RosettaFold3,1000,16-bit,--no-fp8 --approx,34.20,37.35,1.09,2026-12-28,3d263bf5
 RTX 3090,RosettaFold3,1000,8-bit,--fp8,32.13,37.35,1.16,2026-12-28,3d263bf5
-RTX 3090,RosettaFold3,1000,8-bit,--fp8 --approx,32.13,37.35,1.16,2026-12-28,3d263bf5
 RTX 3090,Chai-1,400,16-bit,--no-fp8,11.52,13.20,1.15,2026-12-28,3d263bf5
 RTX 3090,Chai-1,400,16-bit,--no-fp8 --approx,11.49,13.20,1.15,2026-12-28,3d263bf5
 RTX 3090,Chai-1,400,8-bit,--fp8,10.50,13.20,1.26,2026-12-28,3d263bf5
@@ -584,9 +576,7 @@ RTX 3090,Protenix-2,400,16-bit,--no-fp8 --approx,11.35,14.67,1.29,2026-12-28,3d2
 RTX 3090,Protenix-2,400,8-bit,--fp8,9.44,14.67,1.55,2026-12-28,3d263bf5
 RTX 3090,Protenix-2,400,8-bit,--fp8 --approx,9.19,14.67,1.60,2026-12-28,3d263bf5
 RTX 3090,Protenix-2,1000,16-bit,--no-fp8,72.98,98.55,1.35,2026-12-28,3d263bf5
-RTX 3090,Protenix-2,1000,16-bit,--no-fp8 --approx,71.03,98.55,1.39,2026-12-28,3d263bf5
 RTX 3090,Protenix-2,1000,8-bit,--fp8,64.59,98.55,1.53,2026-12-28,3d263bf5
-RTX 3090,Protenix-2,1000,8-bit,--fp8 --approx,62.28,98.55,1.58,2026-12-28,3d263bf5
 RTX 3090,OpenDDE,400,16-bit,--no-fp8,23.24,29.25,1.26,2026-12-28,3d263bf5
 RTX 3090,OpenDDE,400,16-bit,--no-fp8 --approx,22.56,29.25,1.30,2026-12-28,3d263bf5
 RTX 3090,OpenDDE,400,8-bit,--fp8,14.54,29.25,2.01,2026-12-28,3d263bf5
@@ -608,25 +598,19 @@ A30,OpenBind-0,400,16-bit,--no-fp8 --approx,5.94,7.36,1.24,2026-12-28,7dc7a54c
 A30,OpenBind-0,400,8-bit,--fp8,5.36,7.36,1.37,2026-12-28,7dc7a54c
 A30,OpenBind-0,400,8-bit,--fp8 --approx,5.41,7.36,1.36,2026-12-28,7dc7a54c
 A30,OpenBind-0,1000,16-bit,--no-fp8,33.93,41.15,1.21,2026-12-28,7dc7a54c
-A30,OpenBind-0,1000,16-bit,--no-fp8 --approx,34.33,41.15,1.20,2026-12-28,7dc7a54c
 A30,OpenBind-0,1000,8-bit,--fp8,32.46,41.15,1.27,2026-12-28,7dc7a54c
-A30,OpenBind-0,1000,8-bit,--fp8 --approx,32.71,41.15,1.26,2026-12-28,7dc7a54c
 A30,Boltz-2,400,16-bit,--no-fp8,7.53,8.61,1.14,2026-12-28,7dc7a54c
 A30,Boltz-2,400,16-bit,--no-fp8 --approx,7.50,8.61,1.15,2026-12-28,7dc7a54c
 A30,Boltz-2,400,8-bit,--fp8,6.72,8.61,1.28,2026-12-28,7dc7a54c
 A30,Boltz-2,400,8-bit,--fp8 --approx,6.82,8.61,1.26,2026-12-28,7dc7a54c
 A30,Boltz-2,1000,16-bit,--no-fp8,43.63,50.05,1.15,2026-12-28,7dc7a54c
-A30,Boltz-2,1000,16-bit,--no-fp8 --approx,43.54,50.05,1.15,2026-12-28,7dc7a54c
 A30,Boltz-2,1000,8-bit,--fp8,41.15,50.05,1.22,2026-12-28,7dc7a54c
-A30,Boltz-2,1000,8-bit,--fp8 --approx,41.28,50.05,1.21,2026-12-28,7dc7a54c
 A30,RosettaFold3,400,16-bit,--no-fp8,4.12,5.19,1.26,2026-12-28,7dc7a54c
 A30,RosettaFold3,400,16-bit,--no-fp8 --approx,4.19,5.19,1.24,2026-12-28,7dc7a54c
 A30,RosettaFold3,400,8-bit,--fp8,4.09,5.19,1.27,2026-12-28,7dc7a54c
 A30,RosettaFold3,400,8-bit,--fp8 --approx,4.04,5.19,1.28,2026-12-28,7dc7a54c
 A30,RosettaFold3,1000,16-bit,--no-fp8,31.15,36.16,1.16,2026-12-28,7dc7a54c
-A30,RosettaFold3,1000,16-bit,--no-fp8 --approx,30.81,36.16,1.17,2026-12-28,7dc7a54c
 A30,RosettaFold3,1000,8-bit,--fp8,30.70,36.16,1.18,2026-12-28,7dc7a54c
-A30,RosettaFold3,1000,8-bit,--fp8 --approx,30.22,36.16,1.20,2026-12-28,7dc7a54c
 A30,Chai-1,400,16-bit,--no-fp8,9.76,11.70,1.20,2026-12-28,7dc7a54c
 A30,Chai-1,400,16-bit,--no-fp8 --approx,9.80,11.70,1.19,2026-12-28,7dc7a54c
 A30,Chai-1,400,8-bit,--fp8,8.84,11.70,1.32,2026-12-28,7dc7a54c
@@ -640,9 +624,7 @@ A30,Protenix-2,400,16-bit,--no-fp8 --approx,9.52,12.46,1.31,2026-12-28,7dc7a54c
 A30,Protenix-2,400,8-bit,--fp8,8.12,12.46,1.54,2026-12-28,7dc7a54c
 A30,Protenix-2,400,8-bit,--fp8 --approx,7.86,12.46,1.59,2026-12-28,7dc7a54c
 A30,Protenix-2,1000,16-bit,--no-fp8,64.25,82.49,1.28,2026-12-28,7dc7a54c
-A30,Protenix-2,1000,16-bit,--no-fp8 --approx,61.91,82.49,1.33,2026-12-28,7dc7a54c
 A30,Protenix-2,1000,8-bit,--fp8,57.28,82.49,1.44,2026-12-28,7dc7a54c
-A30,Protenix-2,1000,8-bit,--fp8 --approx,55.22,82.49,1.49,2026-12-28,7dc7a54c
 A30,OpenDDE,400,16-bit,--no-fp8,19.14,23.82,1.24,2026-12-28,7dc7a54c
 A30,OpenDDE,400,16-bit,--no-fp8 --approx,19.10,23.82,1.25,2026-12-28,7dc7a54c
 A30,OpenDDE,400,8-bit,--fp8,15.00,23.82,1.59,2026-12-28,7dc7a54c
@@ -672,25 +654,19 @@ RTX 5000 Ada,OpenBind-0,400,16-bit,--no-fp8 --approx,4.33,4.84,1.12,2026-12-27,2
 RTX 5000 Ada,OpenBind-0,400,8-bit,--fp8,3.65,4.84,1.32,2026-12-27,2afc7bb8
 RTX 5000 Ada,OpenBind-0,400,8-bit,--fp8 --approx,3.28,4.84,1.48,2026-12-27,2afc7bb8
 RTX 5000 Ada,OpenBind-0,1000,16-bit,--no-fp8,25.15,27.42,1.09,2026-12-27,2afc7bb8
-RTX 5000 Ada,OpenBind-0,1000,16-bit,--no-fp8 --approx,25.17,27.42,1.09,2026-12-27,2afc7bb8
 RTX 5000 Ada,OpenBind-0,1000,8-bit,--fp8,20.93,27.42,1.31,2026-12-27,2afc7bb8
-RTX 5000 Ada,OpenBind-0,1000,8-bit,--fp8 --approx,19.10,27.42,1.44,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,400,16-bit,--no-fp8,7.75,9.28,1.20,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,400,16-bit,--no-fp8 --approx,7.58,9.28,1.22,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,400,8-bit,--fp8,7.59,9.28,1.22,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,400,8-bit,--fp8 --approx,7.08,9.28,1.31,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,1000,16-bit,--no-fp8,48.65,61.29,1.26,2026-12-27,2afc7bb8
-RTX 5000 Ada,Protenix-2,1000,16-bit,--no-fp8 --approx,47.13,61.29,1.30,2026-12-27,2afc7bb8
 RTX 5000 Ada,Protenix-2,1000,8-bit,--fp8,46.95,61.29,1.31,2026-12-27,2afc7bb8
-RTX 5000 Ada,Protenix-2,1000,8-bit,--fp8 --approx,44.61,61.29,1.37,2026-12-27,2afc7bb8
 RTX 2000 Ada,OpenBind-0,400,16-bit,--no-fp8,14.93,16.96,1.14,2026-12-28,08fcb372
 RTX 2000 Ada,OpenBind-0,400,16-bit,--no-fp8 --approx,14.84,16.96,1.14,2026-12-28,08fcb372
 RTX 2000 Ada,OpenBind-0,400,8-bit,--fp8,13.96,16.96,1.21,2026-12-28,08fcb372
 RTX 2000 Ada,OpenBind-0,400,8-bit,--fp8 --approx,11.85,16.96,1.43,2026-12-28,08fcb372
 RTX 2000 Ada,OpenBind-0,1000,16-bit,--no-fp8,90.20,98.99,1.10,2026-12-28,08fcb372
-RTX 2000 Ada,OpenBind-0,1000,16-bit,--no-fp8 --approx,89.57,98.99,1.11,2026-12-28,08fcb372
 RTX 2000 Ada,OpenBind-0,1000,8-bit,--fp8,81.66,98.99,1.21,2026-12-28,08fcb372
-RTX 2000 Ada,OpenBind-0,1000,8-bit,--fp8 --approx,75.39,98.99,1.31,2026-12-28,08fcb372
 RTX 2000 Ada,Boltz-2,400,16-bit,--no-fp8,25.38,31.06,1.22,2026-12-28,08fcb372
 RTX 2000 Ada,Boltz-2,400,16-bit,--no-fp8 --approx,25.21,31.06,1.23,2026-12-28,08fcb372
 RTX 2000 Ada,Boltz-2,400,8-bit,--fp8,24.18,31.06,1.28,2026-12-28,08fcb372
@@ -700,9 +676,7 @@ RTX 2000 Ada,RosettaFold3,400,16-bit,--no-fp8 --approx,11.21,12.70,1.13,2026-12-
 RTX 2000 Ada,RosettaFold3,400,8-bit,--fp8,10.36,12.70,1.23,2026-12-28,08fcb372
 RTX 2000 Ada,RosettaFold3,400,8-bit,--fp8 --approx,10.08,12.70,1.26,2026-12-28,08fcb372
 RTX 2000 Ada,RosettaFold3,1000,16-bit,--no-fp8,82.80,87.52,1.06,2026-12-28,08fcb372
-RTX 2000 Ada,RosettaFold3,1000,16-bit,--no-fp8 --approx,82.58,87.52,1.06,2026-12-28,08fcb372
 RTX 2000 Ada,RosettaFold3,1000,8-bit,--fp8,73.35,87.52,1.19,2026-12-28,08fcb372
-RTX 2000 Ada,RosettaFold3,1000,8-bit,--fp8 --approx,72.50,87.52,1.21,2026-12-28,08fcb372
 RTX 2000 Ada,Chai-1,400,16-bit,--no-fp8,31.55,47.41,1.50,2026-12-28,08fcb372
 RTX 2000 Ada,Chai-1,400,16-bit,--no-fp8 --approx,31.62,47.41,1.50,2026-12-28,08fcb372
 RTX 2000 Ada,Chai-1,400,8-bit,--fp8,30.93,47.41,1.53,2026-12-28,08fcb372
@@ -716,9 +690,7 @@ RTX 2000 Ada,Protenix-2,400,16-bit,--no-fp8 --approx,27.35,35.64,1.30,2026-12-28
 RTX 2000 Ada,Protenix-2,400,8-bit,--fp8,27.49,35.64,1.30,2026-12-28,08fcb372
 RTX 2000 Ada,Protenix-2,400,8-bit,--fp8 --approx,25.09,35.64,1.42,2026-12-28,08fcb372
 RTX 2000 Ada,Protenix-2,1000,16-bit,--no-fp8,186.45,241.13,1.29,2026-12-28,08fcb372
-RTX 2000 Ada,Protenix-2,1000,16-bit,--no-fp8 --approx,181.60,241.13,1.33,2026-12-28,08fcb372
 RTX 2000 Ada,Protenix-2,1000,8-bit,--fp8,180.58,241.13,1.34,2026-12-28,08fcb372
-RTX 2000 Ada,Protenix-2,1000,8-bit,--fp8 --approx,170.98,241.13,1.41,2026-12-28,08fcb372
 RTX 2000 Ada,OpenDDE,400,16-bit,--no-fp8,52.73,64.78,1.23,2026-12-28,08fcb372
 RTX 2000 Ada,OpenDDE,400,16-bit,--no-fp8 --approx,51.03,64.78,1.27,2026-12-28,08fcb372
 RTX 2000 Ada,OpenDDE,400,8-bit,--fp8,51.33,64.78,1.26,2026-12-28,08fcb372
@@ -740,25 +712,19 @@ RTX A5000,OpenBind-0,400,16-bit,--no-fp8 --approx,7.05,8.21,1.16,2026-12-28,08fc
 RTX A5000,OpenBind-0,400,8-bit,--fp8,6.36,8.21,1.29,2026-12-28,08fcb372
 RTX A5000,OpenBind-0,400,8-bit,--fp8 --approx,6.35,8.21,1.29,2026-12-28,08fcb372
 RTX A5000,OpenBind-0,1000,16-bit,--no-fp8,42.19,49.30,1.17,2026-12-28,08fcb372
-RTX A5000,OpenBind-0,1000,16-bit,--no-fp8 --approx,36.66,49.30,1.34,2026-12-28,08fcb372
 RTX A5000,OpenBind-0,1000,8-bit,--fp8,39.54,49.30,1.25,2026-12-28,08fcb372
-RTX A5000,OpenBind-0,1000,8-bit,--fp8 --approx,34.16,49.30,1.44,2026-12-28,08fcb372
 RTX A5000,Boltz-2,400,16-bit,--no-fp8,11.89,14.23,1.20,2026-12-28,08fcb372
 RTX A5000,Boltz-2,400,16-bit,--no-fp8 --approx,11.85,14.23,1.20,2026-12-28,08fcb372
 RTX A5000,Boltz-2,400,8-bit,--fp8,10.79,14.23,1.32,2026-12-28,08fcb372
 RTX A5000,Boltz-2,400,8-bit,--fp8 --approx,10.77,14.23,1.32,2026-12-28,08fcb372
 RTX A5000,Boltz-2,1000,16-bit,--no-fp8,66.69,76.95,1.15,2026-12-28,08fcb372
-RTX A5000,Boltz-2,1000,16-bit,--no-fp8 --approx,59.07,76.95,1.30,2026-12-28,08fcb372
 RTX A5000,Boltz-2,1000,8-bit,--fp8,63.15,76.95,1.22,2026-12-28,08fcb372
-RTX A5000,Boltz-2,1000,8-bit,--fp8 --approx,55.68,76.95,1.38,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,400,16-bit,--no-fp8,5.20,6.09,1.17,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,400,16-bit,--no-fp8 --approx,5.20,6.09,1.17,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,400,8-bit,--fp8,5.01,6.09,1.22,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,400,8-bit,--fp8 --approx,5.01,6.09,1.22,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,1000,16-bit,--no-fp8,39.00,43.72,1.12,2026-12-28,08fcb372
-RTX A5000,RosettaFold3,1000,16-bit,--no-fp8 --approx,39.03,43.72,1.12,2026-12-28,08fcb372
 RTX A5000,RosettaFold3,1000,8-bit,--fp8,37.83,43.72,1.16,2026-12-28,08fcb372
-RTX A5000,RosettaFold3,1000,8-bit,--fp8 --approx,37.83,43.72,1.16,2026-12-28,08fcb372
 RTX A5000,Chai-1,400,16-bit,--no-fp8,14.06,21.08,1.50,2026-12-28,08fcb372
 RTX A5000,Chai-1,400,16-bit,--no-fp8 --approx,14.06,21.08,1.50,2026-12-28,08fcb372
 RTX A5000,Chai-1,400,8-bit,--fp8,13.37,21.08,1.58,2026-12-28,08fcb372
@@ -772,9 +738,7 @@ RTX A5000,Protenix-2,400,16-bit,--no-fp8 --approx,12.48,16.23,1.30,2026-12-28,08
 RTX A5000,Protenix-2,400,8-bit,--fp8,11.34,16.23,1.43,2026-12-28,08fcb372
 RTX A5000,Protenix-2,400,8-bit,--fp8 --approx,11.08,16.23,1.46,2026-12-28,08fcb372
 RTX A5000,Protenix-2,1000,16-bit,--no-fp8,83.42,108.83,1.30,2026-12-28,08fcb372
-RTX A5000,Protenix-2,1000,16-bit,--no-fp8 --approx,81.47,108.83,1.34,2026-12-28,08fcb372
 RTX A5000,Protenix-2,1000,8-bit,--fp8,76.65,108.83,1.42,2026-12-28,08fcb372
-RTX A5000,Protenix-2,1000,8-bit,--fp8 --approx,74.90,108.83,1.45,2026-12-28,08fcb372
 RTX A5000,OpenDDE,400,16-bit,--no-fp8,24.06,30.04,1.25,2026-12-28,08fcb372
 RTX A5000,OpenDDE,400,16-bit,--no-fp8 --approx,23.60,30.04,1.27,2026-12-28,08fcb372
 RTX A5000,OpenDDE,400,8-bit,--fp8,18.12,30.04,1.66,2026-12-28,08fcb372
@@ -796,9 +760,7 @@ RTX A4000,OpenBind-0,400,16-bit,--no-fp8 --approx,11.51,13.03,1.13,2026-12-27,08
 RTX A4000,OpenBind-0,400,8-bit,--fp8,10.38,13.03,1.26,2026-12-27,08fcb372
 RTX A4000,OpenBind-0,400,8-bit,--fp8 --approx,10.47,13.03,1.24,2026-12-27,08fcb372
 RTX A4000,OpenBind-0,1000,16-bit,--no-fp8,71.84,81.81,1.14,2026-12-27,08fcb372
-RTX A4000,OpenBind-0,1000,16-bit,--no-fp8 --approx,61.43,81.81,1.33,2026-12-27,08fcb372
 RTX A4000,OpenBind-0,1000,8-bit,--fp8,66.90,81.81,1.22,2026-12-27,08fcb372
-RTX A4000,OpenBind-0,1000,8-bit,--fp8 --approx,56.88,81.81,1.44,2026-12-27,08fcb372
 RTX A4000,Boltz-2,400,16-bit,--no-fp8,19.64,23.17,1.18,2026-12-27,08fcb372
 RTX A4000,Boltz-2,400,16-bit,--no-fp8 --approx,19.51,23.17,1.19,2026-12-27,08fcb372
 RTX A4000,Boltz-2,400,8-bit,--fp8,17.73,23.17,1.31,2026-12-27,08fcb372
@@ -808,9 +770,7 @@ RTX A4000,RosettaFold3,400,16-bit,--no-fp8 --approx,8.68,9.71,1.12,2026-12-27,08
 RTX A4000,RosettaFold3,400,8-bit,--fp8,8.35,9.71,1.16,2026-12-27,08fcb372
 RTX A4000,RosettaFold3,400,8-bit,--fp8 --approx,8.36,9.71,1.16,2026-12-27,08fcb372
 RTX A4000,RosettaFold3,1000,16-bit,--no-fp8,65.00,72.29,1.11,2026-12-27,08fcb372
-RTX A4000,RosettaFold3,1000,16-bit,--no-fp8 --approx,64.90,72.29,1.11,2026-12-27,08fcb372
 RTX A4000,RosettaFold3,1000,8-bit,--fp8,63.01,72.29,1.15,2026-12-27,08fcb372
-RTX A4000,RosettaFold3,1000,8-bit,--fp8 --approx,62.92,72.29,1.15,2026-12-27,08fcb372
 RTX A4000,Chai-1,400,16-bit,--no-fp8,22.92,34.42,1.50,2026-12-27,08fcb372
 RTX A4000,Chai-1,400,16-bit,--no-fp8 --approx,22.88,34.42,1.50,2026-12-27,08fcb372
 RTX A4000,Chai-1,400,8-bit,--fp8,21.63,34.42,1.59,2026-12-27,08fcb372
@@ -824,9 +784,7 @@ RTX A4000,Protenix-2,400,16-bit,--no-fp8 --approx,19.96,25.97,1.30,2026-12-27,08
 RTX A4000,Protenix-2,400,8-bit,--fp8,18.07,25.97,1.44,2026-12-27,08fcb372
 RTX A4000,Protenix-2,400,8-bit,--fp8 --approx,17.70,25.97,1.47,2026-12-27,08fcb372
 RTX A4000,Protenix-2,1000,16-bit,--no-fp8,141.05,178.54,1.27,2026-12-27,08fcb372
-RTX A4000,Protenix-2,1000,16-bit,--no-fp8 --approx,137.66,178.54,1.30,2026-12-27,08fcb372
 RTX A4000,Protenix-2,1000,8-bit,--fp8,126.19,178.54,1.41,2026-12-27,08fcb372
-RTX A4000,Protenix-2,1000,8-bit,--fp8 --approx,123.73,178.54,1.44,2026-12-27,08fcb372
 RTX A4000,OpenDDE,400,16-bit,--no-fp8,39.77,47.65,1.20,2026-12-27,08fcb372
 RTX A4000,OpenDDE,400,16-bit,--no-fp8 --approx,38.99,47.65,1.22,2026-12-27,08fcb372
 RTX A4000,OpenDDE,400,8-bit,--fp8,29.54,47.65,1.61,2026-12-27,08fcb372
@@ -844,14 +802,10 @@ A40,OpenBind-0,400,16-bit,--approx,5.87,7.13,1.21,2026-12-27,2afc7bb8
 A40,OpenBind-0,400,8-bit,--fp8,5.72,7.13,1.25,2026-12-27,2afc7bb8
 A40,OpenBind-0,400,8-bit,--fp8 --approx,5.68,7.13,1.26,2026-12-27,2afc7bb8
 A40,OpenBind-0,1000,16-bit,default,34.50,40.00,1.16,2026-12-27,2afc7bb8
-A40,OpenBind-0,1000,16-bit,--approx,34.48,40.00,1.16,2026-12-27,2afc7bb8
 A40,OpenBind-0,1000,8-bit,--fp8,33.26,40.00,1.20,2026-12-27,2afc7bb8
-A40,OpenBind-0,1000,8-bit,--fp8 --approx,33.45,40.00,1.20,2026-12-27,2afc7bb8
 A40,Protenix-2,400,16-bit,default,9.83,12.25,1.25,2026-12-27,2afc7bb8
 A40,Protenix-2,400,16-bit,--approx,9.53,12.25,1.29,2026-12-27,2afc7bb8
 A40,Protenix-2,400,8-bit,--fp8,9.07,12.25,1.35,2026-12-27,2afc7bb8
 A40,Protenix-2,400,8-bit,--fp8 --approx,8.81,12.25,1.39,2026-12-27,2afc7bb8
 A40,Protenix-2,1000,16-bit,default,63.58,78.69,1.24,2026-12-27,2afc7bb8
-A40,Protenix-2,1000,16-bit,--approx,61.88,78.69,1.27,2026-12-27,2afc7bb8
 A40,Protenix-2,1000,8-bit,--fp8,59.65,78.69,1.32,2026-12-27,2afc7bb8
-A40,Protenix-2,1000,8-bit,--fp8 --approx,58.19,78.69,1.35,2026-12-27,2afc7bb8

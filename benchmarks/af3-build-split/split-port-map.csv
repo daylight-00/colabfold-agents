@@ -1,0 +1,96 @@
+family,basename,warp_specializations,warp_text_bytes,warp_source,warp_objects,faster_b53_af3_source,faster_b53_af2_source,faster_b53_ef2_source,b53_ports_with_name,b53_af3_same_preprocessed_body,b53_af3_same_global_header_and_body,port_check
+16-bit stream,streamRows16_4x2K,144,6999168,af3/src/flash90_stream16.cuh:31,flash90_stream16_16_tu.cu flash90_stream16_32_tu.cu flash90_stream16_48_tu.cu flash90_stream16_64_tu.cu,af3/src/flash90_long.cu:173,af3/src/flash90_long.cu:173,,af2 af3,0,0,inspect source
+16-bit stream,streamRows16_4x3K,92,7042560,af3/src/flash90_stream16.cuh:667,flash90_stream16_16_tu.cu flash90_stream16_32_tu.cu flash90_stream16_48_tu.cu flash90_stream16_64_tu.cu,af3/src/flash90_long.cu:1480,af3/src/flash90_long.cu:1480,,af2 af3,0,0,inspect source
+16-bit stream,streamRows16_4x4K,375,36174976,af3/src/flash90_stream16.cuh:1549,flash90_stream16_16_tu.cu flash90_stream16_32_tu.cu flash90_stream16_48_tu.cu flash90_stream16_64_tu.cu,af3/src/flash90_4x4_16_tu.cu:133,af3/src/flash90_4x4_16_tu.cu:133,,af2 af3,0,0,inspect source
+8-bit stream,streamRows8_4x2K,144,5733888,af3/src/flash90_stream8.cuh:28,flash90_stream8_16_tu.cu flash90_stream8_32_tu.cu flash90_stream8_48_tu.cu flash90_stream8_64_tu.cu,af3/src/flash90_long.cu:775,af3/src/flash90_long.cu:775,,af2 af3,0,0,inspect source
+8-bit stream,streamRows8_4x3K,32,2470400,af3/src/flash90_stream8.cuh:523,flash90_stream8_16_tu.cu flash90_stream8_32_tu.cu flash90_stream8_48_tu.cu flash90_stream8_64_tu.cu,af3/src/flash90_long.cu:1884,af3/src/flash90_long.cu:1884,,af2 af3,0,0,inspect source
+8-bit stream,streamRows8_4x4K,434,35198464,af3/src/flash90_stream8.cuh:850,flash90_stream8_16_tu.cu flash90_stream8_32_tu.cu flash90_stream8_48_tu.cu flash90_stream8_64_tu.cu,af3/src/flash90_4x4_8_tu.cu:3124,af3/src/flash90_4x4_8_tu.cu:3124,,af2 af3,0,0,inspect source
+atom90,atomFfn90K,1,38912,ef2/src/atomffn90.cuh:324,atom90_tu.cu,,,ef2/src/atomffn90.cuh:332,ef2,,,search by role
+atom90,atomFfn90Ln2K,12,509696,af3/src/atomffn90ln.cuh:2379,atom90_tu.cu,af3/src/atomfq90.cuh:1946,,,af3,0,0,inspect source
+atom90,atomFfn90Ln2XK,1,46464,af3/src/atomffn90ln.cuh:4493,atom90_tu.cu,,,,,,,search by role
+atom90,atomFfn90LnK,16,749696,af3/src/atomffn90ln.cuh:945,atom90_tu.cu,af3/src/atomffn90ln.cuh:344 | af3/src/atomfq90.cuh:576,,,af3,0,0,multiple headers
+atom90,atomFfn90LnTK,10,418304,af3/src/atomffn90t.cuh:62,atom90_tu.cu,af3/src/atomffn90t.cuh:146,,,af3,0,0,inspect source
+atom90,atomFfnQkv90Ln2K,12,804992,af3/src/atomffn90ln.cuh:3691,atom90_tu.cu,af3/src/atomfq90.cuh:2729,,,af3,0,0,inspect source
+atom90,atomFfnQkv90LnK,2,131456,af3/src/atomffn90ln.cuh:1566,atom90_tu.cu,af3/src/atomfq90.cuh:1187,,,af3,0,0,inspect source
+atom90,atomQkv90K,1,38784,ef2/src/atomffn90.cuh:162,atom90_tu.cu,,,ef2/src/atomffn90.cuh:170,ef2,,,search by role
+atom90,atomQkv90Ln2K,17,630144,af3/src/atomffn90ln.cuh:2929,atom90_tu.cu,af3/src/atomffn90_2cta.cuh:55,,,af3,0,0,inspect source
+atom90,atomQkv90LnK,9,158080,af3/src/atomffn90ln.cuh:129,atom90_tu.cu,af3/src/atomffn90ln.cuh:136,,,af3,0,0,inspect source
+atom90,atomQkv90LnTK,7,104320,af3/src/atomffn90t.cuh:737,atom90_tu.cu,af3/src/atomffn90t.cuh:1003,,,af3,0,0,inspect source
+atom90,atomQkvSt90Ln2K,15,580480,af3/src/atomffn90ln.cuh:3292,atom90_tu.cu,af3/src/atomfq90.cuh:2387,,,af3,0,0,inspect source
+atom90,atomQkvSt90LnK,9,176768,af3/src/atomffn90ln.cuh:518,atom90_tu.cu,af3/src/atomfq90.cuh:149,,,af3,0,0,inspect source
+atom90,packAtomFfnE8K,1,1152,af3/src/atomffn90ln.cuh:2330,atom90_tu.cu,,,,,,,search by role
+atom90,packAtomFfnWAttUp3K,1,1280,af3/src/atomffn90ln.cuh:110,atom90_tu.cu,af3/src/atomffn90ln.cuh:107,,,af3,1,1,inspect source
+atom90,packAtomFfnWAttUpK,1,896,ef2/src/atomffn90.cuh:136,atom90_tu.cu,ef2/src/atomffn90.cuh:142,,ef2/src/atomffn90.cuh:142,af3 ef2,1,1,inspect source
+atom90,packAtomFfnWDnK,1,640,ef2/src/atomffn90.cuh:152,atom90_tu.cu,ef2/src/atomffn90.cuh:158,,ef2/src/atomffn90.cuh:158,af3 ef2,1,1,inspect source
+atom90,packAtomFfnWUp3K,1,1152,af3/src/atomffn90ln.cuh:4899,atom90_tu.cu,af3/src/atomffn90ln.cuh:859,,,af3,1,1,inspect source
+atom90,packAtomFfnWUpK,1,768,ef2/src/atomffn90.cuh:124,atom90_tu.cu,ef2/src/atomffn90.cuh:130,,ef2/src/atomffn90.cuh:130,af3 ef2,1,1,inspect source
+atom90,packAtomQkv4WK,1,896,af3/src/atomffn90ln.cuh:98,atom90_tu.cu,af3/src/atomffn90ln.cuh:95,,,af3,1,1,inspect source
+atom90,packAtomQkvWK,1,640,ef2/src/atomffn90.cuh:114,atom90_tu.cu,ef2/src/atomffn90.cuh:120,,ef2/src/atomffn90.cuh:120,af3 ef2,1,1,inspect source
+fused256,transitionUpK,70,1201920,af3/src/fused256_kernels.cuh:35,fused256_tu.cu,af3/src/fused256.cuh:73,af3/src/fused256.cuh:73,af3/src/fused256.cuh:73,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fused256,triIn256K,144,4635008,af3/src/fused256_kernels.cuh:491,fused256_tu.cu,af3/src/fused256.cuh:1094,af3/src/fused256.cuh:1094,af3/src/fused256.cuh:1094,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fused256,triInSK,12,209664,af3/src/fused256_kernels.cuh:740,fused256_tu.cu,af3/src/fused256.cuh:1483,af3/src/fused256.cuh:1483,af3/src/fused256.cuh:1483,af2 af3 bioemu2 ef2 msap rfd4p,1,1,inspect source
+fused256,triangleOutK,81,2785024,af3/src/fused256_kernels.cuh:224,fused256_tu.cu,af3/src/fused256.cuh:428,af3/src/fused256.cuh:428,af3/src/fused256.cuh:428,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtransition,fusedTransitionK,18,373376,af3/src/fusedtransition_kernels.cuh:17,fusedtransition_tu.cu,af3/src/fusedtransition.cuh:356,af3/src/fusedtransition.cuh:356,af3/src/fusedtransition.cuh:356,af2 af3 bioemu2 ef2 msap,0,0,inspect source
+fusedtransition,fusedTransitionSK,3,69376,af3/src/fusedtransition_kernels.cuh:249,fusedtransition_tu.cu,af3/src/fusedtransition.cuh:868,af3/src/fusedtransition.cuh:868,af3/src/fusedtransition.cuh:868,af2 af3 bioemu2 ef2 msap,1,1,inspect source
+fusedtransition,fusedTransitionSplitK,1,28800,af3/src/fusedtransition_kernels.cuh:392,fusedtransition_tu.cu,af3/src/fusedtransition.cuh:1026,af3/src/fusedtransition.cuh:1026,af3/src/fusedtransition.cuh:1026,af2 af3 bioemu2 ef2 msap,0,0,inspect source
+fusedtriangle,gridInK,15,994816,af3/src/fusedtriangle_kernels.cuh:633,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:1379,af3/src/fusedtriangle.cuh:1379,af3/src/fusedtriangle.cuh:1379,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,gridInSK,6,169216,af3/src/fusedtriangle_kernels.cuh:1221,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:2456,af3/src/fusedtriangle.cuh:2456,af3/src/fusedtriangle.cuh:2456,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,gridOutK,12,315648,af3/src/fusedtriangle_kernels.cuh:936,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:1955,af3/src/fusedtriangle.cuh:1955,af3/src/fusedtriangle.cuh:1955,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,gridOutPK,3,80000,af3/src/fusedtriangle_kernels.cuh:1096,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:2168,af3/src/fusedtriangle.cuh:2168,af3/src/fusedtriangle.cuh:2168,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,gridOutSK,3,46592,af3/src/fusedtriangle_kernels.cuh:1364,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:2604,af3/src/fusedtriangle.cuh:2604,af3/src/fusedtriangle.cuh:2604,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,lnHeadsK,3,43776,af3/src/fusedtriangle_kernels.cuh:555,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:1201,af3/src/fusedtriangle.cuh:1201,af3/src/fusedtriangle.cuh:1201,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,tileColumnsK,1,3200,af3/src/fusedtriangle_kernels.cuh:12,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:262,af3/src/fusedtriangle.cuh:262,af3/src/fusedtriangle.cuh:262,af2 af3 bioemu2 ef2 msap rfd4p,1,1,inspect source
+fusedtriangle,tileTriIn3K,1,4480,af3/src/fusedtriangle_kernels.cuh:28,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:323,af3/src/fusedtriangle.cuh:323,af3/src/fusedtriangle.cuh:323,af2 af3 bioemu2 ef2 msap rfd4p,1,1,inspect source
+fusedtriangle,tileTriInK,1,4224,af3/src/fusedtriangle_kernels.cuh:19,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:287,af3/src/fusedtriangle.cuh:287,af3/src/fusedtriangle.cuh:287,af2 af3 bioemu2 ef2 msap rfd4p,1,1,inspect source
+fusedtriangle,triInK,6,138368,af3/src/fusedtriangle_kernels.cuh:45,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:452,af3/src/fusedtriangle.cuh:452,af3/src/fusedtriangle.cuh:452,af2 af3 bioemu2 ef2 msap rfd4p,1,0,inspect source
+fusedtriangle,triOutK,6,130688,af3/src/fusedtriangle_kernels.cuh:190,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:670,af3/src/fusedtriangle.cuh:670,af3/src/fusedtriangle.cuh:670,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,triOutPK,6,198400,af3/src/fusedtriangle_kernels.cuh:273,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:759,af3/src/fusedtriangle.cuh:759,af3/src/fusedtriangle.cuh:759,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+fusedtriangle,triOutSK,3,68736,af3/src/fusedtriangle_kernels.cuh:427,fusedtriangle_tu.cu,af3/src/fusedtriangle.cuh:969,af3/src/fusedtriangle.cuh:969,af3/src/fusedtriangle.cuh:969,af2 af3 bioemu2 ef2 msap rfd4p,1,1,inspect source
+goutggin90,foldZeroSumRowsK,1,2176,af3/src/goutggin90_kernels.cuh:2228,goutggin90_tu.cu,af3/src/gout90.cuh:837,af3/src/gout90.cuh:837,af3/src/gout90.cuh:837,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+goutggin90,goutgGin90K,65,4872576,af3/src/goutggin90_kernels.cuh:139,goutggin90_tu.cu,af3/src/goutggin90.cuh:339,af3/src/goutggin90.cuh:339,af3/src/goutggin90.cuh:339,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+other triangle attention,flash90K,511,17125504,af3/src/flash90_core.cuh:27,flash90_core0_tu.cu flash90_core1_tu.cu flash90_core2_tu.cu,af3/src/flash90_kern.cuh:761,af3/src/flash90_kern.cuh:761,af3/src/flash90_kern.cuh:761,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+other triangle attention,flash90K_q6Fold,2,112640,af3/src/flash90_core.cuh:1613,flash90_core2_tu.cu,af3/src/flash90_keepkv_tu.cu:1657,af3/src/flash90_keepkv_tu.cu:1657,,af2 af3,0,0,inspect source
+other triangle attention,streamRows16_D16_4x2K,20,711040,af3/src/flash90_core.cuh:2248,flash90_core0_tu.cu flash90_core1_tu.cu flash90_core2_tu.cu,af3/src/flash90.cuh:863,af3/src/flash90.cuh:863,af3/src/flash90.cuh:863,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+other triangle attention,streamRows16_D16_4x4K,4,375296,af3/src/flash90_core.cuh:2593,flash90_core0_tu.cu flash90_core1_tu.cu flash90_core2_tu.cu,af3/src/flash90.cuh:1168,af3/src/flash90.cuh:1168,af3/src/flash90.cuh:1168,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90K,36,1067264,af3/src/tok90_kernels.cuh:107,tok90_1_tu.cu,af3/src/tok90.cuh:682,af3/src/tok90.cuh:682,af3/src/tok90.cuh:682,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R2SingleK,34,869248,af3/src/tok90_kernels.cuh:741,tok90_3_tu.cu,af3/src/tok90.cuh:1402,af3/src/tok90.cuh:1402,af3/src/tok90.cuh:1402,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R3FullK,4,105984,af3/src/tok90_kernels.cuh:2804,tok90_3_tu.cu,af3/src/tok90.cuh:2289,af3/src/tok90.cuh:2289,af3/src/tok90.cuh:2289,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R3FullW128K,2,64640,af3/src/tok90_kernels.cuh:3070,tok90_0_tu.cu,,,,,,,search by role
+token attention,tok90R3OneWaveK,18,539264,af3/src/tok90_kernels.cuh:1202,tok90_0_tu.cu,af3/src/tok90.cuh:1767,af3/src/tok90.cuh:1767,af3/src/tok90.cuh:1767,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R3_pv8tK,2,56320,af3/src/tok90_kernels.cuh:7958,tok90_2_tu.cu,,,,,,,search by role
+token attention,tok90R400_128E8K,4,194688,af3/src/tok90_kernels.cuh:2449,tok90_3_tu.cu,,,,,,,search by role
+token attention,tok90R400_128ctaB8K,1,54016,af3/src/tok90_kernels.cuh:2183,tok90_1_tu.cu,,,,,,,search by role
+token attention,tok90R400_128ctaK,1,49920,af3/src/tok90_kernels.cuh:1900,tok90_0_tu.cu,af3/src/tok90r400.cuh:138,af3/src/tok90r400.cuh:138,af3/src/tok90r400.cuh:138,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R4OneWaveK,6,198400,af3/src/tok90_kernels.cuh:3326,tok90_2_tu.cu,af3/src/tok90.cuh:2613,af3/src/tok90.cuh:2613,af3/src/tok90.cuh:2613,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90R4_128E8K,4,129792,af3/src/tok90_kernels.cuh:4299,tok90_2_tu.cu,,,,,,,search by role
+token attention,tok90R4_128ctaK,22,858752,af3/src/tok90_kernels.cuh:3709,tok90_0_tu.cu,,,,,,,search by role
+token attention,tok90_2x2K,48,2279936,af3/src/tok90_kernels.cuh:4651,tok90_2_tu.cu,af3/src/tok90.cuh:3509,af3/src/tok90.cuh:3509,af3/src/tok90.cuh:3509,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90_5s2qK,48,3276416,af3/src/tok90_kernels.cuh:8238,tok90_1_tu.cu,af3/src/tok90.cuh:6447,af3/src/tok90.cuh:6447,,af2 af3,0,0,inspect source
+token attention,tok90_5s3qK,12,854912,af3/src/tok90_kernels.cuh:9886,tok90_2_tu.cu,af3/src/tok90.cuh:6930,af3/src/tok90.cuh:6930,,af2 af3,0,0,inspect source
+token attention,tok90_5s3q_pv8tK,54,3664512,af3/src/tok90_kernels.cuh:9150,tok90_0_tu.cu,af3/src/tok90.cuh:8888 | af3/src/tokw8.cuh:740,af3/src/tok90.cuh:8888,,af2 af3,0,0,multiple headers
+token attention,tok90_5wgK,32,856576,af3/src/tok90_kernels.cuh:5129,tok90_1_tu.cu,af3/src/tok90.cuh:4092,af3/src/tok90.cuh:4092,af3/src/tok90.cuh:4092,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90_5wg_pv8tK,20,466944,af3/src/tok90_kernels.cuh:6900,tok90_1_tu.cu,,,,,,,search by role
+token attention,tok90_6wg2qK,12,850688,af3/src/tok90_kernels.cuh:10382,tok90_3_tu.cu,,,,,,,search by role
+token attention,tok90_6wg2q_pv8tK,36,2231168,af3/src/tok90_kernels.cuh:10937,tok90_3_tu.cu,af3/src/tokw8.cuh:1571,,,af3,0,0,inspect source
+token attention,tok90_6wgK,32,1383936,af3/src/tok90_kernels.cuh:5551,tok90_3_tu.cu,af3/src/tok90.cuh:4452,af3/src/tok90.cuh:4452,af3/src/tok90.cuh:4452,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90_6wg_pv8tK,16,559488,af3/src/tok90_kernels.cuh:6564,tok90_0_tu.cu,af3/src/tok90.cuh:7447,af3/src/tok90.cuh:7447,,af2 af3,0,0,inspect source
+token attention,tok90_7wg600K,36,1232640,af3/src/tok90_kernels.cuh:6063,tok90_2_tu.cu,af3/src/tok90.cuh:4922,af3/src/tok90.cuh:4922,af3/src/tok90.cuh:4922,af2 af3 bioemu2 ef2 msap plm rfd4p,0,0,inspect source
+token attention,tok90_7wg600_pv8tK,28,952960,af3/src/tok90_kernels.cuh:7484,tok90_2_tu.cu,af3/src/tokw8.cuh:263,,,af3,0,0,inspect source
+token attention,tok90_spMaskK,1,19968,af3/src/tok90_kernels.cuh:7181,tok90_3_tu.cu,,,,,,,search by role
+token attention,tok90_spMaskOptK,2,57344,af3/src/tok90_kernels.cuh:7298,tok90_3_tu.cu,,,,,,,search by role
+tout90,foldLnK,1,1792,af3/src/tout90_kernels.cuh:168,tout90_tu.cu,af3/src/tout90.cuh:229,af3/src/tout90.cuh:229,af3/src/tout90.cuh:229,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,tout90K,1,30464,af3/src/tout90_kernels.cuh:29,tout90_tu.cu,af3/src/tout90.cuh:46,af3/src/tout90.cuh:46,af3/src/tout90.cuh:46,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,toutAbsMaxK,1,896,af3/src/tout90_kernels.cuh:579,tout90_tu.cu,,,,,,,search by role
+tout90,toutGin90K,115,8803712,af3/src/tout90_kernels.cuh:1899,tout90_tu.cu,af3/src/tout90.cuh:1017,af3/src/tout90.cuh:1017,af3/src/tout90.cuh:1017,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,toutGinBoth90K_16_3WG,12,925312,af3/src/tout90_kernels.cuh:1045,tout90_tu.cu,,,,,,,search by role
+tout90,toutPackE8K,1,1152,af3/src/tout90_kernels.cuh:574,tout90_tu.cu,,,,,,,search by role
+tout90,toutg90K,3,98304,af3/src/tout90_kernels.cuh:587,tout90_tu.cu,af3/src/tout90.cuh:286,af3/src/tout90.cuh:286,af3/src/tout90.cuh:286,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,toutg90Pb8K,4,120320,af3/src/tout90_kernels.cuh:6614,tout90_tu.cu,,,,,,,search by role
+tout90,toutgTin90K16,2,137600,af3/src/tout90_kernels.cuh:4473,tout90_tu.cu,af3/src/tout90.cuh:2801,af3/src/tout90.cuh:2801,af3/src/tout90.cuh:2801,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,toutgTin90K16_3WG,5,276352,af3/src/tout90_kernels.cuh:4919,tout90_tu.cu,af3/src/toutgtin3wg.cuh:83,af3/src/toutgtin3wg.cuh:83,,af2 af3,0,0,inspect source
+tout90,toutgTin90K16_3WgPb8,4,228224,af3/src/tout90_kernels.cuh:5379,tout90_tu.cu,,,,,,,search by role
+tout90,toutgTin90K8,3,128512,af3/src/tout90_kernels.cuh:5802,tout90_tu.cu,af3/src/tout90.cuh:3980,af3/src/tout90.cuh:3980,af3/src/tout90.cuh:3980,af2 af3 bioemu2 ef2 msap rfd4p,0,0,inspect source
+tout90,toutgTin90K8H,7,296832,af3/src/tout90_kernels.cuh:6186,tout90_tu.cu,af3/src/touttin90h.cuh:143,af3/src/touttin90h.cuh:143,,af2 af3,0,0,inspect source
+triingemm,lnPlaneK,54,169472,af3/src/triingemm_kernels.cuh:26,triingemm_tu.cu,af3/src/triingemm.cuh:63,af3/src/triingemm.cuh:63,af3/src/triingemm.cuh:63,af2 af3 ef2 rfd4p,0,0,inspect source
+triingemm,triInGemmK,28,1185920,af3/src/triingemm_kernels.cuh:108,triingemm_tu.cu,af3/src/triingemm.cuh:422,af3/src/triingemm.cuh:422,af3/src/triingemm.cuh:422,af2 af3 ef2 rfd4p,0,0,inspect source
+triingemm,triInGemmPackK,1,3200,af3/src/triingemm_kernels.cuh:202,triingemm_tu.cu,af3/src/triingemm.cuh:589,af3/src/triingemm.cuh:589,af3/src/triingemm.cuh:589,af2 af3 ef2 rfd4p,1,1,inspect source

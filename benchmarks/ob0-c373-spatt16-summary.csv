@@ -1,0 +1,5 @@
+selection,control,candidate,targets,interfaces,seeds,poses_per_arm,change,lower_95,upper_95,se_across_seeds,control_mean,control_acceptable_share,control_interchain,control_intrachain,candidate_mean,candidate_acceptable_share,candidate_interchain,candidate_intrachain
+all_five,16bit_dense,16bit_spatt_OWN3,23,45,12,1380,-0.00258890,-0.02050914,0.01364841,0.00400670,0.33506204,0.48152174,111,9,0.33247314,0.47898551,128,11
+all_five,16bit_spatt,16bit_spatt_OWN3,23,45,12,1380,-0.00172831,-0.01258154,0.00758579,0.00333190,0.33420145,0.47255435,130,10,0.33247314,0.47898551,128,11
+rank_selected,16bit_dense,16bit_spatt_OWN3,23,45,12,276,0.00353042,-0.01655652,0.02160553,0.00558416,0.32818453,0.47916667,18,0,0.33171495,0.47327899,26,1
+rank_selected,16bit_spatt,16bit_spatt_OWN3,23,45,12,276,0.00199828,-0.01119155,0.01361036,0.00584594,0.32971667,0.45652174,28,1,0.33171495,0.47327899,26,1

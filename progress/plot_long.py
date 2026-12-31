@@ -12,6 +12,7 @@ INK, SOFT, GRID = "#10263f", "#4a5b70", "#e3e9ef"
 MODES = [("stock", "#9aa7b4", "December 8 stock (28175e1d)"), ("16-bit", "#007085", "faster, 16-bit"), ("8-bit", "#b3224f", "faster, 8-bit")]
 last = {}
 for r in csv.DictReader(open(os.path.join(HERE, "long-inputs.csv"))):
+    if r["attention"] == "sparse": continue
     k = (r["model"], int(r["tokens"]), r["mode"])
     if k not in last or r["measured"] >= last[k]["measured"]: last[k] = r
 sec = lambda *k: float(last[k]["seconds"]) if k in last and last[k]["seconds"] else None
@@ -46,7 +47,7 @@ for ax, m in zip(axes[0], models):
     for s in ax.spines.values(): s.set_visible(False)
     ax.axvline(0, color="#b7c3cf", lw=1.2, zorder=3)
 fig.text(0.02, 1 - 0.30 / H, "Long inputs: seconds per prediction", fontsize=20, fontweight="bold", va="center")
-fig.text(0.02, 1 - 0.66 / H, "One warm prediction on H100 SXM (80 GB), 10 recycles, five samples. Bold is the speedup over stock at the same length.", fontsize=11.5, color=SOFT, va="center")
+fig.text(0.02, 1 - 0.66 / H, "One warm prediction on H100 SXM (80 GB), dense attention, 10 recycles, five samples. Bold is the speedup over stock at the same length.", fontsize=11.5, color=SOFT, va="center")
 fig.text(0.985, 1 - 0.30 / H, f"{new['measured'][:10]}, {builds}", fontsize=11.5, color=SOFT, ha="right", va="center")
 if notes: fig.text(0.985, 1 - 0.92 / H, " ".join(notes), fontsize=11.5, color=SOFT, ha="right", va="center")
 fig.legend(handles=[Patch(color=h, label=l) for _, h, l in MODES], loc="lower center", bbox_to_anchor=(0.5, 0.02 / H), ncol=3, frameon=False, fontsize=11.5)

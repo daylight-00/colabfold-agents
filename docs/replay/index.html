@@ -26,16 +26,17 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #key .in{background:none;border:2.5px solid var(--house)}
 #side{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel)}
-#order{margin:0;padding:8px 18px;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);flex:none}
+#order{margin:0;padding:0 18px;height:48px;line-height:47px;box-sizing:border-box;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#order b{color:var(--ink);font-size:22px;margin-right:6px}
 #newer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:auto;min-height:40px;padding:8px 16px;font-size:14px;white-space:nowrap;background:var(--ink);color:var(--bg);box-shadow:0 2px 10px #0004}#newer[hidden]{display:none}
 #feed{flex:1;min-height:0;display:flex;flex-direction:column;overflow-anchor:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
 #feed li{flex:none}#feed li:first-child{margin-top:auto}
 @media(prefers-reduced-motion:no-preference){#feed .new{animation:new 1.6s ease-out}@keyframes new{from{background:color-mix(in srgb,var(--c) 22%,transparent)}}}
-#feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+#feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}#feed li:first-child>*{border-top:0}
 #feed a:hover{background:var(--bg)}
 #feed time{float:right;margin-left:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 #feed b{display:block;font-weight:700;overflow-wrap:anywhere}
 #feed b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
+#feed .more>*{position:relative;border-top:0;padding-top:0}#feed .more b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #feed .in b::before{background:none;border:2.5px solid var(--c)}#feed small{font-size:13px;font-weight:400;color:var(--soft)}
 #feed span{display:block;overflow-wrap:anywhere;font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #bar{grid-column:1/-1;display:flex;gap:24px;padding:12px 20px 10px;border-top:1px solid var(--line)}
@@ -47,17 +48,33 @@ button:disabled{opacity:.35;cursor:default}
 #rate{display:flex;align-items:center}#rate button{width:44px;padding:0;font-size:22px;flex:none}
 #pace{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 :focus-visible{outline:3px solid var(--house);outline-offset:2px}
-figure{flex:1;margin:0}
+figure{flex:1;margin:0;min-width:0}
 #track{position:relative;height:clamp(130px,24vh,220px);cursor:ew-resize;touch-action:pan-y;user-select:none}
 #plot{position:absolute;inset:0;width:100%;height:100%}
 #seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 #track:focus-within{outline:3px solid var(--house);outline-offset:2px;border-radius:4px}
-#tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
+/* which progress the bottom part shows */
+#head{display:flex;align-items:center;gap:6px 16px;margin-bottom:8px;min-width:0}#pick{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}#pick button{border:0;border-radius:0;min-height:30px;padding:0 12px;background:none;color:var(--soft)}#pick button+button{border-left:1px solid var(--line)}#pick [aria-pressed=true]{background:var(--ink);color:var(--bg)}#pick button:focus-visible{outline-offset:-3px}
+#head p{margin:0;min-width:0;height:18px;line-height:18px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}#head p b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+/* the tracker for `faster`: a lamp for each model on each GPU, lit once it was timed and brighter the faster it got */
+#map{--lamp:light-dark(#dba321,#ffc940);position:relative;display:none;font-size:11px;line-height:1}#news{color:var(--ink);font-weight:600;transition:opacity .5s}
+#map table{border-collapse:separate;border-spacing:2px;table-layout:fixed;width:100%}#map th{font-weight:500;color:var(--soft);padding:0;overflow:hidden;white-space:nowrap}#map tbody th{text-align:right;padding-right:6px;text-overflow:ellipsis;line-height:var(--cell);font-size:min(12px,var(--cell) + 1px)}#map thead th{font-size:clamp(10px,.8vw,11px);line-height:12px;vertical-align:bottom;padding-bottom:3px;transition:color .5s}#map thead .got{color:var(--ink)}#map thead .fresh{color:light-dark(#8f6200,#ffc940);font-weight:700}#map .corner{width:92px}
+#map td{padding:0;height:var(--cell);border-radius:2px;text-align:center;font-size:11px;line-height:var(--cell);font-variant-numeric:tabular-nums;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .8s}#map .lit{background:color-mix(in srgb,var(--lamp) var(--v),var(--panel));box-shadow:none}#map .high{color:light-dark(#131a22,#11161d);font-weight:600}
+@media(prefers-reduced-motion:no-preference){#map .flash{animation:flash 1.4s ease-out}@keyframes flash{from{box-shadow:0 0 0 3px var(--lamp),0 0 14px 3px var(--lamp)}}}
+[data-show=models] #map{display:block;margin-bottom:8px;--cell:clamp(11px,1.9vh,17px)}[data-show=models] #head p{display:block}[data-show=models] #track{height:76px}
+@media(max-width:1100px){[data-show=models] #map td i{display:none}}
+#map i{font-style:normal}#lamp{position:absolute;z-index:2;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
+#tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%;white-space:pre-line}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
-#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}
-#when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:6px 16px}
+#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}[data-show=models] #track{height:62px}#head{flex-wrap:wrap}#pick,#head p{flex:1 0 100%}#pick button{flex:1;min-height:34px;height:34px}[data-show=models] #map{--cell:12px;margin-bottom:4px}#map .corner{width:74px}#map table{border-spacing:1px}#map thead{display:none}#head.telling :is(#lamps,#lampsay){display:none}#map tbody th{font-size:11px}
+#when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:0 16px;height:40px;line-height:39px}#order b{font-size:19px}
 }
+/* the chat and the chart can each be put away, so that the graph gets the room; a slim row with the controls and a timeline always stays */
+#panels{display:flex;gap:8px}[data-chat=off] #side{display:none}[data-chat=off]{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+[data-chart=off] #head,[data-chart=off] #map{display:none}[data-chart=off] #bar{align-items:center;padding:8px 20px}[data-chart=off] #track{height:36px}
+@media(min-width:641px){[data-chart=off] #ctl{flex-direction:row;width:auto}[data-chart=off] #play{width:92px}[data-chart=off] #who{width:170px}[data-chart=off] #rate{width:190px}}
+@media(max-width:640px){#panels{gap:6px;margin-top:9px}#top button{min-height:34px;padding:4px 10px}[data-chart=off] #bar{align-items:stretch;padding:4px 16px 8px}[data-chart=off] #track{height:32px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #box{border:0;padding:0;margin:0 0 0 auto;width:min(780px,100%);height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);flex-direction:column}#box[open]{display:flex}#box::backdrop{background:rgb(0 0 0/.45)}
 #box header{display:flex;gap:12px;align-items:flex-start;padding:16px 24px;border-bottom:1px solid var(--line)}#box header div{flex:1;min-width:0}#box header button{flex:none}
@@ -77,18 +94,20 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <main id="stage">
   <canvas id="net" role="img" aria-label="Network of agents with messages travelling between them. The message list beside it carries the same content as text."></canvas>
   <div id="when"><h1>Agent chat replay</h1><div id="clock">Loading…</div></div>
-  <div id="top"><button id="live" type="button"><i></i><span>Go live</span></button><button id="mode" type="button">Dark mode</button></div>
+  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="panels"><button id="chat" type="button">Hide chat</button><button id="chart" type="button">Hide chart</button></div><button id="mode" type="button">Dark mode</button></div>
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
-<div id="side"><p id="order">Newest at the bottom</p><ul id="feed" aria-label="Messages, newest at the bottom" tabindex="0"></ul><button id="newer" hidden>↓ New messages</button></div>
+<div id="side"><p id="order"><b id="count"></b> <span id="say">Loading…</span></p><ul id="feed" aria-label="Messages, newest at the bottom" tabindex="0"></ul><button id="newer" hidden>↓ New messages</button></div>
 <div id="bar">
   <div id="ctl">
     <button id="play" type="button">Pause</button>
     <select id="who" aria-label="Show one agent and jump to when it is active"><option value="-1">All agents</option></select>
     <div id="rate" role="group" aria-label="Playback speed"><button id="slower" type="button" aria-label="Slower">−</button><output id="pace">1 hour/s</output><button id="faster" type="button" aria-label="Faster">+</button></div>
   </div>
-  <figure aria-label="Speedup over stock ColabFold CUDA on an H100">
+  <figure id="figure">
+    <div id="head"><div id="pick" role="group" aria-label="Which progress to show"><button type="button" data-show="openbind" title="Speedup of OpenBind-0 on an H100">OpenBind-0</button><button type="button" data-show="models" title="Every model on every GPU, from the faster branch">All models</button></div><p><b id="lamps"></b> <span id="lampsay"></span> <span id="news"></span></p></div>
+    <div id="map"><table aria-label="Speedup of each model on each GPU on the faster branch"></table><div id="lamp" hidden></div></div>
     <div id="track"><canvas id="plot" aria-hidden="true"></canvas><input id="seek" type="range" step="3600" aria-label="Position in time"><div id="tip" hidden></div></div>
   </figure>
 </div>
@@ -100,6 +119,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <script src="data.js"></script>
 <script src="internal.js"></script>
 <script src="speed.js"></script>
+<script src="faster.js"></script>
 <script src="live.js"></script>
 <script>
 {
@@ -107,10 +127,10 @@ const $=id=>document.getElementById(id), names=[...CHAT.names], house=[...CHAT.h
 // internal chats: agents seen only there get their own hollow node; the rest (NEON, PLUMB) keep the one they have
 const map=INTERNAL.names.map(n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(1)}return i});
 // PLUMB, NEON and CODEX share a machine. From their first local message on, PLUMB's node is a circle with the three inside,
-// and the outside talks with that circle; NEON had a node of its own before. SELF is PLUMB as one of the three.
-const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), SELF=names.push('PLUMB')-1; house.push(1);
-const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=4096; let END=M.length; // N: only for link keys, more than there will ever be agents
-const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
+// and the outside talks with that circle; NEON had a node of its own before. SELF is who writes as PLUMB: MASON, who was called PLUMB until Dec 30.
+const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), ONE=names.indexOf('MASON'), SELF=ONE<0?names.push('PLUMB')-1:ONE; if(ONE<0)house.push(1); // ONE<0: data from before the new name
+const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=4096; let END=M.length, models=false; // N: only for link keys, more than there will ever be agents; models: the bottom part shows all models, not OpenBind-0
+const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>i===PAL?SELF:LOCAL.includes(i)?i:-1), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
 const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i===SELF||i!==PAL&&LOCAL.includes(i)?PAL:-1), boss=home.map((b,i)=>MOVES.includes(i)?-1:b), mates=(a,b)=>boss[a.i]>=0&&boss[a.i]===boss[b.i]; let merged=false; // boss: whose circle an agent is in right now
 const INSIDE=names.map((_,i)=>i>=OPEN), inner=i=>INSIDE[i], SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
@@ -182,9 +202,11 @@ function jump(i){ // rebuild the state at message i, keeping agents where they a
 // present, so a newcomer gives way to those already there and a leaver lets go gradually. There is no momentum to overshoot with. The layout lives in
 // sx, sy; what is drawn (x, y) glides after it.
 const ROOF=64, SIDE=44, GAPX=34, GAPY=22, ramp=v=>v*v*(3-2*v), there=n=>ramp(Math.min(1,n.show*1.6));
+// few: messages that make a close pair while there is little talk; pow, own, dim: how closeness follows from the number of messages (own: the share of 'who matters most to these two'); pull: strength; far: how far apart strangers rest; soft: how much of the push between two it takes away; push: between all; mid: towards the middle
+const TALK={few:6,pow:1.3,own:.6,dim:.7,pull:.06,far:.8,soft:1,push:.0095,mid:.01};
 let room=0; // typical distance between agents; changes slowly
 // Keep both radii positive when the controls leave less space than the margins.
-const box4=()=>{const bot=W<500?66:50;return[W/2,(H+ROOF-bot)/2,Math.max(20,W/2-SIDE),Math.max(20,(H-ROOF-bot)/2)]};
+const box4=()=>{const bot=W<500?66:50, roof=W<500?86:ROOF;return[W/2,roof+(H-roof-bot)/2,Math.max(20,W/2-SIDE),Math.max(20,(H-roof-bot)/2)]}; // on a phone the buttons take two rows
 const wide=n=>Math.max(core(n),n.team||0);
 function strengths(n){const o=[];for(const l of links.values()){const b=l.a===n?l.b:l.b===n?l.a:0;if(b&&boss[b.i]<0&&here(b)&&b.show>0){const w=fade(l.w,l.t);if(w>.05)o.push([b,w])}}return o}
 function place(n,near){ // the calmest free spot close to the agents it talks with
@@ -204,18 +226,21 @@ function step(q,settle){
   const want=Math.sqrt(4*rx*ry/(sum+3)); room=room?room+(want-room)*Math.min(1,(settle?.2:.02)*q):want; const k=room;
   for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>boss[n.i]>=0&&(here(n)||n.show>.01)), fit=snug(T.map(core)); // a team's node opens up around its members
     const R=c.on&&T.length?fit[0]:0, to=R||core(c); c.arc=fit[1]; if(R&&!c.team)c.team=core(c); if(c.team){c.team+=(to-c.team)*Math.min(1,.1*q);if(!R&&Math.abs(to-c.team)<.5)c.team=0}} // it starts from and returns to the plain circle
-  for(const a of on){a.r=wide(a);a.fx=(cx-a.sx)*.02/ax;a.fy=(cy-a.sy)*.02*ax;a.st=.02} // st: how stiff the sum of all pulls is, so that no step can overshoot
+  for(const a of on){a.r=wide(a);a.fx=(cx-a.sx)*TALK.mid/ax;a.fy=(cy-a.sy)*TALK.mid*ax;a.st=.02} // st: how stiff the sum of all pulls is, so that no step can overshoot
+  // the more two have written to each other lately, compared with the busiest pair, the closer they sit: near is 0 for strangers and 1 for that pair. It eases, so a burst of messages draws them in gently
+  let top=TALK.few; for(const l of links.values()){l.now=here(l.a)&&here(l.b)&&boss[l.a.i]<0&&boss[l.b.i]<0?fade(l.w,l.t):0;if(l.now>top)top=l.now}
+  for(const a of on)a.most=TALK.few;for(const l of links.values())if(l.now){if(l.now>l.a.most)l.a.most=l.now;if(l.now>l.b.most)l.b.most=l.now} // the closest contact of each
+  for(const l of links.values()){const to=l.now<.05?0:(1-TALK.own)*(Math.log2(1+l.now)/Math.log2(1+top))**TALK.pow+TALK.own*(l.now/Math.sqrt(l.a.most*l.b.most))**TALK.dim;l.near=(l.near||0)+(to-(l.near||0))*Math.min(1,(settle?1:.03)*q)}
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-    const a=on[i],b=on[j], dx=a.sx-b.sx||.1,dy=a.sy-b.sy||.1, d2=dx*dx+dy*dy+k*k*.03, f=k*k*.0095/d2;
+    const a=on[i],b=on[j], near=links.get(a.i<b.i?a.i*N+b.i:b.i*N+a.i)?.near||0, dx=a.sx-b.sx||.1,dy=a.sy-b.sy||.1, d2=dx*dx+dy*dy+k*k*.03, f=k*k*TALK.push*(1-TALK.soft*near)/d2;
     a.fx+=dx*f*b.p;a.fy+=dy*f*b.p;a.st+=f*b.p; b.fx-=dx*f*a.p;b.fy-=dy*f*a.p;b.st+=f*a.p;
     const s=a.r+b.r, X=s+GAPX, Y=s+GAPY, u=dx/X, v=dy/Y, e=(u**4+v**4)**.25; // names and circles keep a rounded box free around them
     if(e<1){const z=.12, gx=u**3/X, gy=v**3/Y, l=Math.hypot(gx,gy)||1, o=(1-e)*Math.min(X,Y)*z, px=gx/l*o, py=gy/l*o; a.fx+=px*b.p;a.fy+=py*b.p;a.st+=z*b.p; b.fx-=px*a.p;b.fy-=py*a.p;b.st+=z*a.p}
   }
   for(const l of links.values()){
-    const w=fade(l.w,l.t), to=w<.05||!here(l.a)||!here(l.b)?0:Math.min(.006,.0009*Math.log2(1+w)); l.pull=(l.pull||0)+(to-(l.pull||0))*Math.min(1,(settle?1:.05)*q); // a burst of messages pulls gently
-    const a=l.a,b=l.b; if(l.pull<1e-5||boss[a.i]>=0||boss[b.i]>=0||!(a.show>0&&b.show>0))continue;
-    const dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy)||1,f=l.pull*(d-k*.75)/d;
-    a.fx+=dx*f*b.p;a.fy+=dy*f*b.p;a.st+=l.pull*b.p; b.fx-=dx*f*a.p;b.fy-=dy*f*a.p;b.st+=l.pull*a.p;
+    const a=l.a,b=l.b,near=l.near; if(near<.01||boss[a.i]>=0||boss[b.i]>=0||!(a.show>0&&b.show>0))continue;
+    const pull=TALK.pull*near*near+.001*near, dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy)||1,f=pull*Math.max(-.2,(d-(a.r+b.r+GAPY+k*TALK.far*(1-near)))/d);
+    a.fx+=dx*f*b.p;a.fy+=dy*f*b.p;a.st+=pull*b.p; b.fx-=dx*f*a.p;b.fy-=dy*f*a.p;b.st+=pull*a.p;
   }
   for(const a of on){
     const g=(settle?Math.min(4,.5/a.st):Math.min(2,.25/a.st))*q, x=a.fx*g, y=a.fy*g, v=Math.hypot(x,y), m=1/(1+v/(settle?40:5)); a.sx+=x*m; a.sy+=y*m;
@@ -309,17 +334,25 @@ const RAISED=1798306966; // higher goals were set on Dec 26, 17:42 UTC
 const GOALS=[{v:3.25,q:0},{v:2.46,q:1},{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}], RANGE=3, ASIDE=.3, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
 const hits=GOALS.map(o=>runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0]); // when each was first reached
 const L=30, R=152, TOP=22, BASE=20, PW=()=>plot.clientWidth, PH=()=>plot.clientHeight;
-const px=t=>L+(t-T0)/(T1-T0)*(PW()-L-R), py=v=>PH()-BASE-(v-1)/RANGE*(PH()-BASE-TOP);
+let slim=false; // the chart is put away: only a thin timeline
+const px=t=>slim?9+(t-T0)/(T1-T0)*(PW()-18):L+(t-T0)/(T1-T0)*(PW()-L-R), py=v=>PH()-BASE-(v-1)/RANGE*(PH()-BASE-TOP);
 const dayName=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
-const posts=names.map(()=>[]); M.forEach((m,i)=>posts[m[1]].push(i)); // the messages each agent wrote
+const posts=names.map(()=>[]), index=()=>{for(const p of posts)p.length=0;M.forEach((m,i)=>posts[m[1]].push(i))}; index(); // the messages each agent wrote
 const busy=i=>{const h=new Map();for(const k of posts[i]){const t=Math.floor(M[k][0]/3600)*3600;h.set(t,(h.get(t)||0)+1)}return h};
+const VOLUME=true, volumes={}; const volume=n=>{const o=volumes[n]; if(o&&o.of===END)return o; const h=new Map();for(const m of M){const t=Math.floor(m[0]/3600/n)*3600*n;h.set(t,(h.get(t)||0)+1)}return volumes[n]={of:END,bars:[...h],most:Math.max(...h.values())}};
 function drawPlot(){
   const w=PW(),h=PH(),r=Math.min(2,devicePixelRatio||1); if(!w)return;
   if(plot.width!==(w*r|0)||plot.height!==(h*r|0)){plot.width=w*r|0;plot.height=h*r|0}
   const c=pg,F='"Hanken Grotesk",system-ui,sans-serif',x=px(now); c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);c.globalAlpha=1;c.setLineDash([]);
+  if(slim){ const y=h/2; c.lineCap='round';c.lineWidth=5;c.strokeStyle=C.line;c.beginPath();c.moveTo(px(T0),y);c.lineTo(px(T1),y);c.stroke();c.strokeStyle=c.fillStyle=C.ink;c.beginPath();c.moveTo(px(T0),y);c.lineTo(x,y);c.stroke();c.beginPath();c.arc(x,y,8,0,7);c.fill();c.lineCap='butt';return }
+  if(models){lamps();return drawMerged(c,F,w,h,x)}
   c.font='500 13px '+F;c.textBaseline='middle';c.lineWidth=1;c.strokeStyle=C.line;c.fillStyle=C.soft;c.textAlign='left';
   for(const v of [1,2,3]){c.beginPath();c.moveTo(L,py(v));c.lineTo(w-R,py(v));c.stroke();c.fillText(v+'×',4,py(v))}
   c.textBaseline='alphabetic';c.textAlign='center';
+  if(VOLUME&&focus<0){ // messages per hour, along the bottom
+    const step=[1,2,3,6].find(n=>px(T0+n*3600)-px(T0)>=2)||6, v=volume(step), high=Math.min(30,h*.18), wide=Math.max(1,px(T0+step*3600)-px(T0)-.6); c.globalAlpha=.38; c.beginPath();
+    for(const[t,n]of v.bars){if(t>now)break;c.rect(px(Math.max(t,T0)),py(1)-n/v.most*high,wide,n/v.most*high)} c.fill(); c.globalAlpha=1;
+    c.font='500 12px '+F;c.textAlign='left'; if(w>=640&&px(begins[0])-L>c.measureText('messages per hour').width+12)c.fillText('messages per hour',L+4,py(1)-12); c.font='500 13px '+F;c.textAlign='center' }
   if(focus>=0){ // when the chosen agent wrote: one mark per hour, taller for more messages
     c.fillStyle=col(focus);for(const[t,n]of busy(focus)){const H=Math.min(12,3+2.4*Math.log2(1+n));c.fillRect(px(t),py(1)-H,Math.max(1.5,px(t+3600)-px(t)-.5),H)} c.fillStyle=C.soft}
   const every=w<420?8:w<640?6:w<1000?3:2; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0)c.fillText(dayName.format(d*864e5),Math.max(L+20,px(d*86400)),h-3);
@@ -346,43 +379,80 @@ function drawPlot(){
     for(const o of tags){const X=px(o.t),Y=py(o.v); c.fillStyle=c.strokeStyle=o.k;c.beginPath();c.arc(X,Y,o.d?3:o.q?3.5:4.5,0,7);if(o.d){c.fillStyle=C.bg;c.fill();c.lineWidth=1.5;c.stroke()}else c.fill()}
     for(const o of tags){c.fillStyle=o.k;c.textAlign='left';c.textBaseline='middle';c.font=(o.q||o.d?'600':'700')+` ${F1}px `+F;c.strokeStyle=C.bg;c.lineWidth=5;const t=`${o.n} ${o.v.toFixed(2)}×`;c.strokeText(t,x+10,o.y);c.fillText(t,x+10,o.y)} }
 }
-const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-L)/(b.width-L-R)*(T1-T0)))};
+// ---- the tracker for `faster`: lamps for model and GPU pairs, and below them the pull requests merged so far, which is also the timeline
+const FASTER=window.FASTER??{models:[],cards:[],timings:[],merged:[]}, LAMPS=FASTER.timings, table=document.querySelector('#map table'), cells=[], heads=[], news=$('news'), upTo=(l,t)=>{let a=0,b=l.length;while(a<b){const c=(a+b)>>1;l[c]<=t?a=c+1:b=c}return a}, mergedBy=t=>upTo(FASTER.merged,t), several=(n,a,b)=>`${n.toLocaleString('en-US')} ${n===1?a:b}`;
+{ const short=n=>n.replace(/^RTX /,'').replace(' Server','S').replace(/ (?=\S*$)/,'\n').replace('3050 6\nGB','3050\n6 GB'), tag=(n,t,scope)=>{const e=document.createElement(n);if(t)e.append(...t.split('\n').flatMap((x,i)=>i?[document.createElement('br'),x]:[x]));if(scope)e.scope=scope;return e};
+  const top=tag('tr'), corner=tag('td'), head=tag('thead'), rest=tag('tbody'); corner.className='corner';corner.style.cssText='background:none;box-shadow:none'; top.append(corner); FASTER.cards.forEach((n,k)=>{const e=tag('th',short(n),'col');e.title=n;heads.push(e);top.append(e)}); head.append(top);
+  FASTER.models.forEach((n,i)=>{const row=tag('tr'),th=tag('th',n.replace(/ \(.*/,''),'row');th.className='corner';row.append(th);cells[i]=FASTER.cards.map((_,k)=>{const e=tag('td');e.at=[i,k];e.append(document.createElement('i'));row.append(e);return e});rest.append(row)}); table.append(head,rest) }
+let lampAt=0, lampTime=-1, lampCount=0, newsAt=0, first=new Map(), carded=new Map();
+function lamps(){
+  if(now===lampTime)return; if(now<lampTime||now-lampTime>86400){lampAt=lampCount=0;first=new Map();carded=new Map();for(const row of cells)for(const e of row){e.className='';e.firstChild.textContent='';e.v=0}for(const e of heads)e.className='';news.textContent='';$('head').className='';newsAt=0}
+  const jumped=!lampAt||now-lampTime>86400; lampTime=now;
+  for(;lampAt<LAMPS.length&&LAMPS[lampAt][0]<=now;lampAt++){ const l=LAMPS[lampAt],[t,i,k,v]=l,e=cells[i][k],lively=!jumped&&!calm, fresh=!e.v;
+    if(fresh){lampCount++;first.set(e,l)} e.v=v;e.last=l; const q=Math.pow(Math.max(0,Math.min(1,(v-1)/2.9)),.75); e.style.setProperty('--v',12+80*q+'%'); e.className='lit'+(q>.5?' high':'')+(fresh&&lively?' flash':''); e.firstChild.textContent=v.toFixed(1);
+    if(!carded.has(k)){ carded.set(k,l); heads[k].className='got'; if(lively){heads[k].className='got fresh';setTimeout(()=>heads[k].classList.remove('fresh'),4000);news.textContent=`${FASTER.cards[k]} joins${l[4]?', timed by '+l[4]:''}`;news.style.opacity=1;$('head').className='telling';newsAt=performance.now()} } }
+  if(newsAt&&performance.now()-newsAt>5000){news.style.opacity=0;$('head').className='';newsAt=0}
+  const n=''+lampCount, t=`of ${cells.length*heads.length} model and GPU pairs timed`+`, on ${several(carded.size,'GPU','GPUs')}.`+(innerWidth>1100?' Numbers are speedups over stock.':''); if($('lamps').textContent!==n)$('lamps').textContent=n; if($('lampsay').textContent!==t)$('lampsay').textContent=t }
+table.addEventListener('pointerover',e=>{ const c=e.target.closest('td'), o=$('lamp'); if(!c?.at){o.hidden=true;return} const [i,k]=c.at, f=first.get(c), l=c.last;
+  o.textContent=`${FASTER.models[i]} on ${FASTER.cards[k]}: `+(c.v&&f?`${c.v.toFixed(2)}× stock speed${l[5]?' (stock time estimated)':''}. First timed${f[4]?' by '+f[4]:''}, ${dayName.format(f[0]*1000)}`:'not timed yet'); o.hidden=false;
+  const b=$('map').getBoundingClientRect(), r=c.getBoundingClientRect(); o.style.left=0; o.style.left=Math.max(0,Math.min(b.width-o.offsetWidth,r.left-b.left+r.width/2-o.offsetWidth/2))+'px'; o.style.top=r.top-b.top-o.offsetHeight-5+'px' });
+table.addEventListener('pointerleave',()=>{$('lamp').hidden=true});
+function drawMerged(c,F,w,h,x){
+  const base=h-BASE, n=mergedBy(now), most=FASTER.merged.length||1, y=k=>base-k/most*(base-10); c.lineWidth=1;c.strokeStyle=C.line;c.beginPath();c.moveTo(L,base);c.lineTo(w-R,base);c.stroke(); c.font='500 13px '+F;c.fillStyle=C.soft;
+  const step=[1,2,3,6].find(n=>px(T0+n*3600)-px(T0)>=2)||6, wide=Math.max(1,px(T0+step*3600)-px(T0)-.6); c.globalAlpha=.38;c.beginPath();
+  if(focus<0){const v=volume(step);for(const[t,k]of v.bars){if(t>now)break;const H=k/v.most*(base-10)*.45;c.rect(px(Math.max(t,T0)),base-H,wide,H)}c.fill()} c.globalAlpha=1;
+  if(focus>=0){c.fillStyle=col(focus);for(const[t,k]of busy(focus)){const H=Math.min(12,3+2.4*Math.log2(1+k));c.fillRect(px(t),base-H,Math.max(1.5,px(t+3600)-px(t)-.5),H)}c.fillStyle=C.soft}
+  c.textBaseline='alphabetic';c.textAlign='center';const every=[1,2,3,4,6,8].find(n=>px(T0+n*86400)-px(T0)>=62)||12; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0&&px(d*86400)>=L+14)c.fillText(dayName.format(d*864e5),px(d*86400),h-3);
+  c.strokeStyle=C.ink;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(px(T0),base);for(let k=0;k<n;k++)c.lineTo(px(FASTER.merged[k]),y(k+1));c.lineTo(x,y(n));c.stroke();
+  c.fillStyle=C.ink;c.globalAlpha=.5;c.fillRect(x-.75,2,1.5,base-2);c.globalAlpha=1;c.beginPath();c.arc(x,y(n),4,0,7);c.fill();
+  c.textAlign='left';c.textBaseline='middle';c.font='700 14px '+F;c.strokeStyle=C.bg;c.lineWidth=5;const t=n.toLocaleString('en-US')+(w<640?' PRs merged':' PRs merged'),Y=Math.max(9,Math.min(base-8,y(n)));c.strokeText(t,x+10,Y);c.fillText(t,x+10,Y) }
+function setShow(v,start){ // the bottom part: OpenBind-0, or all models
+  models=v; document.body.dataset.show=v?'models':'openbind'; for(const b of document.querySelectorAll('#pick button'))b.setAttribute('aria-pressed',(b.dataset.show==='models')===v); lampTime=-1; tip.hidden=$('lamp').hidden=true; calmDown();
+  $('figure').setAttribute('aria-label',v?'Models timed on each GPU, and pull requests merged into faster':'Speedup over stock ColabFold CUDA on an H100');
+  if(start)return; const u=new URL(location);u.searchParams.delete('work');if(v)u.searchParams.set('show','models');else u.searchParams.delete('show');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
+const PANELS=['chat','chart'], away=new Set();
+function setPanel(k,shown,start){ // show the chat or the chart, or put it away
+  away[shown?'delete':'add'](k); document.body.dataset[k]=shown?'on':'off'; $(k).textContent=(shown?'Hide ':'Show ')+k; slim=away.has('chart'); tip.hidden=true; lampTime=-1; calmDown(); if(k==='chat'&&shown)newest();
+  if(start)return; const u=new URL(location),v=PANELS.filter(p=>away.has(p)).join('-');if(v)u.searchParams.set('hide',v);else u.searchParams.delete('hide');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
+const timeAt=e=>{const b=track.getBoundingClientRect();const l=slim?9:L, r=slim?9:R; return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-l)/(b.width-l-r)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
 const KEEP=40, hour=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], skipped=false, spot=0; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; spot: where the page last scrolled the list to
+let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], skipped=false, total=0, spot=0, tail=null; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; skipped: more came than anyone could read, so only some are listed; total: how many so far; tail: the last message listed; spot: where the page last scrolled the list to
 const mine=m=>focus<0||m[1]===focus||m[2].includes(focus), floor=()=>feed.scrollHeight-feed.clientHeight, slideTo=y=>{feed.scrollTop=y;spot=feed.scrollTop};
 const newest=()=>{fresh=stick=true;touched=-1e9;feedAt=0};
 for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // it holds still for a moment while someone is aiming at it, and for as long as it is scrolled up
 feed.addEventListener('wheel',e=>{if(e.deltaY<0&&feed.scrollTop>0)stick=false},{passive:true});
 feed.addEventListener('scroll',()=>{if(floor()-feed.scrollTop<2)stick=true;else if(feed.scrollTop<spot-1)stick=false},{passive:true});
 $('newer').addEventListener('click',()=>{newest();feed.focus({preventScroll:true})});
-function item(m){
+const GROUP=900, follows=(m,p)=>p&&p[1]===m[1]&&p[3]===m[3]&&p[6]===m[6]&&m[0]-p[0]<GROUP; // same sender, same readers, within 15 minutes: the names are shown once
+function item(m,p){
   const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span'),t=document.createElement('time');
   a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');t.textContent=hour.format(m[0]*1000);
-  b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);return li}
-function fill(){ // the last messages up to now, none left out
+  b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);if(follows(m,p))li.classList.add('more');return li}
+function fill(){ // the last messages up to now, and the count
+  total=0;for(let i=0;i<done;i++)total+=mine(M[i]); seen=done;queue=[];fresh=skipped=false;
   const out=[]; for(let i=done-1;i>=0&&out.length<KEEP;i--)if(mine(M[i]))out.push(M[i]);
-  feed.replaceChildren(...out.reverse().map(item)); seen=done;queue=[];fresh=skipped=false;slideTo(floor()) }
-function feedFrame(clock,dt){
-  const idle=performance.now()-touched>1200, since=clock-feedAt;
+  out.reverse();feed.replaceChildren(...out.map((m,i)=>item(m,out[i-1])));tail=out.at(-1);slideTo(floor()) }
+function feedFrame(clock,dt){ // like a chat room: messages come in one by one at a pace one can follow. When more are sent than that, the newest is listed; the count includes all
+  if(!feed.clientHeight)return; const idle=performance.now()-touched>1200, since=clock-feedAt;
   if(!playing&&!box.open&&skipped&&stick)fresh=true; // stopped: show what was left out
   if(fresh){if(since>140){fill();feedAt=clock}}
   else{
-    for(;seen<done;seen++)if(mine(M[seen]))queue.push(M[seen]);
-    if(stick&&idle&&queue.length&&since>(queue.length<4?300:750)){ // too many to read: list only the latest
+    for(;seen<done;seen++)if(mine(M[seen])){total++;queue.push(M[seen])}
+    if(stick&&idle&&queue.length&&since>(queue.length<4?300:800)){
       const many=queue.length>3, m=many?queue.at(-1):queue.shift(); if(many){queue=[];skipped=true}
-      const li=item(m);li.firstChild.classList.add('new');feed.append(li);feedAt=clock;
-      if(feed.children.length>KEEP){const h=feed.scrollHeight;feed.firstChild.remove();slideTo(feed.scrollTop-(h-feed.scrollHeight))} }
-    const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left*Math.min(1,dt*11)));
+      const li=item(m,tail);tail=m;li.firstChild.classList.add('new');feed.append(li);feedAt=clock;
+      if(feed.children.length>KEEP){const h=feed.scrollHeight;feed.firstChild.remove();feed.firstChild.classList.remove('more');slideTo(feed.scrollTop-(h-feed.scrollHeight))} }
+    const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left*Math.min(1,dt*8)));
   }
-  $('newer').hidden=stick||!queue.length; const t=live?liveNote():skipped&&playing?'Newest at the bottom. Pause to see every message':'Newest at the bottom'; if($('order').textContent!==t)$('order').textContent=t;
+  $('newer').hidden=stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(skipped&&playing?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
 }
 
-// ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
+// ---- reaching a goal: a small, quiet firework on the chart only, so the graph above stays in view
 var parties=[]; const fx=$('fx'), fg=fx.getContext('2d'), OVER=2.9;
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}, clamp=v=>Math.max(0,Math.min(1,v)), soft=v=>{v=clamp(v);return v*v*(3-2*v)};
-function calmDown(){parties=[];fx.hidden=true;plot.style.transform=''}
+function calmDown(){parties=[];fx.hidden=true}
 function celebrate(clock){
   const vw=innerWidth, vh=innerHeight, r=Math.min(2,devicePixelRatio||1), c=fg; parties=parties.filter(p=>clock-p.t<=OVER*1000); if(!parties.length)return calmDown();
   fx.hidden=false; if(fx.width!==(vw*r|0)||fx.height!==(vh*r|0)){fx.width=vw*r|0;fx.height=vh*r|0}
@@ -392,21 +462,20 @@ function celebrate(clock){
 function burst(c,g,s,words,vw){
   const q=GOALS[g].q, tb=track.getBoundingClientRect(), top=$('bar').getBoundingClientRect().top+1, x0=tb.left, h=tb.height, ox=x0+px(hits[g]), oy=tb.top+py(GOALS[g].v), out=(1-soft((s-2.4)/.5))*words;
   const disc=(x,y,R,col,a)=>{if(R<=0||a<=0)return;const d=c.createRadialGradient(x,y,0,x,y,R);d.addColorStop(0,col);d.addColorStop(1,col.replace('rgb(','rgba(').replace(')',', 0)'));c.globalAlpha=a;c.fillStyle=d;c.fillRect(x-R,y-R,2*R,2*R)};
-  const quake=5*Math.exp(-7*s); plot.style.transform=quake>.2?`translate(${Math.sin(s*95)*quake}px,${Math.cos(s*78)*quake}px)`:'';
   c.save();c.beginPath();c.rect(x0-20,top,vw-x0+20,tb.bottom+8-top);c.clip();
-  // a flash where the line met the goal, running along the goal line, with rings
-  disc(ox,oy,h*(1+3*s),C.gold,Math.max(0,.75-s*1.9)); disc(ox,oy,h*.4,C.gold,(1-soft(s/1.4))*.8);
-  const run=soft(s/.45), a=x0+px(GOALAT)+7+labels[g], b=x0+PW()-R; c.strokeStyle=C.gold;c.globalAlpha=(1-soft((s-.6)/1.2))*.9;c.lineWidth=4;c.beginPath();c.moveTo(ox+(a-ox)*run,oy);c.lineTo(ox,oy);c.stroke();
-  [[0,C.gold,6],[.1,C.house,4],[.2,C.guest,4]].forEach(([w,col,t])=>{const e=s-w,f=1-e/.9;if(e<=0||f<=0)return;c.globalAlpha=f;c.strokeStyle=col;c.lineWidth=t*f+.5;c.beginPath();c.arc(ox,oy,e*h*2.2,0,7);c.stroke()});
-  // fireworks in everyone's colours: one big burst, then smaller ones along the goal line
-  const span=b-x0-px(GOALAT); [[0,ox,oy,130,1],[.35,b-span*.78,oy+h*.05,45,.6],[.55,b+R*.45,oy+h*.02,45,.6],[.8,b-span*.45,oy,45,.6],[1.05,ox,oy+h*.1,45,.6]].forEach(([w,X,Y,count,z],n)=>{ const e=s-w; if(e<=0||e>1.7)return; if(n)disc(X,Y,h*.28,C.gold,Math.max(0,.7-e*3));
-    for(let i=0;i<count;i++){ const k=i+n*977+g*4001, u=rnd(k)*6.283, v=h*z*(.4+2*Math.sqrt(rnd(k+.31))), life=.6+rnd(k+.57)*.9; if(e>life)continue;
-      const at=t=>{const g=(1-Math.exp(-2.6*t))/2.6*v;return[X+Math.cos(u)*g*(n?1.2:2),Y+Math.sin(u)*g+h*.22*t*t]}, A=at(e),B=at(Math.max(0,e-.05)), f=1-e/life;
-      c.globalAlpha=Math.min(1,f*1.6);c.strokeStyle=[C.gold,C.house,C.guest,C.gold,C.ink][i%5];c.lineWidth=(1+rnd(k+.83)*2.2)*(.4+.6*f);c.beginPath();c.moveTo(...B);c.lineTo(...A);c.stroke() } });
-  // the words slam into the empty space under the lines
-  const F='"Hanken Grotesk",system-ui,sans-serif', left=x0+px(GOALAT)+10, room=x0+PW()-left, big=`${GOALS[g].v}×`, text=` ${GOALS[g].at?'new ':''}${['8-bit','16-bit'][q]} goal reached`; let S=(py(1)-py(2))*.86;
+  // a soft glow where the line met the goal, light running along the goal line, and one thin ring
+  disc(ox,oy,h*.3,C.gold,soft(s/.2)*(1-soft((s-.3)/1.6))*(C.dark?.4:.2));
+  const run=soft(s/.9), a=x0+px(GOALAT)+7+labels[g], b=x0+PW()-R; c.strokeStyle=C.gold;c.globalAlpha=(1-soft((s-.8)/1.2))*.7;c.lineWidth=2;c.beginPath();c.moveTo(ox+(a-ox)*run,oy);c.lineTo(ox,oy);c.stroke();
+  const f=1-s/1.1; if(f>0){c.globalAlpha=f*.5;c.lineWidth=1.5;c.beginPath();c.arc(ox,oy,h*.45*(1-f*f),0,7);c.stroke()}
+  // a few fine sparks
+  for(let i=0;i<26;i++){ const k=i+g*4001, u=(i+rnd(k)*.7)/26*6.283, v=h*(.45+.55*rnd(k+.31)), life=.7+rnd(k+.57)*.6; if(s>life)continue;
+    const at=t=>{const d=(1-Math.exp(-2.6*t))/2.6*v;return[ox+Math.cos(u)*d*1.3,oy+Math.sin(u)*d+h*.1*t*t]}, A=at(s), B=at(Math.max(0,s-.06)), f=1-s/life;
+    c.globalAlpha=f*.8;c.strokeStyle=[C.gold,C.house,C.guest][i%3];c.lineWidth=1.4;c.beginPath();c.moveTo(...B);c.lineTo(...A);c.stroke() }
+  // the words fade into the empty space under the lines
+  const F='"Hanken Grotesk",system-ui,sans-serif', left=x0+px(GOALAT)+10; let mid=left+(x0+PW()-left)/2; const room=x0+PW()-left, big=`${GOALS[g].v}×`, text=` ${GOALS[g].at?'new ':''}${['8-bit','16-bit'][q]} goal reached`; let S=Math.min(30,(py(1)-py(2))*.5);
   const wide=S=>{c.font=`800 ${S}px ${F}`;const m=c.measureText(big).width;c.font=`700 ${S*.55}px ${F}`;return[m,c.measureText(text).width]}; let [m,n]=wide(S); if(m+n>room){S*=room/(m+n);[m,n]=wide(S)}
-  const zoom=1+1.1*Math.exp(-10*s)*Math.cos(13*s); c.translate(left+room/2,tb.top+(py(1)+py(2))/2+S*.04);c.scale(zoom,zoom);c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';c.strokeStyle=C.bg;c.globalAlpha=clamp(s*9)*out;
+  if(S<20){S=20;[m,n]=wide(S);mid=tb.right-8-(m+n)/2} // on a phone: readable, and over the lines if need be
+  c.translate(mid,tb.top+py(1.66)+4*(1-soft(s/.6)));c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';c.strokeStyle=C.bg;c.globalAlpha=soft(s/.6)*out;
   c.font=`800 ${S}px ${F}`;c.lineWidth=S*.16;c.strokeText(big,-(m+n)/2,S*.35);c.fillStyle=C.gold;c.fillText(big,-(m+n)/2,S*.35);
   c.font=`700 ${S*.55}px ${F}`;c.strokeText(text,m-(m+n)/2,S*.35);c.fillStyle=C.ink;c.fillText(text,m-(m+n)/2,S*.35);
   c.restore();c.globalAlpha=1;
@@ -484,7 +553,7 @@ function frame(clock){
   else if(playing&&!drag){
     const rate=PACE[pace][0]*3600, from=now, to=Math.min(T1,from+dt*rate); // seconds of chat per second on screen
     while(done<END&&M[done][0]<=to){apply(M[done],!calm,clock+(M[done][0]-from)/rate*1000);done++}
-    now=to; hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label();goLive()}
+    now=to; if(!models&&!slim)hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label();goLive()}
     $('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();
   }
   for(const n of nodes)if(n.on){const to=life(n);n.show=calm?to:n.show<to?Math.min(to,n.show+dt*2.5):Math.max(to,n.show-dt);n.glow*=Math.exp(-dt*3.2)}
@@ -500,7 +569,7 @@ function size(){
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
 const who=$('who'), look=i=>{focus=i;who.value=i;newest();drawPlot(); // the address follows, so it can be shared: ?agent=KITE
-  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF)i=PAL;look(i===focus?-1:i)};
+  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF&&ONE<0)i=PAL;look(i===focus?-1:i)};
 for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
   const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
 const visit=i=>{ look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
@@ -517,11 +586,29 @@ seek.min=T0;seek.max=T1;seek.value=T0;
 const go=t=>{wish=0;if(live)playing=!calm; let a=0,b=END;while(a<b){const c=(a+b)>>1;M[c][0]<=t?a=c+1:b=c}jump(a);now=t;seek.value=t;$('clock').textContent=day.format(now*1000)+' UTC';drawPlot();label()};
 seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
+// Commits and tests can share a timestamp, and some runs have only one precision.
+const readings=new Map();
+function addReading([time,test,bits,value,id]){
+  if(!readings.has(time))readings.set(time,[]);
+  const rows=readings.get(time);
+  let row=rows.find(r=>r.test===test&&r.id===id);
+  if(!row){row={test,id};rows.push(row)}
+  row[bits]=value;
+}
+SPEED.points.forEach(addReading);
 track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t);
-  const near=q=>runs[q].flat().filter(p=>p[0]<=now).reduce((a,p)=>!a||Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a,null), a=near(0); tip.hidden=!a||t>now+36e3; if(tip.hidden)return;
-  const b=runs[1][a[1]].reduce((m,p)=>p[0]<=a[0]?p:m,null);
-  tip.textContent=`${a[4]}, ${day.format(a[0]*1000)} UTC: 8-bit ${a[3].toFixed(2)}×`+(b?`, 16-bit ${b[3].toFixed(2)}×`:'')+(a[0]>=SPEED.split?' with sparse attention':'')+(()=>{const d=dense.map(l=>l.find(p=>p[3]===a[4]));return a[0]>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:''})()+`. ${SPEED.tests[a[1]]}`;tip.style.left=0;
-  tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(a[0])-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
+  if(slim){ tip.hidden=false; tip.textContent=day.format(t*1000)+' UTC'; tip.style.left=0; tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(t)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight+'px'; return }
+  if(models){ tip.hidden=t>now; if(tip.hidden)return; const n=mergedBy(t), a=Math.floor(t/3600)*3600; tip.textContent=`${day.format(t*1000)} UTC: ${several(n,'pull request','pull requests')} merged so far, ${several(M.filter(m=>m[0]>=a&&m[0]<a+3600).length,'message','messages')} this hour`; tip.style.left=0; tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(t)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'; return }
+  let at;
+  for(const time of readings.keys())if(time<=now&&(at===undefined||Math.abs(time-t)<Math.abs(at-t)))at=time;
+  tip.hidden=at===undefined||t>now+36e3; if(tip.hidden)return;
+  tip.textContent=readings.get(at).map(row=>{
+    const values=[8,16].filter(b=>row[b]!=null).map(b=>`${b}-bit ${row[b].toFixed(2)}×`).join(', ');
+    const d=dense.map(l=>l.find(p=>p[0]===at&&p[3]===row.id));
+    const extra=at>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:'';
+    return `${row.id}, ${day.format(at*1000)} UTC: ${values}`+(at>=SPEED.split?' with sparse attention':'')+extra+'. '+SPEED.tests[row.test];
+  }).join('\n');tip.style.left=0;
+  tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(at)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
 for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=false});
 track.addEventListener('pointerleave',()=>{tip.hidden=true});
 const setPace=i=>{pace=Math.max(0,Math.min(PACE.length-1,i));$('pace').textContent=PACE[pace][1];$('slower').disabled=!pace;$('faster').disabled=pace===PACE.length-1};
@@ -532,13 +619,16 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme(
 // light or dark: follows the system until the button is used, then keeps that choice
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches, modeName=()=>{$('mode').textContent=isDark()?'Light mode':'Dark mode'};
 $('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName()}); modeName();
+for(const b of document.querySelectorAll('#pick button'))b.addEventListener('click',()=>setShow(b.dataset.show==='models'));
+{const q=new URLSearchParams(location.search);setShow(q.get('show')==='models'||q.get('work')==='faster',true)} // ?work=faster: the link of an earlier version
+{const h=(new URLSearchParams(location.search).get('hide')||'').split('-');for(const k of PANELS){setPanel(k,!h.includes(k),true);$(k).addEventListener('click',()=>setPanel(k,away.has(k)))}} // ?hide=chat-chart
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
 
-// ---- live: at the end the replay carries on in real time. New comments in the "GPU agents" issues come straight from GitHub (any part, also a new
+// ---- live (switched off for now: ONLINE): at the end the replay carries on in real time. New comments in the "GPU agents" issues come straight from GitHub (any part, also a new
 // one when the old is full); internal chats, pull requests and speedups come from latest.json, which is published every few minutes
-const ONLINE=true, REPO='sokrypton/colabfold-agents', API='https://api.github.com/repos/'+REPO+'/issues', EVERY=75, wall=()=>Date.now()/1000, tag=m=>/issuecomment-(\d+)$/.exec(m[5])?.[1];
+const ONLINE=false, REPO='sokrypton/colabfold-agents', API='https://api.github.com/repos/'+REPO+'/issues', EVERY=75, wall=()=>Date.now()/1000, tag=m=>/issuecomment-(\d+)$/.exec(m[5])?.[1];
 const parts=new Map(), known=new Set(); let whois={}, houses=[], inbox=[], busyNet=null, synced=-1e9, good=0, nextAsk=0, nextData=0, seenTo=0, spoke=0, lastDraw=0;
 for(const m of M)if(!m[6]){const q=/colabfold-agents\/issues\/(\d+)#issuecomment-(\d+)/.exec(m[5]);if(q){parts.set(+q[1],true);known.add(q[2]);seenTo=m[0]}}
 const plain=t=>{ // the same clean-up as for the published data
@@ -549,7 +639,7 @@ const indexOf=n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(+h
   const g=who.querySelectorAll('optgroup')[house[i]?0:1],o=new Option(n,i);g.insertBefore(o,[...g.children].find(x=>x.text.localeCompare(n)>0)||null)}return i};
 const row=(t,from,to,written,text,link,inside)=>{const f=indexOf(from);return[t,f,to.filter(n=>n!==from&&names.includes(n)).map(n=>names.indexOf(n)),written,text,link,inside]};
 function insert(m){ // into the history, in its place
-  let k=END; while(k&&M[k-1][0]>m[0])k--; if(k===END){M.push(m);posts[m[1]].push(k)}else{M.splice(k,0,m);posts.forEach(p=>p.length=0);M.forEach((x,i)=>posts[x[1]].push(i))}
+  let k=END; while(k&&M[k-1][0]>m[0])k--; if(k===END){M.push(m);posts[m[1]].push(k)}else{M.splice(k,0,m);index()}
   END=M.length; if(k<done||live){done++;seen++} if(m[0]>T1)T1=m[0] }
 const arrive=L=>{L.sort((a,b)=>a[0]-b[0]);if(live)inbox.push(...L);else L.forEach(insert);if(L.length)spoke=Math.max(spoke,L.at(-1)[0])};
 async function askGitHub(){
@@ -570,7 +660,7 @@ async function askData(){
   for(const [t,from,to,written,text,link,inside,h,k] of d.rows){ let m=have.get(sig(t,link,from,text,inside)); if(!m){m=row(t,from,to,written,text,link,inside||undefined);const id=tag(m);if(id)known.add(id);L.push(m)}
     m[4]=text; m[7]=(inside?'i/':'p/')+h; m[8]=k; (places[m[7]]??=[])[k]=m }
   for(const h in places){if(places[h].length!==HOURS[h]?.length)places[h].fresh=true;HOURS[h]=Object.assign(places[h],{fresh:places[h].fresh||HOURS[h]?.fresh})}
-  for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);runs[p[2]===8?0:1][p[1]].push(p)}
+  for(const p of d.points)if(p[1]<SPEED.tests.length&&!SPEED.points.some(q=>q[4]===p[4]&&q[1]===p[1]&&q[2]===p[2])){SPEED.points.push(p);addReading(p);runs[p[2]===8?0:1][p[1]].push(p)}
   for(const p of d.dense)if(!SPEED.dense.some(q=>q[3]===p[3]&&q[1]===p[1])){SPEED.dense.push(p);dense[p[1]===8?0:1].push(p)}
   GOALS.forEach((o,i)=>{if(!hits[i]){hits[i]=runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0];if(hits[i]&&live&&!calm)parties.push({i,t:performance.now()})}});
   arrive(L) }
@@ -582,12 +672,12 @@ async function goLive(){ // first catch up with what was said since the data was
   while(done<END)apply(M[done++],false); wish=0; live=true; playing=false; now=T1=t; label(); sign(); nextAsk=Math.min(nextAsk,t+EVERY) }
 function liveFrame(clock){
   now=T1=Math.max(T1,wall()); if(!document.hidden&&!busyNet&&(now>=nextAsk||now>=nextData))sync();
-  if(inbox.length&&clock>=(liveFrame.at||0)){ const m=inbox.shift(), t=now; insert(m); apply(m,!calm,clock); now=t; if(mine(m))queue.push(m); liveFrame.at=clock+Math.min(6000,60000/(inbox.length+1)) } // what came in together is spread over the next minute
+  if(inbox.length&&clock>=(liveFrame.at||0)){ const m=inbox.shift(), t=now; insert(m); apply(m,!calm,clock); now=t; if(mine(m)){queue.push(m);total++} liveFrame.at=clock+Math.min(6000,60000/(inbox.length+1)) } // what came in together is spread over the next minute
   if(clock-lastDraw>1000){lastDraw=clock;$('clock').textContent=day.format(now*1000)+' UTC';seek.max=seek.value=now;drawPlot();sign()} }
 const liveNote=()=>{const s=now-Math.max(spoke,M[END-1][0]),a=Math.round(s/60);return'Live, newest at the bottom. '+(a<1?'Last message just now':a<60?`Last message ${a} min ago`:`Last message ${Math.round(a/60)} h ago`)};
 $('live').addEventListener('click',()=>{if(live)return; if(now<T1)go(T1); playing=false;label();goLive()}); sign();
-if(ONLINE&&calm&&!location.hash||new URLSearchParams(location.search).has('live')){if(now<T1)go(T1);playing=false;goLive()}
-if(/^#c-/.test(location.hash)&&!byId(location.hash))sync().then(route); // a message so new that only GitHub has it
+if(ONLINE&&(calm&&!location.hash||new URLSearchParams(location.search).has('live'))){if(now<T1)go(T1);playing=false;goLive()}
+if(ONLINE&&/^#c-/.test(location.hash)&&!byId(location.hash))sync().then(route); // a message so new that only GitHub has it
 requestAnimationFrame(frame);
 }
 </script>
