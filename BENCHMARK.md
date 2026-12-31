@@ -2,6 +2,8 @@
 
 [Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [L40](#l40-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
 
+[Follow performance at other lengths](lengths/tracking/README.md) on one H100 SXM. Compare random and standard lengths or inspect 2,048 and 4,096 tokens in seconds.
+
 [How well do the seven lengths represent other sizes?](lengths/c232/README.md) Compare C232 on 7 benchmark and 14 extra inputs, inspect the per-call timings, or reproduce the draw and scores on CPU.
 
 [Check C364 across 14 lengths](lengths/c364/README.md) with the same H100 executable, including per-stage times, comparisons with C234, and a separate GH200 check on both sides of 2,048 tokens.
@@ -11,6 +13,14 @@
 **Any one of the three series can meet the speed goal for its precision.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
 
 ### First results with separate switches
+
+At [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da), 8-bit OpenBind-0 measured **3.362× dense**, **3.679× with `--spatt`** and **3.419× with `--toma`**. The [three sweeps](benchmarks/ob0-warp-calls.csv) used one H100 SXM binary. All 1,197 output files matched C377 byte for byte, including the individual samples, confidence files and rankings. The differences in speed were below 0.1% in each configuration. The [paired measurements](progress/#warp-pull-request-timings) isolate the atom attention change. It affects only 8-bit runs. The main chart keeps the earlier 16-bit measurements. A [separate C378 control](lengths/tracking/summary.csv) for the length comparison measured 2.456242× in dense 16-bit. All 399 files matched C377.
+
+At [C377](https://github.com/sokrypton/colabfold-cuda/commit/ebf728b0f34b5d18f4b33091d6753c048539c52b), **dense OpenBind-0 measured 3.361× in 8-bit and 2.460× in 16-bit**. The 8-bit sparse attention and diffusion token merging runs measured 3.677× and 3.417× separately. The [four sweeps](benchmarks/ob0-warp-calls.csv) used the same H100 SXM binary. Compared with the previous sweep of each configuration, dense and sparse outputs changed at 200 tokens only. With `--toma`, outputs changed at 200 and 400. In the 400-token job, [the first merging tier](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8242103958) had 186 tokens on even steps and 198 on odd steps. That put the odd steps inside the 193–208 range. Setting `AF3_TOK_R4_B8=0` restored the C376 output. All three calls within each test gave identical files.
+
+The first dense 16-bit sweep measured 2.460099× and the [repeat](benchmarks/ob0-c377-dense16-repeat.csv) measured 2.457005×. We chart the first sweep. Averaging the four warm times per length before computing the geometric mean gives 2.458551×. Both runs produced identical outputs across all 399 files. The difference between runs exceeds the margin over the original 2.46× goal.
+
+The [paired trials](progress/#warp-pull-request-timings) isolate the change to bias storage at 193–208 tokens. It saved 1.40 ms in 8-bit and 1.30 ms in 16-bit at 200. Of the seven dense benchmark inputs, only the 200-token job takes this path. The 8-bit dense average moved down slightly from 3.364×. The previous full 16-bit dense sweep was at [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26), so the change since then includes other commits.
 
 At [C376](https://github.com/sokrypton/colabfold-cuda/commit/d977d634c826788bed517b267d7077535572e999), **8-bit dense reached 3.364×, sparse attention 3.671× and diffusion token merging 3.414×**. These are warm geometric means over seven lengths on one H100 SXM. We ran the three configurations separately on the same binary. The 16-bit results remain at C374 for sparse attention and C370 for the other two configurations.
 
@@ -272,6 +282,8 @@ Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0
 
 The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
 
+For the [supplementary length checks](lengths/tracking/README.md), replace `range(200, 1401, 200)` with the token counts in [inputs.csv](lengths/tracking/inputs.csv). The repeat count below also covers the two longer inputs. Verify the job hashes before timing.
+
 ```bash
 jobs="$root/jobs"
 mkdir "$jobs"
@@ -289,7 +301,7 @@ assert len(lines) == 2048 and all(h.startswith(">") for h in lines[::2])
 rows = [re.sub("[a-z]", "", s) for s in lines[1::2]]
 assert all(len(row) == 261 for row in rows)
 for n in range(200, 1401, 200):
-    tiled = [(row * 6)[:n] for row in rows]
+    tiled = [(row * ((n + 260) // 261))[:n] for row in rows]
     msa = "".join(f"{h}\n{row}\n" for h, row in zip(lines[::2], tiled))
     chain = dict(id="A", sequence=tiled[0], unpairedMsa=msa, pairedMsa="", templates=[])
     job = dict(name=f"bench7_{n}", modelSeeds=[1], sequences=[{"protein": chain}],

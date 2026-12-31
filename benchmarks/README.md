@@ -8,6 +8,7 @@ Put independent timing archives directly in `benchmarks/` with a `log_sha256` co
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
+| H100 SXM, C377 dense 16-bit repeat | [Second sweep](ob0-c377-dense16-repeat.csv) | [How it compares with the first](../BENCHMARK.md#first-results-with-separate-switches) |
 | H100 SXM, paired PR trials | [Before and after](ob0-pr-timings.csv) | [Test conditions and chart](../progress/#warp-pull-request-timings) |
 | H100 SXM, independent settings from C371 | [All calls](ob0-warp-calls.csv) | [Protocol and results](../BENCHMARK.md#first-results-with-separate-switches) |
 | H100 SXM, dense vs sparse attention | [Geometric means](../progress/ob0-attention.csv) · [Per length](ob0-attention-timings.csv) · [Dense calls](ob0-dense-calls.csv) · [Protocol](../BENCHMARK.md#dense-and-sparse-attention) |
